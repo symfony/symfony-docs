@@ -2741,7 +2741,7 @@ Whether to enable the JSON Streamer support or not.
 
 .. seealso::
 
-    For more details, see the :doc:`Streaming JSON </serializer/streaming_json>`
+    For more details, see the :doc:`Streaming JSON </json_streamer>`
     documentation.
 
 .. _reference-lock:
