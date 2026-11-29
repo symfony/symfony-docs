@@ -66,6 +66,16 @@ connected to. The following database servers are known to be compatible:
     the manual page on `Doctrine DBAL Platforms`_ to see if your database server
     is compatible with the installed Doctrine DBAL version.
 
+When the adapter creates the connection from the URL of an SQLite database
+(with the ``pdo_sqlite`` or ``sqlite3`` driver), add ``wal=1`` to the query
+string of that URL to enable the WAL mode of SQLite. Read
+:ref:`how to use the WAL mode of SQLite <pdo-adapter-sqlite-wal>` to learn
+about the benefits and limitations of this mode.
+
+.. versionadded:: 8.3
+
+    The ``wal`` option of SQLite URLs was introduced in Symfony 8.3.
+
 .. _`Doctrine DBAL Connection`: https://github.com/doctrine/dbal/blob/master/src/Connection.php
 .. _`Doctrine DBAL URL`: https://www.doctrine-project.org/projects/doctrine-dbal/en/current/reference/configuration.html#connecting-using-a-url
 .. _`Doctrine DBAL Platforms`: https://www.doctrine-project.org/projects/doctrine-dbal/en/current/reference/platforms.html

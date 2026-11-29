@@ -140,5 +140,65 @@ one of them:
             ],
         ]);
 
+.. _pdo-adapter-sqlite-wal:
+
+Using the WAL Mode of SQLite
+----------------------------
+
+.. versionadded:: 8.3
+
+    The ``wal`` option of SQLite DSNs was introduced in Symfony 8.3.
+
+By default, SQLite uses a rollback journal, which syncs the database file to
+disk on every write and blocks readers while saving items. Add ``wal=1`` to the
+query string of an SQLite DSN to enable the `WAL mode`_ of SQLite (along with
+``synchronous=NORMAL``) when the adapter opens the connection::
+
+    use Symfony\Component\Cache\Adapter\PdoAdapter;
+
+    // the value of "wal" must be a boolean (e.g. 1, 0, true or false);
+    // in-memory databases don't support this mode
+    $cache = new PdoAdapter('sqlite:/path/to/cache.sqlite?wal=1');
+
+This option works the same way with ``PdoTagAwareAdapter`` and with the
+:doc:`Doctrine DBAL adapter </cache/adapters/doctrine_dbal_adapter>`. It only
+applies to the connections created from a DSN; when you pass a ``PDO``
+instance, the adapter doesn't change its settings.
+
+In Symfony applications, add the option to the
+:ref:`DSN of the app cache <cache-app-dsn>`:
+
+.. configuration-block::
+
+    .. code-block:: yaml
+
+        # config/packages/cache.yaml
+        framework:
+            cache:
+                default_provider: 'sqlite:%kernel.cache_dir%/app.sqlite?wal=1'
+
+    .. code-block:: php
+
+        // config/packages/cache.php
+        namespace Symfony\Component\DependencyInjection\Loader\Configurator;
+
+        return App::config([
+            'framework' => [
+                'cache' => [
+                    'default_provider' => 'sqlite:%kernel.cache_dir%/app.sqlite?wal=1',
+                ],
+            ],
+        ]);
+
+While the database is open, SQLite stores two additional files next to it (with
+the ``-wal`` and ``-shm`` suffixes). The WAL mode is saved in the database file,
+so it remains enabled after removing the option or setting it to ``0``.
+
+.. warning::
+
+    The WAL mode requires all processes that use the database to run on the
+    same host, so don't store the database file on a network filesystem.
+
 .. _`DSN`: https://php.net/manual/pdo.drivers.php
 .. _`Data Source Name (DSN)`: https://en.wikipedia.org/wiki/Data_source_name
+.. _`WAL mode`: https://www.sqlite.org/wal.html
