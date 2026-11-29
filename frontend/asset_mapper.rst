@@ -522,6 +522,8 @@ The ``importmap:outdated`` command shows the versions kept out of reach in a
     metadata includes the publication date of each version. This response is
     much larger for popular packages.
 
+.. _asset-mapper-audit:
+
 Run Security Audits on Your Dependencies
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -554,6 +556,36 @@ command as part of your CI to be warned anytime a new vulnerability is found.
 
     The command takes a ``--format`` option to choose the output format between
     ``txt`` and ``json``.
+
+.. versionadded:: 8.3
+
+    The ``github_token`` option was introduced in Symfony 8.3.
+
+The command gets the vulnerabilities from the GitHub advisory API, which limits
+anonymous requests to 60 per hour per IP address. CI servers often share their
+IP addresses, so the command may fail there when this limit is exceeded. Set
+the ``github_token`` option to authenticate the requests and raise the limit
+to 5,000 requests per hour:
+
+.. code-block:: yaml
+
+    # config/packages/asset_mapper.yaml
+    framework:
+        asset_mapper:
+            # when the GITHUB_TOKEN env var is not defined (e.g. on your local
+            # machine), the 'default::' prefix sets this option to null and
+            # the requests remain anonymous
+            github_token: '%env(default::GITHUB_TOKEN)%'
+
+The token doesn't need any scope, so the token that GitHub Actions creates for
+each job is enough (its limit is 1,000 requests per hour per repository):
+
+.. code-block:: yaml
+
+    # .github/workflows/ci.yaml
+    - run: php bin/console importmap:audit
+      env:
+          GITHUB_TOKEN: ${{ github.token }}
 
 Removing JavaScript Packages
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~

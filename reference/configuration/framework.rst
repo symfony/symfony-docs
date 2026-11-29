@@ -657,6 +657,20 @@ which is much larger than the abbreviated one.
 
     The ``minimum_release_age`` option was introduced in Symfony 8.2.
 
+github_token
+............
+
+**type**: ``string`` **default**: ``null``
+
+The GitHub token used by the ``importmap:audit`` command to authenticate its
+requests to the GitHub advisory API and raise their rate limit. The token
+doesn't need any scope. When ``null``, the requests are anonymous. See
+:ref:`Run Security Audits on Your Dependencies <asset-mapper-audit>`.
+
+.. versionadded:: 8.3
+
+    The ``github_token`` option was introduced in Symfony 8.3.
+
 precompress
 ...........
 
