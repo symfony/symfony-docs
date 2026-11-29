@@ -498,6 +498,68 @@ The ``number`` formatter allows you to format numbers using Intl's :phpclass:`Nu
     // "9 988 776,65 €"
     echo $translator->trans('value_of_object', ['value' => 9988776.65]);
 
+.. _reference-message-format-translatable-money:
+
+Amounts in a Specific Currency
+..............................
+
+.. versionadded:: 8.3
+
+    The ``TranslatableMoney`` class was introduced in Symfony 8.3.
+
+The ``currency`` style takes the currency from the locale, so the previous
+example shows the same amount in dollars in English and in euros in French. When
+the currency doesn't depend on the locale (e.g. the total of an order paid in
+euros), use a placeholder without any function in the message:
+
+.. configuration-block::
+
+    .. code-block:: yaml
+
+        # translations/messages+intl-icu.en.yaml
+        order_total: 'Your order total is {total}'
+
+    .. code-block:: xml
+
+        <!-- translations/messages+intl-icu.en.xlf -->
+        <?xml version="1.0" encoding="UTF-8" ?>
+        <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+            <file source-language="en" datatype="plaintext" original="file.ext">
+                <body>
+                    <trans-unit id="order_total">
+                        <source>order_total</source>
+                        <target>Your order total is {total}</target>
+                    </trans-unit>
+                </body>
+            </file>
+        </xliff>
+
+    .. code-block:: php
+
+        // translations/messages+intl-icu.en.php
+        return [
+            'order_total' => 'Your order total is {total}',
+        ];
+
+Then, pass a :class:`Symfony\\Component\\Translation\\TranslatableMoney` object
+as the parameter. It formats the amount using the locale of the translation::
+
+    use Symfony\Component\Translation\TranslatableMessage;
+    use Symfony\Component\Translation\TranslatableMoney;
+
+    $parameters = ['total' => new TranslatableMoney(1249.90, 'EUR')];
+
+    // prints "Your order total is €1,249.90"
+    // if you translate this to e.g. French, the total would be shown as
+    // "1 249,90 €"
+    echo $translator->trans('order_total', $parameters);
+
+    // it also works in messages that are translated later (e.g. in a Twig template)
+    $message = new TranslatableMessage('order_total', $parameters);
+
+Like other :ref:`translatable objects <translatable-objects>`, you can also use
+it in messages that don't use the ICU format (e.g. with a ``%total%`` placeholder).
+
 .. _`online editor`: https://format-message.github.io/icu-message-format-for-translators/
 .. _`ICU MessageFormat`: https://unicode-org.github.io/icu/userguide/format_parse/messages/
 .. _`switch statement`: https://www.php.net/control-structures.switch
