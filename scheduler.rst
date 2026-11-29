@@ -246,6 +246,8 @@ For example::
 
     You can also define cron tasks using :ref:`the AsCronTask attribute <scheduler-attributes-cron-task>`.
 
+.. _scheduler-hashed-cron-expressions:
+
 Hashed Cron Expressions
 .......................
 
