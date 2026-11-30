@@ -193,7 +193,11 @@ trigger as well as the decorators by calling the
 and :method:`Symfony\\Component\\Scheduler\\Trigger\\AbstractDecoratedTrigger::decorators`
 methods::
 
-    $trigger = new ExcludeTimeTrigger(new JitterTrigger(CronExpressionTrigger::fromSpec('#midnight', new MyMessage())));
+    $trigger = new ExcludeTimeTrigger(
+        new JitterTrigger(CronExpressionTrigger::fromSpec('#midnight', 'my task')),
+        new \DateTimeImmutable('2025-12-24'),
+        new \DateTimeImmutable('2025-12-26'),
+    );
 
     $trigger->inner(); // CronExpressionTrigger
     $trigger->decorators(); // [ExcludeTimeTrigger, JitterTrigger]
@@ -250,7 +254,7 @@ You can add a hash symbol (``#``) in expressions to generate random values.
 Although the values are random, they are predictable and consistent because they
 are generated based on the message. A message with the string representation ``my task``
 and a defined frequency of ``# # * * *`` will have an idempotent frequency
-of ``56 20 * * *`` (every day at 8:56pm).
+of ``30 0 * * *`` (every day at 12:30am).
 
 You can also use hash ranges (``#(x-y)``) to define the list of possible values
 for that random part. For example, ``# #(0-7) * * *`` means daily, some time
@@ -338,7 +342,7 @@ as services that implement :class:`Symfony\\Component\\Scheduler\\Trigger\\Trigg
 
 For example, if you want to send customer reports daily except for holiday periods::
 
-    // src/Scheduler/Trigger/NewUserWelcomeEmailHandler.php
+    // src/Scheduler/Trigger/ExcludeHolidaysTrigger.php
     namespace App\Scheduler\Trigger;
 
     class ExcludeHolidaysTrigger implements TriggerInterface
