@@ -1778,7 +1778,7 @@ Filtering Logs by Channel
 .........................
 
 In high verbosity modes, the logs of all
-:doc:`channels </logging/channels_handlers>` can make the output hard to read.
+:ref:`channels <logging-channels>` can make the output hard to read.
 For example, when a command fails while calling an external API, you may only
 want to see the logs of the ``http_client`` channel. Instead of changing the
 ``channels`` option of the handler and clearing the cache, define the
