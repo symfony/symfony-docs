@@ -173,6 +173,13 @@ as the third argument to the ``validate()`` method::
 If no groups are specified, all constraints that belong to the group ``Default``
 will be applied.
 
+.. deprecated:: 8.3
+
+    Using ``*`` as a validation group name was deprecated in Symfony 8.3
+    because this name is reserved for future use. This applies to the
+    ``groups`` option of constraints, to group sequences and to the groups
+    passed to the validator. Rename any group called ``*``.
+
 In a full-stack Symfony project, you'll usually work with validation indirectly
 through the form library. For information on how to use validation groups inside
 forms, see
