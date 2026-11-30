@@ -1,0 +1,17 @@
+---------------------------------------------------------------------------
+
+by xosofox at 2026-11-29T12:29:52Z
+
+Needs to be merged, current master prevents new docs to build successfully
+
+---------------------------------------------------------------------------
+
+by xosofox at 2026-11-29T12:57:36Z
+
+Just wondering if it should not be </logging#logging-channels>?
+
+---------------------------------------------------------------------------
+
+by Amoifr at 2026-11-29T16:10:21Z
+
+Thanks for the support! 🙂 `:doc:` only links to whole pages and doesn't take an anchor, so for a section the docs use `:ref:` with the label instead (there's a `.. _logging-channels:` label right above that section in `logging.rst`). That's the form used everywhere else in the repo, and the build is green with it.
