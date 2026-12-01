@@ -101,6 +101,73 @@ the same origin as your application, which also works with HTTPS (see
 
 If you use the Docker integration, a hub is already running.
 
+Using FrankenPHP's Built-in Hub
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+`FrankenPHP`_ embeds a Mercure hub. If your application runs on FrankenPHP
+with `its Mercure support`_ enabled, MercureBundle can publish updates directly
+in the same process, without sending HTTP requests or generating publisher
+JWTs. To do so, leave the ``url`` option empty (or leave the ``MERCURE_URL``
+env var empty or undefined) and only set ``public_url``, which is the URL that
+browsers use to subscribe:
+
+.. configuration-block::
+
+    .. code-block:: yaml
+
+        # config/packages/mercure.yaml
+        mercure:
+            hubs:
+                default:
+                    # don't define the 'url' option
+                    public_url: '%env(string:MERCURE_PUBLIC_URL)%'
+                    jwt:
+                        # still needed to sign the JWT of subscribers
+                        # (e.g. to receive private updates)
+                        secret: '%env(string:MERCURE_JWT_SECRET)%'
+
+    .. code-block:: xml
+
+        <!-- config/packages/mercure.xml -->
+        <?xml version="1.0" encoding="UTF-8" ?>
+        <config>
+            <!-- don't define the 'url' option -->
+            <hub
+                name="default"
+                public_url="%env(string:MERCURE_PUBLIC_URL)%"
+            >
+                <!-- still needed to sign the JWT of subscribers
+                     (e.g. to receive private updates) -->
+                <jwt secret="%env(string:MERCURE_JWT_SECRET)%"/>
+            </hub>
+        </config>
+
+    .. code-block:: php
+
+        // config/packages/mercure.php
+        $container->loadFromExtension('mercure', [
+            'hubs' => [
+                'default' => [
+                    // don't define the 'url' option
+                    'public_url' => '%env(string:MERCURE_PUBLIC_URL)%',
+                    'jwt' => [
+                        // still needed to sign the JWT of subscribers
+                        // (e.g. to receive private updates)
+                        'secret' => '%env(string:MERCURE_JWT_SECRET)%',
+                    ],
+                ],
+            ],
+        ]);
+
+Publishing in the same process only works in code run by FrankenPHP (HTTP
+requests and FrankenPHP workers). Console commands (including
+``messenger:consume`` and the loading of data fixtures) run in a separate PHP
+CLI process, so publishing updates from them throws an exception. This also
+applies to entities broadcast by Symfony UX Turbo or API Platform when a
+command changes them. To publish updates from those processes, set the ``url``
+option to the URL of the hub. MercureBundle will then publish all updates via
+HTTP requests signed with a publisher JWT.
+
 Configuration
 -------------
 
@@ -763,6 +830,8 @@ Going Further
 .. _`high-level implementations`: https://mercure.rocks/docs/ecosystem/awesome
 .. _`In this recording`: https://www.youtube.com/watch?v=UI1l0JOjLeI
 .. _`Mercure.rocks`: https://mercure.rocks
+.. _`FrankenPHP`: https://frankenphp.dev
+.. _`its Mercure support`: https://frankenphp.dev/docs/mercure/
 .. _`Symfony Docker`: https://github.com/dunglas/symfony-docker/
 .. _`API Platform distribution`: https://api-platform.com/docs/distribution/
 .. _`JSON Web Token`: https://tools.ietf.org/html/rfc7519
