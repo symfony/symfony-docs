@@ -338,6 +338,39 @@ flag::
     $date = Yaml::parse('2016-05-27', Yaml::PARSE_DATETIME);
     var_dump($date::class); // DateTime
 
+To keep these values exactly as they are written, use the
+``PARSE_DATETIME_AS_STRING`` flag. This is useful when parsing documents that
+you don't control and whose dates must be treated as strings (e.g. OpenAPI
+documents)::
+
+    $yaml = <<<'YAML'
+    published_at: 2016-05-27
+    updated_at: 2016-05-27 02:59:43
+    2016-05-28: Release day
+    YAML;
+
+    Yaml::parse($yaml);
+    // [
+    //     'published_at' => 1464307200,
+    //     'updated_at' => 1464317983,
+    //     1464393600 => 'Release day',
+    // ]
+
+    // the flag applies to both mapping keys and values
+    Yaml::parse($yaml, Yaml::PARSE_DATETIME_AS_STRING);
+    // [
+    //     'published_at' => '2016-05-27',
+    //     'updated_at' => '2016-05-27 02:59:43',
+    //     '2016-05-28' => 'Release day',
+    // ]
+
+This flag doesn't validate the values as dates (e.g. ``2016-02-30`` is returned
+as ``'2016-02-30'``) and it can't be combined with the ``PARSE_DATETIME`` flag.
+
+.. versionadded:: 8.3
+
+    The ``PARSE_DATETIME_AS_STRING`` flag was introduced in Symfony 8.3.
+
 Dumping Multi-line Literal Blocks
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
