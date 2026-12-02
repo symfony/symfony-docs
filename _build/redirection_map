@@ -99,7 +99,7 @@
 /cookbook/bundles/inheritance /bundles/inheritance
 /cookbook/bundles/installation /bundles
 /cookbook/bundles/override /bundles/override
-/cookbook/bundles/prepend_extension /bundles/prepend_extension
+/cookbook/bundles/prepend_extension /bundles/configuration#bundles-prepend-extension
 /cookbook/bundles/remove /bundles
 /bundles/remove /bundles
 /cookbook/cache/form_csrf_caching /http_cache/form_csrf_caching
@@ -113,7 +113,7 @@
 /cookbook/configuration/micro-kernel-trait /configuration/micro_kernel_trait
 /cookbook/configuration/index /configuration
 /cookbook/configuration/override_dir_structure /configuration/override_dir_structure
-/cookbook/configuration/using_parameters_in_dic /configuration/using_parameters_in_dic
+/cookbook/configuration/using_parameters_in_dic /bundles/configuration#bundles-configuration-parameter-defaults
 /cookbook/configuration/web_server_configuration /setup/web_server_configuration
 /cookbook/console/command_in_controller /console#console-command-in-controller
 /cookbook/console/commands_as_services /console#console-registering-commands
@@ -126,7 +126,7 @@
 /console/usage /console
 /cookbook/controller/csrf_token_validation /security/csrf
 /cookbook/controller/error_pages /controller/error_pages
-/cookbook/controller/forwarding /controller/forwarding
+/cookbook/controller/forwarding /controller#controller-forwarding
 /cookbook/controller/index /controller
 /cookbook/controller/service /controller/service
 /cookbook/controller/upload_file /controller/upload_file
@@ -211,7 +211,7 @@
 /cookbook/routing/redirect_in_config /routing/redirect_in_config
 /cookbook/routing/redirect_trailing_slash /routing/redirect_trailing_slash
 /cookbook/routing/requirements /routing/requirements
-/cookbook/routing/routing_from_database /routing/routing_from_database
+/cookbook/routing/routing_from_database /routing/custom_route_loader
 /cookbook/routing/scheme /routing/scheme
 /cookbook/routing/service_container_parameters /routing/service_container_parameters
 /cookbook/routing/slash_in_parameter /routing/slash_in_parameter
@@ -591,7 +591,7 @@
 /messenger/handler_results /messenger#messenger-getting-handler-results
 /messenger/dispatch_after_current_bus /messenger#messenger-transactional-messages
 /messenger/multiple_buses /messenger#messenger-multiple-buses
-/frontend/encore/server-data /frontend/server-data
+/frontend/encore/server-data /templates#templates-passing-data-to-javascript
 /components/string /string
 /testing/http_authentication /testing#testing_logging_in_users
 /doctrine/registration_form /security#security-make-registration-form
@@ -621,7 +621,7 @@
 /components/cache/psr6_psr16_adapters /cache#cache-psr6-psr16-adapters
 /components/cache/adapters/apcu_adapter /cache/adapters/apcu_adapter
 /components/cache/adapters/array_cache_adapter /cache/adapters/array_cache_adapter
-/components/cache/adapters/chain_adapter /cache/adapters/chain_adapter
+/components/cache/adapters/chain_adapter /cache#cache-chain
 /components/cache/adapters/couchbasecollection_adapter /cache/adapters/couchbasecollection_adapter
 /components/cache/adapters/doctrine_dbal_adapter /cache/adapters/doctrine_dbal_adapter
 /components/cache/adapters/filesystem_adapter /cache/adapters/filesystem_adapter
@@ -712,3 +712,9 @@
 /logging/handlers /logging#logging-elasticsearch-handler
 /logging/channels_handlers /logging#logging-channels
 /logging/processors /logging#logging-processors
+/controller/forwarding /controller#controller-forwarding
+/cache/adapters/chain_adapter /cache#cache-chain
+/configuration/using_parameters_in_dic /bundles/configuration#bundles-configuration-parameter-defaults
+/bundles/prepend_extension /bundles/configuration#bundles-prepend-extension
+/frontend/server-data /templates#templates-passing-data-to-javascript
+/routing/routing_from_database /routing/custom_route_loader

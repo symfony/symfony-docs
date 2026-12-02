@@ -164,7 +164,7 @@ Specifics for Asset Mapper
 
 To make your bundle's assets work with AssetMapper, you must add the ``importmap``
 config like above in your ``package.json`` file, and
-:doc:`prepend some configuration </bundles/prepend_extension>` to the
+:ref:`prepend some configuration <bundles-prepend-extension>` to the
 container::
 
     namespace Acme\FeatureBundle;

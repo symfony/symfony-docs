@@ -418,10 +418,12 @@ configuration file - you can call the
 .. note::
 
     For more advanced uses, check out the `ChainRouter`_ provided by the Symfony
-    CMF project. This router allows applications to use two or more routers
-    combined, for example to keep using the default Symfony routing system when
-    writing a custom router.
+    CMF project, which combines two or more routers (e.g. to keep using the
+    default Symfony routing system next to a custom router). The same project
+    provides the `DynamicRouter`_, which loads routes from a database instead of
+    caching them (e.g. when users can edit the URLs of the application).
 
 .. _`OpenAPI-Symfony-Routing`: https://github.com/Tobion/OpenAPI-Symfony-Routing
 .. _`SonataAdminBundle`: https://github.com/sonata-project/SonataAdminBundle
-.. _`ChainRouter`: https://symfony.com/doc/current/cmf/components/routing/chain.html
+.. _`ChainRouter`: https://symfony.com/bundles/CMFRoutingBundle/current/routing-component/chain.html
+.. _`DynamicRouter`: https://symfony.com/bundles/CMFRoutingBundle/current/routing-bundle/dynamic.html

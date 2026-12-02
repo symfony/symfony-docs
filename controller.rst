@@ -174,6 +174,49 @@ change this::
 
     Browser caching of ``308`` redirects was introduced in Symfony 8.2.
 
+.. _controller-forwarding:
+
+Forwarding to Another Controller
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Instead of redirecting the user's browser, the ``forward()`` method makes an
+internal sub-request that calls another controller and returns the
+:class:`Symfony\\Component\\HttpFoundation\\Response` object created by that
+controller::
+
+    public function index(string $name): Response
+    {
+        $response = $this->forward('App\Controller\OtherController::fancy', [
+            'name' => $name,
+            'color' => 'green',
+        ]);
+
+        // ... further modify the response or return it directly
+
+        return $response;
+    }
+
+The array passed as the second argument becomes the arguments of the target
+controller. Symfony matches them by name, so their order doesn't matter::
+
+    public function fancy(string $name, string $color): Response
+    {
+        // ... create and return a Response object
+    }
+
+.. note::
+
+    In the target controller, Twig's ``app.current_route``,
+    ``app.current_route_parameters`` and ``_route_params`` are empty. You can
+    set them by adding the ``_route`` and ``_route_params`` keys to the array
+    passed to ``forward()``::
+
+        $response = $this->forward('App\Controller\OtherController::fancy', [
+            // ...
+            '_route' => '...',
+            '_route_params' => ['...' => '...'],
+        ]);
+
 .. _controller-rendering-templates:
 
 Rendering Templates
