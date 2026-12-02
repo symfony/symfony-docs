@@ -93,9 +93,7 @@ follows:
                 <!-- or type="state_machine" -->
                 <framework:workflow name="blog_publishing" type="workflow">
                     <framework:audit-trail enabled="true"/>
-                    <framework:marking-store type="single_state">
-                        <framework:argument>currentPlace</framework:argument>
-                    </framework:marking-store>
+                    <framework:marking-store type="method" property="currentPlace"/>
                     <framework:support>App\Entity\BlogPost</framework:support>
                     <framework:initial-marking>draft</framework:initial-marking>
 
@@ -269,25 +267,18 @@ you must declare a setter to write your property::
 
 .. note::
 
-    The marking store type could be "multiple_state" or "single_state". A single
-    state marking store does not support a model being in multiple places at the
-    same time. This means a "workflow" must use a "multiple_state" marking store
-    and a "state_machine" must use a "single_state" marking store. Symfony
-    configures the marking store according to the "type" by default, so it's
-    preferable to not configure it.
-
-    A single state marking store uses a ``string`` to store the data. A multiple
-    state marking store uses an ``array`` to store the data. If no state marking
-    store is defined you have to return ``null`` in both cases (e.g. the above
-    example should define a return type like ``App\Entity\BlogPost::getCurrentPlace(): ?array``
-    or like ``App\Entity\BlogPost::getCurrentPlace(): ?string``).
+    A ``state_machine`` can only be in one place at a time, so its marking store
+    uses a ``string`` to store the data. A ``workflow`` can be in multiple places
+    at the same time, so its marking store uses an ``array``. Symfony configures
+    the marking store according to the workflow ``type``. If the subject has no
+    marking yet, the getter must return ``null`` (e.g. define the return type as
+    ``getCurrentPlace(): ?string`` or ``getCurrentPlace(): ?array``).
 
 .. tip::
 
-    The ``marking_store.type`` (the default value depends on the ``type`` value)
-    and ``property`` (default value ``['marking']``) attributes of the
-    ``marking_store`` option are optional. If omitted, their default values will
-    be used. It's highly recommended to use the default value.
+    The ``type`` (default value ``method``) and ``property`` (default value
+    ``marking``) options of ``marking_store`` are optional. If omitted, their
+    default values are used. It's highly recommended to use the default values.
 
 .. tip::
 
@@ -427,9 +418,7 @@ and transitions:
             <framework:config>
                 <!-- or type="state_machine" -->
                 <framework:workflow name="blog_publishing" type="workflow" places="App\Enumeration\BlogPostStatus::*">
-                    <framework:marking-store type="single_state">
-                        <framework:argument>status</framework:argument>
-                    </framework:marking-store>
+                    <framework:marking-store type="method" property="status"/>
                     <framework:support>App\Entity\BlogPost</framework:support>
                     <framework:initial-marking>draft</framework:initial-marking>
 
@@ -457,7 +446,7 @@ and transitions:
         use Symfony\Config\FrameworkConfig;
 
         return static function (FrameworkConfig $framework): void {
-            $blogPublishing = $framework->workflows()->workflows('blog_publishing');
+            $blogPublishing = $framework->workflows()->workflow('blog_publishing');
             $blogPublishing
                 ->type('workflow')
                 ->supports([BlogPost::class])
@@ -552,18 +541,17 @@ when needed and vice versa when working with your objects::
         .. code-block:: php
 
             // config/packages/workflow.php
-            use App\Entity\BlogPost;
             use App\Enumeration\BlogPostStatus;
             use Symfony\Config\FrameworkConfig;
 
             return static function (FrameworkConfig $framework): void {
-                $blogPublishing = $framework->workflows()->workflows('my_workflow_name');
+                $myWorkflow = $framework->workflows()->workflow('my_workflow_name');
 
                 // with constants:
-                $blogPublishing->places('App\Workflow\MyWorkflow::PLACE_*');
+                $myWorkflow->places('App\Workflow\MyWorkflow::PLACE_*');
 
                 // with enums:
-                $blogPublishing->places(BlogPostStatus::cases());
+                $myWorkflow->places(BlogPostStatus::cases());
 
                 // ...
             };
@@ -690,9 +678,7 @@ and track the process with a stopwatch. You can use weighted transitions to mode
 
             <framework:config>
                 <framework:workflow name="make_table" type="workflow">
-                    <framework:marking-store type="method">
-                        <framework:argument>marking</framework:argument>
-                    </framework:marking-store>
+                    <framework:marking-store type="method" property="marking"/>
                     <framework:support>App\Entity\TableProject</framework:support>
                     <framework:initial-marking>init</framework:initial-marking>
 
@@ -735,7 +721,7 @@ and track the process with a stopwatch. You can use weighted transitions to mode
         use Symfony\Config\FrameworkConfig;
 
         return static function (FrameworkConfig $framework): void {
-            $makeTable = $framework->workflows()->workflows('make_table');
+            $makeTable = $framework->workflows()->workflow('make_table');
             $makeTable
                 ->type('workflow')
                 ->supports([TableProject::class])
@@ -1425,8 +1411,8 @@ transition. The value of this option is any valid expression created with the
                             from: draft
                             to:   reviewed
                         publish:
-                            # or "is_remember_me", "is_fully_authenticated", "is_granted", "is_valid"
-                            guard: "is_authenticated"
+                            # or "is_remember_me()", "is_fully_authenticated()", "is_granted(...)", "is_valid(...)"
+                            guard: "is_authenticated()"
                             from: reviewed
                             to:   published
                         reject:
@@ -1460,15 +1446,15 @@ transition. The value of this option is any valid expression created with the
                     </framework:transition>
 
                     <framework:transition name="publish">
-                        <!-- or "is_remember_me", "is_fully_authenticated", "is_granted" -->
-                        <framework:guard>is_authenticated</framework:guard>
+                        <!-- or "is_remember_me()", "is_fully_authenticated()", "is_granted(...)", "is_valid(...)" -->
+                        <framework:guard>is_authenticated()</framework:guard>
                         <framework:from>reviewed</framework:from>
                         <framework:to>published</framework:to>
                     </framework:transition>
 
                     <framework:transition name="reject">
-                        <!-- or any valid expression language with "subject" referring to the post -->
-                        <framework:guard>is_granted("ROLE_ADMIN") and subject.isStatusReviewed()</framework:guard>
+                        <!-- or any valid expression language with "subject" referring to the supported object -->
+                        <framework:guard>is_granted("ROLE_ADMIN") and subject.isRejectable()</framework:guard>
                         <framework:from>reviewed</framework:from>
                         <framework:to>rejected</framework:to>
                     </framework:transition>
@@ -1496,15 +1482,15 @@ transition. The value of this option is any valid expression created with the
 
             $blogPublishing->transition()
                 ->name('publish')
-                    // or "is_remember_me", "is_fully_authenticated", "is_granted"
-                    ->guard('is_authenticated')
+                    // or "is_remember_me()", "is_fully_authenticated()", "is_granted(...)", "is_valid(...)"
+                    ->guard('is_authenticated()')
                     ->from('reviewed')
                     ->to('published');
 
             $blogPublishing->transition()
                 ->name('reject')
-                    // or any valid expression language with "subject" referring to the post
-                    ->guard('is_granted("ROLE_ADMIN") and subject.isStatusReviewed()')
+                    // or any valid expression language with "subject" referring to the supported object
+                    ->guard('is_granted("ROLE_ADMIN") and subject.isRejectable()')
                     ->from('reviewed')
                     ->to('rejected');
         };
@@ -1621,7 +1607,7 @@ it:
     .. code-block:: php
 
         // config/packages/workflow.php
-        use App\Workflow\MarkingStore\ReflectionMarkingStore;
+        use App\Workflow\MarkingStore\BlogPostMarkingStore;
         use Symfony\Config\FrameworkConfig;
 
         return static function (FrameworkConfig $framework): void {
@@ -1725,7 +1711,7 @@ be only the title of the workflow or very complex objects:
                     transitions:
                         to_review:
                             from: draft
-                            to:   review
+                            to:   reviewed
                             metadata:
                                 priority: 0.5
                         publish:
@@ -1759,7 +1745,7 @@ be only the title of the workflow or very complex objects:
                     <!-- ... -->
                     <framework:transition name="to_review">
                         <framework:from>draft</framework:from>
-                        <framework:to>review</framework:to>
+                        <framework:to>reviewed</framework:to>
                         <framework:metadata>
                             <framework:priority>0.5</framework:priority>
                         </framework:metadata>
