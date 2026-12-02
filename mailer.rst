@@ -112,6 +112,7 @@ Service               Install with                                        Webhoo
 `Scaleway`_           ``composer require symfony/scaleway-mailer``        yes
 `SendGrid`_           ``composer require symfony/sendgrid-mailer``        yes
 `Sweego`_             ``composer require symfony/sweego-mailer``          yes
+`Teneo`_              ``composer require symfony/teneo-mailer``           yes
 `TurboSMTP`_          ``composer require symfony/turbo-smtp-mailer``      yes
 `Zoho CPaaS`_         ``composer require symfony/zoho-cpaas-mailer``
 ===================== =================================================== ===============
@@ -121,6 +122,10 @@ Service               Install with                                        Webhoo
     The ``MailKite``, ``PufferPost``, ``TurboSMTP``, ``Cloudflare`` and
     ``Zoho CPaaS`` integrations were introduced in Symfony 8.2.
     Webhook support for ``Scaleway`` was also introduced in Symfony 8.2.
+
+.. versionadded:: 8.3
+
+    The ``Teneo`` integration was introduced in Symfony 8.3.
 
 .. note::
 
@@ -264,6 +269,10 @@ third-party provider:
 |                        | - HTTP n/a                                                                                |
 |                        | - API ``sweego+api://API_KEY@default``                                                    |
 +------------------------+-------------------------------------------------------------------------------------------+
+| `Teneo`_               | - SMTP ``teneo+smtp://RELAY_ACCOUNT:PASSWORD@default``                                    |
+|                        | - HTTP ``teneo+https://RELAY_ACCOUNT:PASSWORD@default``                                   |
+|                        | - API n/a                                                                                 |
++------------------------+-------------------------------------------------------------------------------------------+
 | `TurboSMTP`_           | - SMTP ``turbosmtp+smtp://KEY:SECRET@default``                                            |
 |                        | - HTTP n/a                                                                                |
 |                        | - API ``turbosmtp+api://KEY:SECRET@default``                                              |
@@ -343,6 +352,15 @@ third-party provider:
 
         Support for configuring the port in the ``ses+smtp`` DSN was introduced
         in Symfony 8.1.
+
+.. note::
+
+    ``teneo`` is an alias for ``teneo+smtp``. The DSN user is the name of the
+    relay account (for example ``orders``) or its full login
+    (``mailclass-orders@tlsrelay.teneo.be``, with the ``@`` URL-encoded as
+    ``%40``). The HTTP transport posts the complete message and needs the name
+    of the relay account, which it reads from the login or from the
+    ``mailclass`` option (``teneo+https://orders:PASSWORD@default?mailclass=orders``).
 
 .. note::
 
@@ -2552,6 +2570,9 @@ The following transports currently support tags and metadata:
 * Mandrill
 * Postmark
 * Sendgrid
+* Teneo (all tags of a message are sent as one comma-separated ``X-Tag`` header and
+  all metadata as one JSON ``X-Metadata`` header of at most 986 bytes, so a tag
+  cannot contain a comma)
 
 The following transports only support tags:
 
@@ -3103,6 +3124,7 @@ sent by the previous requests of the test.
 .. _`RFC 5546`: https://www.ietf.org/rfc/rfc5546.txt
 .. _`RFC 6047`: https://www.ietf.org/rfc/rfc6047.txt
 .. _`Sweego`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Mailer/Bridge/Sweego/README.md
+.. _`Teneo`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Mailer/Bridge/Teneo/README.md
 .. _`TurboSMTP`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Mailer/Bridge/TurboSmtp/README.md
 .. _`Zoho CPaaS`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Mailer/Bridge/ZohoCpaas/README.md
 .. _`RFC 5322`: https://www.ietf.org/rfc/rfc5322.txt
