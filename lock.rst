@@ -1190,8 +1190,8 @@ When the first parameter is a:
 
 ``MongoDB\Collection``:
 
-- ``$options['database']`` is ignored
-- ``$options['collection']`` is ignored
+- ``$options['database']`` overrides the database of the collection
+- ``$options['collection']`` overrides the name of the collection
 
 ``MongoDB\Client``:
 
@@ -1200,8 +1200,10 @@ When the first parameter is a:
 
 MongoDB Connection String:
 
-- ``$options['database']`` is used otherwise ``/path`` from the DSN, at least one is mandatory
-- ``$options['collection']`` is used otherwise ``?collection=`` from the DSN, at least one is mandatory
+- ``/path`` from the DSN takes precedence over ``$options['database']``; at
+  least one of them is mandatory
+- ``?collection=`` from the DSN takes precedence over
+  ``$options['collection']``; at least one of them is mandatory
 
 .. note::
 
@@ -1237,10 +1239,11 @@ synchronized clocks for lock expiry to occur at the correct time. To ensure
 locks don't expire prematurely, the lock TTL should be set with enough extra
 time in ``expireAfterSeconds`` to account for any clock drift between nodes.
 
-``writeConcern`` and ``readConcern`` are not specified by MongoDbStore,
-meaning the collection's settings will take effect. ``readPreference`` is
-``primary`` for all queries. Read more about
-`Replica Set Read and Write Semantics`_ in MongoDB.
+``MongoDbStore`` doesn't set ``readConcern``, so the collection's setting
+(inherited from the client by default) applies. All write queries use the
+``majority`` ``writeConcern`` and all read queries use the ``primary``
+``readPreference``. Read more about `Replica Set Read and Write Semantics`_ in
+MongoDB.
 
 .. _lock-store-mysql:
 
