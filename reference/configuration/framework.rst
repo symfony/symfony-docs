@@ -3876,6 +3876,14 @@ Throw PHP errors as ``\ErrorException`` instances. The parameter
         Setting the ``debug.error_handler.throw_at`` parameter to a bit
         field that throws only some PHP errors was deprecated in Symfony 8.3.
 
+.. deprecated:: 8.3
+
+    The ``setDefaultLogger()``, ``setLoggers()``, ``throwAt()``, ``scopeAt()``,
+    ``traceAt()`` and ``screamAt()`` methods of the
+    :class:`Symfony\\Component\\ErrorHandler\\ErrorHandler` class were deprecated
+    in Symfony 8.3 in favor of the
+    :method:`Symfony\\Component\\ErrorHandler\\ErrorHandler::configure` method.
+
 profiler
 ~~~~~~~~
 
