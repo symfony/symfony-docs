@@ -308,7 +308,7 @@ you can use them when defining your cache pools:
     (either PHP files or APCu).
 
 The component provides some other adapters that are not pre-configured as
-services in Symfony applications (e.g. ``ChainAdapter`` and
+services in Symfony applications (e.g. ``PhpArrayAdapter`` and
 ``PhpFilesAdapter``). Read the dedicated article of each adapter to learn how
 to configure and use them:
 
@@ -756,7 +756,9 @@ in order from fastest to slowest.
 
 If an error happens when storing an item in a pool, Symfony stores it in the
 other pools and no exception is thrown. Later, when the item is retrieved,
-Symfony stores the item automatically in all the missing pools.
+Symfony stores the item automatically in all the missing pools. If the item
+doesn't define its own expiration and the chain defines a default lifetime,
+the copies stored in those pools expire after that lifetime.
 
 .. configuration-block::
 
@@ -809,6 +811,9 @@ Symfony stores the item automatically in all the missing pools.
                 RedisAdapter::createConnection('redis://user:password@example.com')
             ),
         ], 31536000); // one year
+
+Cache chains can also :ref:`prune expired items <component-cache-cache-pool-prune>`
+in the pools that support it.
 
 Creating Sub-Namespaces
 -----------------------
@@ -1446,7 +1451,7 @@ To solve this, the component provides the
 all the expired items from the storage. The adapters that need this feature
 implement it:
 
-* :doc:`ChainAdapter </cache/adapters/chain_adapter>`
+* :ref:`ChainAdapter <cache-chain>`
 * :doc:`FilesystemAdapter </cache/adapters/filesystem_adapter>` and
   :doc:`PhpFilesAdapter </cache/adapters/php_files_adapter>`
 * :doc:`DoctrineDbalAdapter </cache/adapters/doctrine_dbal_adapter>`,
@@ -1483,7 +1488,7 @@ adapter::
 
     Support for pruning ``RedisTagAwareAdapter`` was introduced in Symfony 8.2.
 
-The :doc:`ChainAdapter </cache/adapters/chain_adapter>` implementation does not directly
+The :ref:`ChainAdapter <cache-chain>` implementation does not directly
 contain any pruning logic itself. Instead, when calling the chain adapter's
 :method:`Symfony\\Component\\Cache\\Adapter\\ChainAdapter::prune` method, the call is delegated to all
 its compatible cache adapters (and those that do not implement ``PruneableInterface`` are

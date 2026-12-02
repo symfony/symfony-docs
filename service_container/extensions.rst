@@ -253,8 +253,8 @@ An extension can prepend the configuration of any other extension before the
         }
     }
 
-For more details, see :doc:`/bundles/prepend_extension`, which is specific to
-the Symfony Framework, but contains more details about this feature.
+Read how to :ref:`modify the configuration of another bundle <bundles-prepend-extension>`
+for more details about this feature in Symfony applications.
 
 .. _components-di-compiler-pass:
 

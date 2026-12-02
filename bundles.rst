@@ -287,7 +287,6 @@ Learn more
 * :doc:`/bundles/best_practices`
 * :doc:`/bundles/configuration`
 * :doc:`/bundles/extension`
-* :doc:`/bundles/prepend_extension`
 
 .. _`third-party bundles`: https://github.com/search?q=topic%3Asymfony-bundle&type=Repositories
 .. _`PSR-4`: https://www.php-fig.org/psr/psr-4/
