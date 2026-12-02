@@ -8,4 +8,3 @@ Bundles
     best_practices
     configuration
     extension
-    prepend_extension

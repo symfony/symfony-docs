@@ -218,11 +218,6 @@ load the correct services and parameters inside an "Extension" class.
     that class. In other words, the extension class defines all the public
     configuration settings for which backward compatibility will be maintained.
 
-.. seealso::
-
-    For parameter handling within a dependency injection container see
-    :doc:`/configuration/using_parameters_in_dic`.
-
 Processing the ``$configs`` Array
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -428,13 +423,266 @@ In your extension, you can load this and dynamically set its arguments::
             // ... now use the flat $config array
         }
 
+.. _bundles-configuration-parameter-defaults:
+
+Using Container Parameters as Default Values
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Sometimes the default value of an option depends on a container parameter. For
+example, a ``logging`` option that is enabled only when the application runs
+in debug mode::
+
+    // inside the Configuration class
+    $treeBuilder->getRootNode()
+        ->children()
+            ->booleanNode('logging')->defaultValue('%kernel.debug%')->end()
+        ->end()
+    ;
+
+    // inside the extension class
+    $config = $this->processConfiguration($configuration, $configs);
+
+    // when users don't set the option, this is the '%kernel.debug%' string,
+    // which PHP always considers true
+    if ($config['logging']) {
+        // ...
+    }
+
+Symfony resolves the parameters that users write in their configuration files
+(e.g. ``logging: '%kernel.debug%'``) before passing them to the extension.
+However, the Config component knows nothing about container parameters, so it
+returns the default value as the ``%kernel.debug%`` string. This works when
+you only pass the value to a service argument or to another parameter, because
+the container resolves it later. It doesn't work when the extension needs the
+real value.
+
+In that case, define the option without a default value, describe the fallback
+with ``info()`` and resolve it when loading the configuration::
+
+    // inside the Configuration class
+    $treeBuilder->getRootNode()
+        ->children()
+            ->booleanNode('logging')
+                ->info('Defaults to the value of the "kernel.debug" parameter')
+            ->end()
+        ->end()
+    ;
+
+    // inside the extension class (in bundles extending AbstractBundle, do this
+    // in loadExtension() using its $config and $builder arguments)
+    $config = $this->processConfiguration($configuration, $configs);
+
+    // the processed config doesn't contain the option when users don't set it
+    $isLoggingEnabled = $config['logging']
+        ?? $container->getParameter('kernel.debug');
+
+.. _bundles-prepend-extension:
+
 Modifying the Configuration of Another Bundle
 ---------------------------------------------
 
-If you have multiple bundles that depend on each other, it may be useful to
-allow one ``Extension`` class to modify the configuration passed to another
-bundle's ``Extension`` class. This can be achieved using a prepend extension.
-For more details, see :doc:`/bundles/prepend_extension`.
+When building reusable and extensible applications, developers often have to
+choose between creating a single large bundle or multiple smaller bundles. A
+single bundle doesn't allow users to remove the features they don't use.
+Multiple bundles make configuration repetitive, because users must define the
+same settings in several bundles.
+
+To avoid this, a bundle can prepend settings to the configuration of any other
+bundle, as if the user had written them in the application configuration. For
+example, you can use this to configure the entity manager name used by
+multiple bundles or to enable an optional feature that depends on another
+bundle being loaded as well.
+
+Since these settings are prepended, the settings defined explicitly in the
+``config/*`` files override them. If more than one bundle prepends the same
+option of the same extension, the bundle that is registered **first** takes
+priority: bundles registered later won't override that option.
+
+Prepending Configuration in the Bundle Class
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+In bundles extending the :class:`Symfony\\Component\\HttpKernel\\Bundle\\AbstractBundle`
+class, define the :method:`Symfony\\Component\\HttpKernel\\Bundle\\AbstractBundle::prependExtension`
+method::
+
+    // src/AcmeHelloBundle.php
+    namespace Acme\HelloBundle;
+
+    use Symfony\Component\DependencyInjection\ContainerBuilder;
+    use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
+    use Symfony\Component\HttpKernel\Bundle\AbstractBundle;
+
+    class AcmeHelloBundle extends AbstractBundle
+    {
+        public function prependExtension(ContainerConfigurator $container, ContainerBuilder $builder): void
+        {
+            // prepend some config options
+            $builder->prependExtensionConfig('framework', [
+                'cache' => ['prefix_seed' => 'acme/hello'],
+            ]);
+
+            // prepend the config defined in a file
+            $container->import('../config/packages/cache.php');
+        }
+    }
+
+.. note::
+
+    The ``prependExtension()`` method is called only at compile time.
+
+.. versionadded:: 7.1
+
+    Prepending the configuration imported with the
+    :method:`Symfony\\Component\\DependencyInjection\\Loader\\Configurator\\ContainerConfigurator::import`
+    method inside ``prependExtension()`` was introduced in Symfony 7.1.
+
+Alternatively, pass ``true`` as the third argument of the
+:method:`Symfony\\Component\\DependencyInjection\\Loader\\Configurator\\ContainerConfigurator::extension`
+method to prepend the given configuration instead of appending it::
+
+    public function prependExtension(ContainerConfigurator $container, ContainerBuilder $builder): void
+    {
+        // ...
+
+        $container->extension('framework', [
+            'cache' => ['prefix_seed' => 'acme/hello'],
+        ], true);
+    }
+
+.. versionadded:: 7.1
+
+    The ``prepend`` parameter of the
+    :method:`Symfony\\Component\\DependencyInjection\\Loader\\Configurator\\ContainerConfigurator::extension`
+    method was added in Symfony 7.1.
+
+Prepending Configuration in the Extension Class
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+In bundles that define an extension class, make that class implement
+:class:`Symfony\\Component\\DependencyInjection\\Extension\\PrependExtensionInterface`::
+
+    // src/DependencyInjection/AcmeHelloExtension.php
+    namespace Acme\HelloBundle\DependencyInjection;
+
+    use Symfony\Component\DependencyInjection\ContainerBuilder;
+    use Symfony\Component\DependencyInjection\Extension\PrependExtensionInterface;
+    use Symfony\Component\HttpKernel\DependencyInjection\Extension;
+
+    class AcmeHelloExtension extends Extension implements PrependExtensionInterface
+    {
+        // ...
+
+        public function prepend(ContainerBuilder $container): void
+        {
+            // ...
+        }
+    }
+
+Symfony calls the :method:`Symfony\\Component\\DependencyInjection\\Extension\\PrependExtensionInterface::prepend`
+method of all extensions before calling the
+:method:`Symfony\\Component\\DependencyInjection\\Extension\\ExtensionInterface::load`
+method of any of them. Inside it, you have full access to the
+:class:`Symfony\\Component\\DependencyInjection\\ContainerBuilder` instance
+and you can call its
+:method:`Symfony\\Component\\DependencyInjection\\ContainerBuilder::prependExtensionConfig`
+method to prepend settings to any extension.
+
+The following example prepends a setting to the configuration of several
+bundles and disables an option in them when another bundle is not registered::
+
+    // src/DependencyInjection/AcmeHelloExtension.php
+    public function prepend(ContainerBuilder $container): void
+    {
+        $bundles = $container->getParameter('kernel.bundles');
+        if (!isset($bundles['AcmeGoodbyeBundle'])) {
+            // AcmeGoodbyeBundle is not registered, so set "use_acme_goodbye"
+            // to false in the config of "acme_something" and "acme_other";
+            // if the user sets it to true in their config/packages/ files,
+            // the final value will be true
+            foreach (['acme_something', 'acme_other'] as $name) {
+                if ($container->hasExtension($name)) {
+                    $container->prependExtensionConfig($name, [
+                        'use_acme_goodbye' => false,
+                    ]);
+                }
+            }
+        }
+
+        // get the configuration of AcmeHelloExtension (it's a list of configuration)
+        $configs = $container->getExtensionConfig($this->getAlias());
+
+        // iterate in reverse to preserve the original order after prepending the config
+        foreach (array_reverse($configs) as $config) {
+            // check if entity_manager_name is set in the "acme_hello" configuration
+            if (isset($config['entity_manager_name'])) {
+                // prepend the acme_something settings with the entity_manager_name
+                $container->prependExtensionConfig('acme_something', [
+                    'entity_manager_name' => $config['entity_manager_name'],
+                ]);
+            }
+        }
+    }
+
+If AcmeGoodbyeBundle is not registered and the ``entity_manager_name`` option
+of ``acme_hello`` is set to ``non_default``, this is the equivalent of writing
+the following configuration:
+
+.. configuration-block::
+
+    .. code-block:: yaml
+
+        # config/packages/acme_something.yaml
+        acme_something:
+            # ...
+            use_acme_goodbye: false
+            entity_manager_name: non_default
+
+        acme_other:
+            # ...
+            use_acme_goodbye: false
+
+    .. code-block:: xml
+
+        <!-- config/packages/acme_something.xml -->
+        <?xml version="1.0" encoding="UTF-8" ?>
+        <container xmlns="http://symfony.com/schema/dic/services"
+            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xmlns:acme-something="http://example.org/schema/dic/acme_something"
+            xmlns:acme-other="http://example.org/schema/dic/acme_other"
+            xsi:schemaLocation="http://symfony.com/schema/dic/services
+                https://symfony.com/schema/dic/services/services-1.0.xsd
+                http://example.org/schema/dic/acme_something
+                https://example.org/schema/dic/acme_something/acme_something-1.0.xsd
+                http://example.org/schema/dic/acme_other
+                https://example.org/schema/dic/acme_other/acme_other-1.0.xsd"
+        >
+            <acme-something:config use-acme-goodbye="false">
+                <!-- ... -->
+                <acme-something:entity-manager-name>non_default</acme-something:entity-manager-name>
+            </acme-something:config>
+
+            <acme-other:config use-acme-goodbye="false">
+                <!-- ... -->
+            </acme-other:config>
+
+        </container>
+
+    .. code-block:: php
+
+        // config/packages/acme_something.php
+        namespace Symfony\Component\DependencyInjection\Loader\Configurator;
+
+        return static function (ContainerConfigurator $container): void {
+            $container->extension('acme_something', [
+                // ...
+                'use_acme_goodbye' => false,
+                'entity_manager_name' => 'non_default',
+            ]);
+            $container->extension('acme_other', [
+                // ...
+                'use_acme_goodbye' => false,
+            ]);
+        };
 
 .. _bundle-config-dump-reference:
 
