@@ -462,6 +462,59 @@ Now you can use the ``uuid`` variable in any Twig template to access the
 
     UUID: {{ uuid.generate }}
 
+.. _templates-passing-data-to-javascript:
+
+Passing Information from Twig to JavaScript
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+To pass dynamic data (e.g. user information) from Twig to your JavaScript
+code, store that data in ``data-*`` HTML attributes:
+
+.. code-block:: html+twig
+
+    <div class="js-user-rating"
+        data-is-authenticated="{{ app.user ? 'true' : 'false' }}"
+        data-user="{{ app.user|serialize(format = 'json')|e('html') }}"
+    >
+        <!-- ... -->
+    </div>
+
+The :ref:`serialize filter <reference-twig-filter-serialize>` uses the
+Serializer component, so you can also pass it a serialization context.
+
+Then, read those attributes in JavaScript:
+
+.. code-block:: javascript
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const userRating = document.querySelector('.js-user-rating');
+        const isAuthenticated = userRating.getAttribute('data-is-authenticated');
+        const user = JSON.parse(userRating.getAttribute('data-user'));
+    });
+
+.. note::
+
+    If you prefer to `access data attributes via JavaScript's dataset property`_,
+    the attribute names are converted from dash-style to camelCase. For example,
+    ``data-number-of-reviews`` becomes ``dataset.numberOfReviews``:
+
+    .. code-block:: javascript
+
+        // ...
+        const isAuthenticated = userRating.dataset.isAuthenticated;
+        const user = JSON.parse(userRating.dataset.user);
+
+There is no size limit for the value of the ``data-*`` attributes, so you can
+store any content. In Twig, use the ``html`` escaping strategy so the content
+doesn't break the HTML attribute. For example, if your ``User`` object has a
+``getProfileData()`` method that returns an array, you could do the following:
+
+.. code-block:: html+twig
+
+    <div data-user-profile="{{ app.user ? app.user.profileData|json_encode|e('html') }}">
+        <!-- ... -->
+    </div>
+
 .. _templates-reuse-contents:
 
 Reusing Template Contents
@@ -1626,6 +1679,7 @@ If you're using the default ``services.yaml`` configuration, this will already
 work! Otherwise, :ref:`create a service <service-container-creating-service>`
 for this class and :doc:`tag your service </service_container/tags>` with ``twig.runtime``.
 
+.. _`access data attributes via JavaScript's dataset property`: https://developer.mozilla.org/en-US/docs/Web/HTML/How_to/Use_data_attributes
 .. _`Cross-Site Scripting`: https://en.wikipedia.org/wiki/Cross-site_scripting
 .. _`default Twig filters and functions`: https://twig.symfony.com/doc/3.x/#reference
 .. _`filters`: https://twig.symfony.com/doc/3.x/filters/index.html

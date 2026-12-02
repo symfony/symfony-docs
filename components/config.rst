@@ -32,4 +32,3 @@ Learn More
     config/*
     /bundles/configuration
     /bundles/extension
-    /bundles/prepend_extension
