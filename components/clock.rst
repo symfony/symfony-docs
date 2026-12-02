@@ -45,8 +45,9 @@ application::
     // Then, you can get the clock instance
     $clock = Clock::get();
 
-    // Additionally, you can set a timezone
-    $clock->withTimeZone('Europe/Paris');
+    // Additionally, you can set a timezone (this returns a new clock
+    // instance instead of modifying the current one)
+    $clock = $clock->withTimeZone('Europe/Paris');
 
     // From here, you can get the current time
     $now = $clock->now();
