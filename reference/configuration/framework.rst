@@ -3864,6 +3864,18 @@ throw
 Throw PHP errors as ``\ErrorException`` instances. The parameter
 ``debug.error_handler.throw_at`` controls the threshold.
 
+.. note::
+
+    Set the ``debug.error_handler.throw_at`` parameter only to bit fields
+    that throw all PHP errors (e.g. ``E_ALL & ~E_DEPRECATED``) or none of
+    them (e.g. a bit field of fatal errors). To turn the conversion of PHP
+    errors into exceptions on or off, use this ``throw`` option instead.
+
+    .. deprecated:: 8.3
+
+        Setting the ``debug.error_handler.throw_at`` parameter to a bit
+        field that throws only some PHP errors was deprecated in Symfony 8.3.
+
 profiler
 ~~~~~~~~
 
