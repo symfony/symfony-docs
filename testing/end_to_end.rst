@@ -312,23 +312,11 @@ change some of them (e.g. to use a different mailer transport)::
 The web server is started only once and then reused by all tests, so this
 option only has effect in the first call that starts the web server.
 
-If your test bootstrap loads ``.env`` files, the Dotenv component stores the
-names of the variables it defined in the ``SYMFONY_DOTENV_VARS`` variable.
-The web server inherits it, so when the application loads the ``.env`` files
-again, Dotenv overrides any of those variables with the value from the
-``.env`` files, including the ones passed in ``env``. To prevent this,
-remove that variable from the web server process::
-
-    $client = self::createPantherClient([
-        'env' => [
-            'MAILER_DSN' => 'null://null',
-            // setting a variable to false removes it from the web server
-            'SYMFONY_DOTENV_VARS' => false,
-        ],
-    ]);
-
-This makes Dotenv keep the inherited value of all the variables, not only
-the ones passed in ``env``.
+The values passed in ``env`` take precedence over the values defined in your
+``.env`` files. To override a variable defined in those files, always use this
+option. Changing the variable in your test code (e.g. with
+``$_ENV['MAILER_DSN'] = '...'``) has no effect on the web server, because the
+application running there uses the value from the ``.env`` files.
 
 Using Browser-Kit Clients
 ~~~~~~~~~~~~~~~~~~~~~~~~~
