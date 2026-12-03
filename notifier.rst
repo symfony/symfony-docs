@@ -82,7 +82,7 @@ Service
                     **DSN**: ``clickatell://ACCESS_TOKEN@default?from=FROM`` \
                     **Webhook support**: No
 `ContactEveryone`_  **Install**: ``composer require symfony/contact-everyone-notifier`` \
-                    **DSN**: ``contact-everyone://TOKEN@default?&diffusionname=DIFFUSION_NAME&category=CATEGORY`` \
+                    **DSN**: ``contact-everyone://TOKEN@default?diffusionname=DIFFUSION_NAME&category=CATEGORY`` \
                     **Webhook support**: No
 `Esendex`_          **Install**: ``composer require symfony/esendex-notifier`` \
                     **DSN**: ``esendex://USER_NAME:PASSWORD@default?accountreference=ACCOUNT_REFERENCE&from=FROM`` \
@@ -184,7 +184,7 @@ Service
 `Smsc`_             **Install**: ``composer require symfony/smsc-notifier`` \
                     **DSN**: ``smsc://LOGIN:PASSWORD@default?from=FROM`` \
                     **Webhook support**: No
-`SMSense`_          **Install**: ``composer require smsense-notifier`` \
+`SMSense`_          **Install**: ``composer require symfony/smsense-notifier`` \
                     **DSN**: ``smsense://API_TOKEN@default?from=FROM`` \
                     **Webhook support**: No
 `SMSFactor`_        **Install**: ``composer require symfony/sms-factor-notifier`` \
@@ -1095,7 +1095,8 @@ and its ``asChatMessage()`` method::
             // Add a custom subject and emoji if the message is sent to Slack
             if ('slack' === $transport) {
                 $this->subject('You\'re invoiced '.strval($this->price).' EUR.');
-                $this->emoji("money");
+                $this->emoji('money');
+
                 return ChatMessage::fromNotification($this);
             }
 
