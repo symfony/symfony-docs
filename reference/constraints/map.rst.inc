@@ -21,6 +21,7 @@ String Constraints
 
 * :doc:`Charset </reference/constraints/Charset>`
 * :doc:`Cidr </reference/constraints/Cidr>`
+* :doc:`Cron </reference/constraints/Cron>`
 * :doc:`CssColor </reference/constraints/CssColor>`
 * :doc:`Email </reference/constraints/Email>`
 * :doc:`ExpressionSyntax </reference/constraints/ExpressionSyntax>`
