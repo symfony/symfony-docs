@@ -412,6 +412,10 @@ In Twig, pass translatable objects to the ``trans`` filter like regular strings:
         // ...or as a parameter passed directly to the translator
         $translator->trans('order.status', ['%status%' => $orderStatus]);
 
+    To display an amount in a specific currency, use a
+    :ref:`TranslatableMoney object <reference-message-format-translatable-money>`
+    as the parameter.
+
 Translatable Objects In Practice
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
