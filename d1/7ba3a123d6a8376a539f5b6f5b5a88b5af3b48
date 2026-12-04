@@ -1,0 +1,18 @@
+---------------------------------------------------------------------------
+
+by carsonbot at 2026-12-03T20:28:40Z
+
+Hey!
+
+Oh no, it looks like you have made this PR towards a branch that is not maintained anymore. :/
+Could you update the [PR base branch](https://docs.github.com/en/free-pro-team@latest/github/collaborating-with-issues-and-pull-requests/changing-the-base-branch-of-a-pull-request) to target one of these branches instead? 7.4, 8.1, 8.2, 8.3.
+
+Cheers!
+
+Carsonbot
+
+---------------------------------------------------------------------------
+
+by nicolas-grekas at 2026-12-03T20:58:30Z
+
+Thanks for the detailed report! I'd rather fix this than document it. Most of the cost was one `stat()` call per file, and symfony/symfony#68701 removes it. Together with symfony/symfony#68700, each `**` import should then cost only reading the directories, once per request. Could you measure your app again with both patches?
