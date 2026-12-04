@@ -367,7 +367,8 @@ the retry period by setting the ``retry_period`` option in the DSN:
 TLS Peer Verification
 ~~~~~~~~~~~~~~~~~~~~~
 
-By default, SMTP transports perform TLS peer verification. This behavior is
+By default, SMTP transports perform TLS peer verification, even when the SMTP
+server runs on the same machine (e.g. ``localhost``). This behavior is
 configurable with the ``verify_peer`` option. Although it's not recommended to
 disable this verification for security reasons, it can be useful while developing
 the application or when using a self-signed certificate::
