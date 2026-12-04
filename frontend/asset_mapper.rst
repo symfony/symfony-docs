@@ -1426,6 +1426,31 @@ fails, the installation continues and Flex lists the packages that it couldn't
 add. After fixing the connection issue, run ``composer update --lock`` to add
 them.
 
+If some of your machines can't connect reliably to the CDN (e.g. because of
+network restrictions in some countries), download the packages on a machine that
+can. When deploying your application, also compile the assets on that machine:
+
+.. code-block:: terminal
+
+    $ php bin/console importmap:install
+    # this creates the files in public/assets/
+    $ php bin/console asset-map:compile --env=prod
+
+Then, deploy both the ``public/assets/`` and ``assets/vendor/`` directories. The
+server needs ``assets/vendor/`` because the Flex recipe configures Composer to
+run ``importmap:install`` after installing dependencies. This command doesn't
+connect to the CDN if all packages are already downloaded.
+
+When developing your application, copy the entire ``assets/vendor/`` directory
+from a machine that uses the same ``importmap.php`` file. Include its
+``installed.php`` file, which stores the versions of the downloaded packages. If
+you can connect to an npm registry, you can also
+:ref:`use local npm packages <asset-mapper-local-npm>`.
+
+By default, browsers without importmap support download the ES module shim from
+a CDN. If your users can't connect to it reliably,
+:ref:`load the shim locally <config-importmap-polyfill>`.
+
 Package Not Servable by the CDN
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
