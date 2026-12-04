@@ -203,9 +203,9 @@ third-party provider:
 |                        | - HTTP ``mandrill+https://KEY@default``                                                   |
 |                        | - API ``mandrill+api://KEY@default``                                                      |
 +------------------------+-------------------------------------------------------------------------------------------+
-| `MailerSend`_          | - SMTP ``mailersend+smtp://KEY@default``                                                  |
+| `MailerSend`_          | - SMTP ``mailersend+smtp://USERNAME:PASSWORD@default``                                    |
 |                        | - HTTP n/a                                                                                |
-|                        | - API ``mailersend+api://KEY@BASE_URL``                                                   |
+|                        | - API ``mailersend+api://KEY@default``                                                    |
 +------------------------+-------------------------------------------------------------------------------------------+
 | `Mailgun`_             | - SMTP ``mailgun+smtp://USERNAME:PASSWORD@default``                                       |
 |                        | - HTTP ``mailgun+https://KEY:DOMAIN@default``                                             |
@@ -223,7 +223,7 @@ third-party provider:
 |                        | - HTTP n/a                                                                                |
 |                        | - API ``mailomat+api://KEY@default``                                                      |
 +------------------------+-------------------------------------------------------------------------------------------+
-| `MailPace`_            | - SMTP ``mailpace+api://API_TOKEN@default``                                               |
+| `MailPace`_            | - SMTP ``mailpace+smtp://API_TOKEN@default``                                              |
 |                        | - HTTP n/a                                                                                |
 |                        | - API ``mailpace+api://API_TOKEN@default``                                                |
 +------------------------+-------------------------------------------------------------------------------------------+
@@ -400,7 +400,7 @@ third-party provider:
     .. code-block:: env
 
         # .env
-        MAILER_DSN=smtp://KEY:DOMAIN@smtp.eu.mailgun.org.com:25
+        MAILER_DSN=smtp://USERNAME:PASSWORD@smtp.eu.mailgun.org:25
 
 .. tip::
 
