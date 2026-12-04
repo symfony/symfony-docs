@@ -112,7 +112,8 @@ machine.
     WORKDIR /go/src/app/dist/app
     COPY . .
     WORKDIR /go/src/app
-    ENV PHP_EXTENSIONS=ctype,dom,filter,iconv,intl,mbstring,pdo_sqlite,session,simplexml,tokenizer,xml
+    ENV PHP_VERSION=8.5
+    ENV PHP_EXTENSIONS=ctype,dom,filter,iconv,intl,mbstring,pdo_sqlite,session,simplexml,sqlite3,tokenizer,xml
     RUN EMBED=dist/app/ ./build-static.sh
 
 For Linux ARM64, for example when building on Apple Silicon with Docker Desktop,
@@ -126,8 +127,9 @@ use the following commands. For Linux amd64, use ``linux/amd64`` and extract
     $ docker cp "$container:/go/src/app/dist/frankenphp-linux-aarch64" ./my-app
     $ docker rm "$container"
 
-The extension list above is for Symfony Demo. Adjust ``PHP_EXTENSIONS`` for
-your project. Run ``composer check-platform-reqs --no-dev`` to see the
+This example uses PHP 8.5 and the extensions for Symfony Demo. Choose a
+``PHP_VERSION`` compatible with your lock file and adjust ``PHP_EXTENSIONS``
+for your project. Run ``composer check-platform-reqs --no-dev`` to see the
 extensions declared by your dependencies, and include extensions needed by
 your application configuration, such as ``session`` for session support.
 See the `FrankenPHP embedding guide`_ for other build options. The community tool
