@@ -173,6 +173,25 @@ Then you can use the following command to start a server out-of-the-box:
      $ ./vendor/bin/var-dump-server
        [OK] Server listening on tcp://127.0.0.1:9912
 
+Browse Dumps in the Terminal
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Use ``--format=tui`` to browse dumps as an expandable tree in an interactive
+terminal. Install ``symfony/tui`` to enable this format:
+
+.. code-block:: terminal
+
+    $ composer require --dev 'symfony/tui'
+    $ php bin/console server:dump --format=tui
+
+The view shows dumps received in each session. Use the arrow
+keys to navigate, ``?`` to see all shortcuts and ``q`` or Ctrl+C to quit.
+A configurable limit will ignore excess dumps.
+
+.. versionadded:: 8.3
+
+    The ``--format=tui`` option was introduced in Symfony 8.3.
+
 .. _var-dumper-dump-server-format:
 
 Configuring the Dump Server with Environment Variables
@@ -469,6 +488,19 @@ then its dump representation::
 
 .. image:: /_images/components/var_dumper/10-uninitialized.png
     :alt: Dump output where the uninitialized property is represented by a question mark followed by the type definition.
+
+TUI Dump Examples
+~~~~~~~~~~~~~~~~~
+
+The TUI format brings the same expandable view to the terminal. Use the
+arrow keys to navigate the tree and expand or collapse nested values. The
+following examples show dumps with their branches collapsed and expanded.
+
+.. image:: /_images/components/var_dumper/tui-dump-collapsed.png
+    :alt: Terminal dump tree with its branches collapsed.
+
+.. image:: /_images/components/var_dumper/tui-dump-expanded.png
+    :alt: Terminal dump tree with branches expanded to show nested values.
 
 .. _var-dumper-advanced:
 
