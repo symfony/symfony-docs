@@ -75,6 +75,9 @@ below) and change the ``php_server {`` line in the above Caddyfile to:
 See the `FrankenPHP documentation`_ or `Caddy documentation`_ for more examples,
 such as using Caddy in a container infrastructure.
 
+To distribute the application with FrankenPHP in one executable, see
+:ref:`deployment-standalone-binary`.
+
 Configuring PHP-FPM
 -------------------
 

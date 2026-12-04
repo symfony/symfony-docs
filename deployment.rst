@@ -74,6 +74,85 @@ There are also tools to make deployment less difficult. `Deployer`_ is a
 deployment tool written in PHP that provides ready-to-use recipes for common
 Symfony deployment tasks.
 
+.. _deployment-standalone-binary:
+
+Packaging an Application as a Standalone Binary
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+FrankenPHP can package your Symfony application, its dependencies and public
+assets, PHP, and the Caddy web server into one executable. Build the executable for
+the operating system and CPU architecture where you intend to run it. The
+following example targets Linux amd64 with glibc.
+
+**Prepare the application.** Work in a clean copy of your project containing only
+the files you intend to ship. Keep local environment overrides, credentials,
+private keys, and runtime data outside this directory. Install the production
+dependencies and run your project's asset build:
+
+.. code-block:: terminal
+
+    $ export APP_ENV=prod APP_DEBUG=0
+    $ composer install --no-dev --optimize-autoloader
+    # If the project uses AssetMapper:
+    $ php bin/console asset-map:compile
+
+Run any additional steps your asset pipeline requires before compiling the
+assets. For example, an application that uses SassBundle must compile its Sass
+sources first. Include the generated files under ``public/`` and the
+``vendor/`` directory in the build context. Clear generated cache files from
+``var/cache/`` before packaging, since they may contain paths from the build
+machine.
+
+**Build the executable.** In the prepared directory, create a
+``static-build.Dockerfile`` with the following content:
+
+.. code-block:: dockerfile
+
+    FROM dunglas/frankenphp:static-builder-gnu
+    WORKDIR /go/src/app/dist/app
+    COPY . .
+    WORKDIR /go/src/app
+    RUN EMBED=dist/app/ ./build-static.sh
+
+.. code-block:: terminal
+
+    $ docker build --platform linux/amd64 -t symfony-binary -f static-build.Dockerfile .
+    $ container=$(docker create --platform linux/amd64 symfony-binary)
+    $ docker cp "$container:/go/src/app/dist/frankenphp-linux-x86_64" ./my-app
+    $ docker rm "$container"
+
+The builder can discover extensions from the Composer project. Declare the PHP
+extensions your application requires in ``composer.json`` (for example,
+``ext-pdo_sqlite`` for a Doctrine application using SQLite). See the
+`FrankenPHP embedding guide`_ for selecting extensions explicitly and targeting
+other platforms. The community tool `ModernPHP`_ also supports selecting PHP
+extensions in ``modernphp.yaml`` and pinning Linux build inputs in a lockfile.
+
+**Run the executable.** Copy ``my-app`` to the target machine and configure
+``APP_ENV=prod``, ``APP_SECRET`` and any service credentials required by your
+application in the process environment. Keep files that must survive a restart
+or upgrade, such as a SQLite database or user uploads, in a writable directory
+outside the embedded application. For example, configure Doctrine's
+``DATABASE_URL`` to point to a database on that machine.
+
+Start the web server and use a second terminal to check a route in your application:
+
+.. code-block:: terminal
+
+    $ ./my-app php-server --root public --listen 127.0.0.1:8080
+    $ curl --fail http://127.0.0.1:8080/
+
+.. tip::
+
+    To try this with `Symfony Demo`_, move its sample SQLite database outside
+    the build directory and set ``DATABASE_URL`` to its absolute location on the
+    target machine (for example, ``sqlite:////srv/my-app/database.sqlite``).
+    Check the ``/en/blog/`` route to verify that the application can read it.
+
+.. _`FrankenPHP embedding guide`: https://frankenphp.dev/docs/embed/
+.. _`ModernPHP`: https://github.com/andreybolonin/modernphp
+.. _`Symfony Demo`: https://github.com/symfony/demo
+
 .. _common-post-deployment-tasks:
 
 Common Deployment Tasks
