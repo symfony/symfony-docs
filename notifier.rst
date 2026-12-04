@@ -842,13 +842,13 @@ transport:
                 <framework:notifier>
                     <!-- Send notifications to Slack and use Telegram if
                          Slack errored -->
-                    <framework:chatter-transport name="slack">
+                    <framework:chatter-transport name="main"><![CDATA[
                         %env(SLACK_DSN)% || %env(TELEGRAM_DSN)%
-                    </framework:chatter-transport>
+                    ]]</framework:chatter-transport>
 
                     <!-- Send notifications to the next scheduled transport
                          calculated by round robin -->
-                    <framework:chatter-transport name="slack"><![CDATA[
+                    <framework:chatter-transport name="roundrobin"><![CDATA[
                         %env(SLACK_DSN)% && %env(TELEGRAM_DSN)%
                     ]]></framework:chatter-transport>
                 </framework:notifier>
