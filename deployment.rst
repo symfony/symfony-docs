@@ -82,7 +82,7 @@ Packaging an Application as a Standalone Binary
 FrankenPHP can package your Symfony application, its dependencies and public
 assets, PHP, and the Caddy web server into one executable. Build the executable for
 the operating system and CPU architecture where you intend to run it. The
-following example targets Linux amd64 with glibc.
+following example targets Linux with glibc.
 
 **Prepare the application.** Work in a clean copy of your project containing only
 the files you intend to ship. Keep local environment overrides, credentials,
@@ -114,11 +114,15 @@ machine.
     WORKDIR /go/src/app
     RUN EMBED=dist/app/ ./build-static.sh
 
+For Linux ARM64, for example when building on Apple Silicon with Docker Desktop,
+use the following commands. For Linux amd64, use ``linux/amd64`` and extract
+``frankenphp-linux-x86_64`` instead.
+
 .. code-block:: terminal
 
-    $ docker build --platform linux/amd64 -t symfony-binary -f static-build.Dockerfile .
-    $ container=$(docker create --platform linux/amd64 symfony-binary)
-    $ docker cp "$container:/go/src/app/dist/frankenphp-linux-x86_64" ./my-app
+    $ docker build --platform linux/arm64 -t symfony-binary -f static-build.Dockerfile .
+    $ container=$(docker create --platform linux/arm64 symfony-binary)
+    $ docker cp "$container:/go/src/app/dist/frankenphp-linux-aarch64" ./my-app
     $ docker rm "$container"
 
 The builder can discover extensions from the Composer project. Declare the PHP
