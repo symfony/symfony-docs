@@ -1416,7 +1416,7 @@ your front-end servers and have very fast invalidation checks::
         // Adapter for cached items
         new FilesystemAdapter(),
         // Adapter for tags
-        new RedisAdapter('redis://localhost')
+        new RedisAdapter(RedisAdapter::createConnection('redis://localhost'))
     );
 
 In Symfony applications, this is what the ``tags: tag_pool`` option shown in the
