@@ -112,6 +112,7 @@ machine.
     WORKDIR /go/src/app/dist/app
     COPY . .
     WORKDIR /go/src/app
+    ENV PHP_EXTENSIONS=ctype,dom,filter,iconv,intl,mbstring,pdo_sqlite,session,simplexml,tokenizer,xml
     RUN EMBED=dist/app/ ./build-static.sh
 
 For Linux ARM64, for example when building on Apple Silicon with Docker Desktop,
@@ -125,11 +126,12 @@ use the following commands. For Linux amd64, use ``linux/amd64`` and extract
     $ docker cp "$container:/go/src/app/dist/frankenphp-linux-aarch64" ./my-app
     $ docker rm "$container"
 
-The builder can discover extensions from the Composer project. Declare the PHP
-extensions your application requires in ``composer.json`` (for example,
-``ext-pdo_sqlite`` for a Doctrine application using SQLite). See the
-`FrankenPHP embedding guide`_ for selecting extensions explicitly and targeting
-other platforms. The community tool `ModernPHP`_ also supports selecting PHP
+The extension list above is for Symfony Demo. Adjust ``PHP_EXTENSIONS`` for
+your project. Run ``composer check-platform-reqs --no-dev`` to see the
+extensions declared by your dependencies, and include extensions needed by
+your application configuration, such as ``session`` for session support.
+See the `FrankenPHP embedding guide`_ for other build options. The community tool
+`ModernPHP`_ also supports selecting PHP
 extensions in ``modernphp.yaml`` and pinning Linux build inputs in a lockfile.
 
 **Run the executable.** Copy ``my-app`` to the target machine and configure
