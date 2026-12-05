@@ -119,9 +119,13 @@ Service               Install with                                        Webhoo
 
 .. versionadded:: 8.2
 
-    The ``MailKite``, ``PufferPost``, ``TurboSMTP``, ``Cloudflare``,
-    ``Zoho CPaaS`` and ``Sendly`` integrations were introduced in Symfony 8.2.
+    The ``MailKite``, ``PufferPost``, ``TurboSMTP``, ``Cloudflare`` and
+    ``Zoho CPaaS`` integrations were introduced in Symfony 8.2.
     Webhook support for ``Scaleway`` was also introduced in Symfony 8.2.
+
+.. versionadded:: 8.3
+
+    The ``Sendly`` integration was introduced in Symfony 8.3.
 
 .. note::
 
