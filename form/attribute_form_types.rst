@@ -89,9 +89,46 @@ Allowed Option Values
 ~~~~~~~~~~~~~~~~~~~~~
 
 Options are read when the container is compiled and stored in it, so their
-values can only be scalars, ``null``, arrays, enums and service references.
-Closures and other objects aren't allowed. To pass a service (for example, as
-part of a callable) use a
+values can only be scalars, ``null``, arrays, enums, closures and service
+references. Other objects aren't allowed.
+
+Use closures for the options that accept a callable, such as ``query_builder``
+or ``choice_label``::
+
+    // src/Dto/ArticleDto.php
+    namespace App\Dto;
+
+    use App\Entity\Category;
+    use Doctrine\ORM\EntityRepository;
+    use Symfony\Bridge\Doctrine\Form\Type\EntityType;
+    use Symfony\Component\Form\Attribute\AsFormType;
+    use Symfony\Component\Form\Attribute\FormField;
+
+    #[AsFormType]
+    class ArticleDto
+    {
+        #[FormField(EntityType::class, [
+            'class' => Category::class,
+            'query_builder' => static function (EntityRepository $repository) {
+                return $repository->createQueryBuilder('c')
+                    ->orderBy('c.name', 'ASC');
+            },
+        ])]
+        public ?Category $category = null;
+    }
+
+.. versionadded:: 8.3
+
+    Support for closures in the options of the ``#[AsFormType]`` and
+    ``#[FormField]`` attributes was introduced in Symfony 8.3.
+
+.. note::
+
+    Closures in attributes require PHP 8.5 or higher and must be ``static``
+    (arrow functions aren't allowed). On older PHP versions, use a service
+    method instead, as explained below.
+
+To pass a service (for example, as part of a callable) use a
 :class:`Symfony\\Component\\DependencyInjection\\Reference`::
 
     // src/Dto/PostDto.php
