@@ -143,6 +143,8 @@ Apply ``#[Map]`` to the source class to define its default mapping target::
     $mapper = new ObjectMapper();
     $product = $mapper->map($productInput); // Maps to Product automatically
 
+.. _object_mapper-reverse-class-map:
+
 Defining the Default Source Class
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -941,6 +943,74 @@ Example::
     If you're explicitly specifying the target when calling ``map()``, you don't
     need conditions. For example: ``$mapper->map($role, RoleResourceV1::class)``
     works even if ``Role`` has multiple ``#[Map]`` attributes without conditions.
+
+Mapping to an Abstract Class or an Interface
+--------------------------------------------
+
+The code calling ``map()`` doesn't always know which concrete class to create,
+for example when the target classes use Doctrine inheritance. Pass the abstract
+parent class (or an interface) as the target, and the ObjectMapper picks the
+concrete class from the class-level mappings of the source. If the
+``OnlineEvent`` and ``PhysicalEvent`` classes of the previous example extend an
+abstract ``Event`` class::
+
+    use App\Dto\EventInput;
+    use App\Entity\Event;
+
+    $eventInput = new EventInput();
+    $eventInput->type = 'online';
+
+    // the target classes of EventInput that extend Event are OnlineEvent and
+    // PhysicalEvent, and only the condition of OnlineEvent passes
+    $event = $mapper->map($eventInput, Event::class); // an OnlineEvent instance
+
+The ObjectMapper keeps the targets that are concrete subclasses (or
+implementations) of the requested class and whose ``if`` condition passes. If
+exactly one remains, it's created. If none or several remain, a
+:class:`Symfony\\Component\\ObjectMapper\\Exception\\MappingException` is
+thrown, and you have to pass a concrete class to ``map()``.
+
+This also works with the target classes that declare their source with
+``#[Map(source: ...)]`` (see :ref:`the reverse class map <object_mapper-reverse-class-map>`).
+When the class map has no entry for the class of the source object, the
+entry of its closest parent class is used, so ``#[Map(source: ...)]``
+attributes also apply to the subclasses of their source::
+
+    // src/Dto/VehicleOutput.php
+    namespace App\Dto;
+
+    use App\Entity\Car;
+    use App\Entity\ElectricTruck;
+    use App\Entity\Truck;
+    use Symfony\Component\ObjectMapper\Attribute\Map;
+
+    abstract class VehicleOutput
+    {
+        public string $name = '';
+    }
+
+    #[Map(source: Car::class)]
+    class CarOutput extends VehicleOutput
+    {
+    }
+
+    #[Map(source: Truck::class)]
+    class TruckOutput extends VehicleOutput
+    {
+    }
+
+    // ElectricTruck extends Truck, so it's mapped to TruckOutput
+    $output = $mapper->map(new ElectricTruck(), VehicleOutput::class);
+
+Only the closest parent class with an entry in the class map is used: if the
+``if`` conditions of its targets don't pass, farther parent classes aren't
+tried.
+
+.. versionadded:: 8.3
+
+    Mapping to an abstract class or an interface, and applying
+    ``#[Map(source: ...)]`` to the subclasses of the source class, were
+    introduced in Symfony 8.3.
 
 Mapping Based on Target Properties (Source Mapping)
 ---------------------------------------------------
