@@ -459,6 +459,11 @@ type, which converts to/from UUID objects automatically::
         // ...
     }
 
+.. deprecated:: 8.3
+
+    The ``UuidType::getName()`` method was deprecated in Symfony 8.3. Use the
+    ``UuidType::NAME`` constant instead.
+
 There's also a Doctrine generator to help auto-generate UUID values for the
 entity primary keys::
 
@@ -750,6 +755,11 @@ type, which converts to/from ULID objects automatically::
 
         // ...
     }
+
+.. deprecated:: 8.3
+
+    The ``UlidType::getName()`` method was deprecated in Symfony 8.3. Use the
+    ``UlidType::NAME`` constant instead.
 
 There's also a Doctrine generator to help auto-generate ULID values for the
 entity primary keys::

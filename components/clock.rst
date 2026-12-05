@@ -309,6 +309,12 @@ They convert to/from ``DatePoint`` objects automatically::
     Mapping ``DatePoint`` properties to the ``date_point`` type by default was
     introduced in Symfony 8.2.
 
+.. deprecated:: 8.3
+
+    The ``getName()`` methods of the ``DatePointType``, ``DayPointType`` and
+    ``TimePointType`` classes were deprecated in Symfony 8.3. Use their ``NAME``
+    constants instead.
+
 .. _clock_writing-tests:
 
 Writing Time-Sensitive Tests
