@@ -359,8 +359,7 @@ third-party provider:
     relay account (for example ``orders``) or its full login
     (``mailclass-orders@tlsrelay.teneo.be``, with the ``@`` URL-encoded as
     ``%40``). The HTTP transport posts the complete message and needs the name
-    of the relay account, which it reads from the login or from the
-    ``mailclass`` option (``teneo+https://orders:PASSWORD@default?mailclass=orders``).
+    of the relay account, which it reads from the login.
 
 .. note::
 
