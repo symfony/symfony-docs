@@ -309,6 +309,18 @@ of the constructor. The provided input can be a string, a stream resource or a
 When this input is fully written to the subprocess standard input, the corresponding
 pipe is closed.
 
+When no input is set, the standard input of the process is the null device
+(``/dev/null``, or ``NUL`` on Windows), so reading from it returns no data right
+away. This matters for commands that behave differently when their standard
+input is a pipe: for example, ``rg needle`` searches the working directory
+instead of an empty pipe. If a command needs a pipe, even an empty one, call
+``setInput('')``.
+
+.. versionadded:: 8.3
+
+    Using the null device as the standard input of processes without input was
+    introduced in Symfony 8.3.
+
 In order to write to a subprocess standard input while it is running, the component
 provides the :class:`Symfony\\Component\\Process\\InputStream` class::
 
