@@ -134,7 +134,7 @@ provider on a particular schedule. The following provider generates the
         public function getSchedule(): Schedule
         {
             return (new Schedule())
-                ->with(
+                ->add(
                     // '@daily' = every day at midnight (equivalent to '0 0 * * *' in cron)
                     RecurringMessage::cron('@daily', new SendDailySalesReports(123))
 
