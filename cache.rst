@@ -1647,7 +1647,7 @@ To compress values, decorate the ``cache.default_marshaller`` service with the
 :class:`Symfony\\Component\\Cache\\Marshaller\\DeflateMarshaller` (it requires
 the ``zlib`` PHP extension). This applies to all the pools that use that
 marshaller (e.g. pools based on the Redis, Memcached, filesystem or database
-adapters):
+adapters). The optional second argument sets the compression level:
 
 .. configuration-block::
 
@@ -1657,7 +1657,9 @@ adapters):
         services:
             Symfony\Component\Cache\Marshaller\DeflateMarshaller:
                 decorates: cache.default_marshaller
-                arguments: ['@.inner']
+                # the second argument is the compression level: from 1 (fastest)
+                # to 9 (smallest result), 0 (no compression) or -1 (zlib default)
+                arguments: ['@.inner', 1]
 
     .. code-block:: php
 
@@ -1670,10 +1672,28 @@ adapters):
             'services' => [
                 DeflateMarshaller::class => [
                     'decorates' => 'cache.default_marshaller',
-                    'arguments' => [service('.inner')],
+                    // the second argument is the compression level: from 1 (fastest)
+                    // to 9 (smallest result), 0 (no compression) or -1 (zlib default)
+                    'arguments' => [service('.inner'), 1],
                 ],
             ],
         ]);
+
+If you omit the compression level, the marshaller uses the zlib default
+(``-1``). The marshaller may store small values, and values that don't get
+smaller after compression, without compressing them.
+
+.. versionadded:: 8.3
+
+    The ``compressionLevel`` argument was introduced in Symfony 8.3.
+
+Don't wrap a ``DeflateMarshaller`` in another ``DeflateMarshaller``. If your
+application does that, use a single decorator and clear the affected cache
+pools.
+
+.. deprecated:: 8.3
+
+    Nesting ``DeflateMarshaller`` decorators was deprecated in Symfony 8.3.
 
 Encrypting the Cache
 --------------------
