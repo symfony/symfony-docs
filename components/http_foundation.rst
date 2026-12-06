@@ -698,6 +698,46 @@ It is possible to define partitioned cookies, also known as `CHIPS`_, by using t
     // you can also set the partitioned argument to true when using the `create()` factory method
     $cookie = Cookie::create('name', 'value', partitioned: true);
 
+Cookie Name Prefixes
+....................
+
+Browsers reject cookies whose names start with one of the reserved prefixes
+defined by the `layered cookies specification`_ when their attributes don't
+meet the requirements of that prefix. To avoid creating cookies that browsers
+would discard, the ``Cookie`` class throws an exception in these cases:
+
+``__Secure-``
+    The ``Secure`` attribute can't be set to ``false`` (``null`` is allowed).
+
+``__Host-``
+    The ``Secure`` attribute can't be set to ``false``, the cookie can't
+    define a ``Domain`` and its ``Path`` must be ``/``.
+
+``__Http-``
+    The ``Secure`` attribute can't be set to ``false`` and the cookie must
+    be ``HttpOnly``.
+
+``__Host-Http-``
+    The requirements of ``__Host-`` apply and the cookie must be ``HttpOnly``.
+
+The validation runs when creating the cookie and when calling its ``with*()``
+methods. Prefixes are matched case-sensitively::
+
+    use Symfony\Component\HttpFoundation\Cookie;
+
+    // throws an exception because __Host- cookies can't define a domain
+    $cookie = Cookie::create('__Host-session', $sessionId)
+        ->withDomain('example.com');
+
+    // throws an exception because __Http- cookies must be HttpOnly
+    $cookie = Cookie::create('__Http-session', $sessionId)
+        ->withHttpOnly(false);
+
+.. versionadded:: 8.3
+
+    The validation of the ``__Http-`` and ``__Host-Http-`` prefixes was
+    introduced in Symfony 8.3.
+
 Managing the HTTP Cache
 ~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -1276,5 +1316,6 @@ Learn More
 .. _RFC 8674: https://tools.ietf.org/html/rfc8674
 .. _Doctrine Batch processing: https://www.doctrine-project.org/projects/doctrine-orm/en/2.14/reference/batch-processing.html#iterating-results
 .. _`CHIPS`: https://developer.mozilla.org/en-US/docs/Web/Privacy/Partitioned_cookies
+.. _`layered cookies specification`: https://www.ietf.org/archive/id/draft-ietf-httpbis-layered-cookies-02.html#section-4.1.3.3
 .. _`Server-Sent Events (SSE)`: https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events
 .. _`the WHATWG SSE specification`: https://html.spec.whatwg.org/multipage/server-sent-events.html
