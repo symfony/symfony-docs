@@ -284,6 +284,8 @@ does *not* need to remain on the server(s).
     to define a separate ``APP_SECRET`` environment variable if you are already
     using the secrets vault.
 
+.. _secrets-rotate:
+
 Rotating Secrets
 ----------------
 
@@ -292,6 +294,68 @@ regenerate the **cryptographic keys**. Symfony will decrypt existing secrets wit
 the old key, generate new **cryptographic keys** and re-encrypt secrets with the
 new key. In order to decrypt previous secrets, the developer must have the
 **decryption key**.
+
+.. _secrets-post-quantum-keys:
+
+Using Post-Quantum Keys
+-----------------------
+
+.. versionadded:: 8.3
+
+    The ``framework.secrets.algorithm`` option was introduced in Symfony 8.3.
+
+Encrypted secrets are committed to your repository, so attackers can copy them
+today and decrypt them in the future, once quantum computers can break the
+current encryption (this is called a "harvest now, decrypt later" attack).
+
+By default, vault keys use the X25519 algorithm, which isn't resistant to
+quantum computers. To protect your secrets, set the ``algorithm`` option to
+``xwing`` so that new keys use `X-Wing`_, a hybrid of X25519 and ML-KEM-768:
+
+.. configuration-block::
+
+    .. code-block:: yaml
+
+        # config/packages/framework.yaml
+        framework:
+            secrets:
+                algorithm: xwing
+
+    .. code-block:: php
+
+        // config/packages/framework.php
+        namespace Symfony\Component\DependencyInjection\Loader\Configurator;
+
+        return App::config([
+            'framework' => [
+                'secrets' => [
+                    'algorithm' => 'xwing',
+                ],
+            ],
+        ]);
+
+This option only applies to keys generated after changing it. To switch an
+existing vault to X-Wing keys, :ref:`rotate its keys <secrets-rotate>`:
+
+.. code-block:: terminal
+
+    # rotating creates a new decryption key; deploy it again to production
+    $ APP_RUNTIME_ENV=prod php bin/console secrets:generate-keys --rotate
+
+The vault decrypts secrets with both kinds of keys, regardless of the value of
+this option. With X-Wing keys, Symfony encrypts each secret using single-shot
+HPKE (`RFC 9180`_) with X-Wing, HKDF-SHA256 and ChaCha20-Poly1305, so any HPKE
+library that supports X-Wing can read the vault.
+
+X-Wing requires PHP 8.6 with libsodium 1.0.22 or higher, or the
+`paragonie/sodium_compat`_ package (version 2.6 or higher). Keys are often
+generated on one machine and used on another, so make sure that every machine
+that reads the vault meets this requirement.
+
+When using ``sodium_compat``, decrypting each secret takes several milliseconds.
+To avoid decrypting secrets at runtime, run ``secrets:decrypt-to-local --force``
+and ``composer dump-env prod`` when deploying the application (see
+:ref:`secrets-deploy-to-production`).
 
 Configuration
 -------------
@@ -308,6 +372,7 @@ The secrets system is enabled by default and some of its behavior can be configu
                 #vault_directory: '%kernel.project_dir%/config/secrets/%kernel.environment%'
                 #local_dotenv_file: '%kernel.project_dir%/.env.%kernel.environment%.local'
                 #decryption_env_var: 'base64:default::SYMFONY_DECRYPTION_SECRET'
+                #algorithm: 'x25519'
 
     .. code-block:: php
 
@@ -320,6 +385,11 @@ The secrets system is enabled by default and some of its behavior can be configu
                     // 'vault_directory' => '%kernel.project_dir%/config/secrets/%kernel.environment%',
                     // 'local_dotenv_file' => '%kernel.project_dir%/.env.%kernel.environment%.local',
                     // 'decryption_env_var' => 'base64:default::SYMFONY_DECRYPTION_SECRET',
+                    // 'algorithm' => 'x25519',
                 ],
             ],
         ]);
+
+.. _`X-Wing`: https://datatracker.ietf.org/doc/draft-connolly-cfrg-xwing-kem/
+.. _`paragonie/sodium_compat`: https://github.com/paragonie/sodium_compat
+.. _`RFC 9180`: https://www.rfc-editor.org/rfc/rfc9180
