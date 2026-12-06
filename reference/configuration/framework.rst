@@ -635,6 +635,19 @@ this feature.
 
     The ``importmap_integrity_algorithms`` option was introduced in Symfony 8.2.
 
+importmap_download_licenses
+...........................
+
+**type**: ``boolean`` **default**: ``false``
+
+Whether the ``importmap:require`` and ``importmap:install`` commands also
+download the license file found at the root of each npm package. See
+:ref:`Importing 3rd Party JavaScript Packages <importmaps-thirdparty>`.
+
+.. versionadded:: 8.3
+
+    The ``importmap_download_licenses`` option was introduced in Symfony 8.3.
+
 vendor_dir
 ..........
 
