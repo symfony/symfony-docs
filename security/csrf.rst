@@ -217,6 +217,27 @@ generate a CSRF token in the template and store it as a hidden form field:
         <button type="submit">Delete item</button>
     </form>
 
+.. versionadded:: 8.3
+
+    The ``csrf_input_field()`` Twig function was introduced in Symfony 8.3.
+
+Instead of writing the hidden field yourself, you can render it with the
+:ref:`csrf_input_field() Twig function <reference-twig-function-csrf-input-field>`.
+The rendered field also includes the HTML attributes defined in the
+:ref:`framework.form.csrf_protection.field_attr <reference-framework-form-csrf-field-attr>`
+option:
+
+.. code-block:: html+twig
+
+    <form action="{{ url('admin_post_delete', { id: post.id }) }}" method="post">
+        {# the first argument is the token ID and the second one is the field name
+           (optional; default: '_token'). This example renders:
+           <input type="hidden" name="token" value="..." data-controller="csrf-protection"> #}
+        {{ csrf_input_field('delete-item', 'token') }}
+
+        <button type="submit">Delete item</button>
+    </form>
+
 Then, get the value of the CSRF token in the controller action and use the
 :method:`Symfony\\Bundle\\FrameworkBundle\\Controller\\AbstractController::isCsrfTokenValid`
 method to check its validity, passing the same token ID used in the template::

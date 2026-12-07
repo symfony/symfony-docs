@@ -150,6 +150,41 @@ like :ref:`render() <reference-twig-function-render>` and
     {{ render(controller('App\\Controller\\BlogController:latest', {max: 3})) }}
     {# output: the content returned by the controller method; e.g. a rendered Twig template #}
 
+.. _reference-twig-function-csrf-input-field:
+
+csrf_input_field
+~~~~~~~~~~~~~~~~
+
+.. versionadded:: 8.3
+
+    The ``csrf_input_field()`` function was introduced in Symfony 8.3.
+
+.. code-block:: twig
+
+    {{ csrf_input_field(intention, field_name = '_token') }}
+
+``intention``
+    **type**: ``string`` - an arbitrary string used to identify the token.
+``field_name`` *(optional)*
+    **type**: ``string`` **default**: ``'_token'``
+
+Renders a hidden ``<input>`` field that contains a CSRF token. Use this
+function if you want :doc:`CSRF protection </security/csrf>` in a regular
+HTML form not managed by the Symfony Form component. The field also includes
+the HTML attributes defined in the
+:ref:`framework.form.csrf_protection.field_attr <reference-framework-form-csrf-field-attr>`
+option (the same ones used by the CSRF field of Symfony forms).
+
+.. code-block:: html+twig
+
+    {{ csrf_input_field('my_form') }}
+    {# output: <input type="hidden" name="_token" value="a.YOosAd0f..."
+                      data-controller="csrf-protection"> #}
+
+    {{ csrf_input_field('my_form', 'my_csrf_token') }}
+    {# output: <input type="hidden" name="my_csrf_token" value="a.YOosAd0f..."
+                      data-controller="csrf-protection"> #}
+
 .. _reference-twig-function-csrf-token:
 
 csrf_token
