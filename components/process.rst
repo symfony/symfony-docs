@@ -309,6 +309,24 @@ of the constructor. The provided input can be a string, a stream resource or a
 When this input is fully written to the subprocess standard input, the corresponding
 pipe is closed.
 
+When you don't set any input, the standard input of the process is the null
+device (``/dev/null`` on Unix, ``NUL`` on Windows), so the process reaches the
+end of its input immediately. This matters for commands that behave differently
+when their standard input is a pipe. If a command needs a pipe, even an empty
+one, set an empty string as its input::
+
+    // without input, ripgrep searches the files of the working directory
+    $process = new Process(['rg', 'TODO']);
+
+    // with an empty string as input, ripgrep searches the (empty) piped contents
+    $process = new Process(['rg', 'TODO']);
+    $process->setInput('');
+
+.. versionadded:: 8.3
+
+    Using the null device as the standard input of processes without input
+    was introduced in Symfony 8.3.
+
 In order to write to a subprocess standard input while it is running, the component
 provides the :class:`Symfony\\Component\\Process\\InputStream` class::
 
