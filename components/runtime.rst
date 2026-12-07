@@ -251,7 +251,24 @@ The ``SymfonyRuntime`` can handle these applications:
 
     This is an opt-in alternative when auditing every service for proper
     reset is not realistic. The trade-off is a noticeable performance cost
-    compared to the default reuse mode, since each request boots a new kernel.
+    compared to the default reuse mode, since the runner boots a new kernel
+    after each request.
+
+    .. versionadded:: 8.3
+
+        Booting the kernel before waiting for each request was introduced in
+        Symfony 8.3.
+
+    When the application is a kernel, ``FrankenPhpWorkerRunner`` boots it
+    before waiting for each request. FrankenPHP only sends requests to worker
+    threads that are ready, so requests don't pay the cost of loading the
+    container and booting the bundles. The runner also resets the services
+    (and boots the cloned kernel when ``FRANKENPHP_RESET_KERNEL`` is set) after
+    sending each response, instead of when the next request arrives.
+
+    If the kernel fails to boot and debug mode is disabled, the worker script
+    exits and FrankenPHP restarts it. In debug mode, the worker displays the
+    error in the response to the next request.
 
 :class:`Symfony\\Component\\Console\\Command\\Command`
     To write single command applications. This will use the
