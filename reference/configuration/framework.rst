@@ -1380,12 +1380,16 @@ field_name
 
 This is the field name that you should give to the CSRF token field of your forms.
 
+.. _reference-framework-form-csrf-field-attr:
+
 field_attr
 ''''''''''
 
 **type**: ``array`` **default**: ``['data-controller' => 'csrf-protection']``
 
-HTML attributes to add to the CSRF token field of your forms.
+HTML attributes to add to the CSRF token field of your forms. These attributes
+are also added to the field rendered by the
+:ref:`csrf_input_field() Twig function <reference-twig-function-csrf-input-field>`.
 
 token_id
 ''''''''
