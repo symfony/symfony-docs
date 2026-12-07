@@ -1213,6 +1213,48 @@ handle a message only once, you can use the ``processOnlyLastMissedRun`` option:
         }
     }
 
+A missed run that starts long after its scheduled time can be worse than no run
+at all (e.g. a digest planned for 8:00 that is sent at 3:00 the next night, when
+the worker came back). Use the ``maxRunDelay()`` method to skip the runs that are
+due for longer than the given delay, instead of starting them::
+
+    // src/Scheduler/SaleTaskProvider.php
+    namespace App\Scheduler;
+
+    #[AsSchedule('uptoyou')]
+    class SaleTaskProvider implements ScheduleProviderInterface
+    {
+        public function getSchedule(): Schedule
+        {
+            $this->removeOldReports = RecurringMessage::cron('3 8 * * 1', new CleanUpOldSalesReport());
+
+            return $this->schedule ??= new Schedule()
+                ->add(
+                    // ...
+                )
+                ->stateful($this->cache)
+                // the delay can be a relative date string, a number of
+                // seconds or a \DateInterval object
+                ->maxRunDelay('30 minutes')
+        }
+    }
+
+The delay applies to all the tasks of the schedule and can be combined with
+``processOnlyLastMissedRun()``: the last missed run is then skipped too when it's
+due for longer than the delay. A skipped run is not caught up later; the task
+runs again at its next scheduled time.
+
+.. note::
+
+    The delay is checked when the scheduler worker generates the message. It
+    doesn't cover the time that a :ref:`redispatched message
+    <scheduler-redispatch-messages>` waits in its transport afterwards.
+
+.. versionadded:: 8.3
+
+    The ``maxRunDelay()`` method and the ``max_run_delay`` option were
+    introduced in Symfony 8.3.
+
 When running multiple workers for the same schedule, add a
 :doc:`lock </lock>` to prevent the same task from running more than
 once::
@@ -1280,6 +1322,10 @@ with the ``schedules`` option instead, using the schedule name as the key:
                         # once per missed run
                         process_only_last_missed_run: true
 
+                        # skips the runs that are due for longer than this
+                        # delay (a number of seconds or a relative date string)
+                        max_run_delay: '30 minutes'
+
     .. code-block:: php
 
         // config/packages/scheduler.php
@@ -1303,6 +1349,10 @@ with the ``schedules`` option instead, using the schedule name as the key:
                             // runs each missed task only once, instead of
                             // once per missed run
                             'process_only_last_missed_run' => true,
+
+                            // skips the runs that are due for longer than this
+                            // delay (a number of seconds or a relative date string)
+                            'max_run_delay' => '30 minutes',
                         ],
                     ],
                 ],
