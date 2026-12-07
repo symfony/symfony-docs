@@ -6350,7 +6350,7 @@ the envelope of the message being handled::
         }
     }
 
-.. caution::
+.. warning::
 
     The stamp only tells who caused the message; it doesn't authenticate that
     user in the worker and it doesn't change the result of ``isGranted()``.
