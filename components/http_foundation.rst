@@ -1255,7 +1255,7 @@ methods. You can inject this as a service anywhere in your application::
         }
     }
 
-.. _http-foundation-same-site-path:
+.. _http-foundation-local-url:
 
 Validating Redirect Targets from the Request
 --------------------------------------------
@@ -1267,18 +1267,18 @@ to such a value without checking it makes your application vulnerable to the
 with a slash is not enough: browsers resolve values like ``//evil.example`` and
 ``/\evil.example`` to another host.
 
-The static :method:`Symfony\\Component\\HttpFoundation\\UrlHelper::getSameSitePath`
-method returns the given string if it is an absolute path on the current site
-and ``null`` otherwise::
+The static :method:`Symfony\\Component\\HttpFoundation\\UrlHelper::isLocalUrl`
+method tells whether the given string is a local URL, that is an absolute path
+on the current site::
 
     use Symfony\Component\HttpFoundation\UrlHelper;
 
-    UrlHelper::getSameSitePath('/companies/7?tab=notes'); // '/companies/7?tab=notes'
-    UrlHelper::getSameSitePath('companies/7');            // null (not an absolute path)
-    UrlHelper::getSameSitePath('https://evil.example/');  // null (absolute URL)
-    UrlHelper::getSameSitePath('//evil.example');         // null (protocol-relative URL)
-    UrlHelper::getSameSitePath('/\evil.example');         // null (browsers read "\" as "/")
-    UrlHelper::getSameSitePath("/\t/evil.example");       // null (browsers remove tabs and line breaks)
+    UrlHelper::isLocalUrl('/companies/7?tab=notes'); // true
+    UrlHelper::isLocalUrl('companies/7');            // false (not an absolute path)
+    UrlHelper::isLocalUrl('https://evil.example/');  // false (absolute URL)
+    UrlHelper::isLocalUrl('//evil.example');         // false (protocol-relative URL)
+    UrlHelper::isLocalUrl('/\evil.example');         // false (browsers read "\" as "/")
+    UrlHelper::isLocalUrl("/\t/evil.example");       // false (browsers remove tabs and line breaks)
 
 Use it in a controller to redirect to the given page and fall back to a default
 one when the value is missing or not safe::
@@ -1291,7 +1291,8 @@ one when the value is missing or not safe::
     {
         // ...
 
-        if (null !== $return = UrlHelper::getSameSitePath($request->query->getString('return'))) {
+        $return = $request->query->getString('return');
+        if (UrlHelper::isLocalUrl($return)) {
             return $this->redirect($return);
         }
 
@@ -1305,7 +1306,7 @@ one when the value is missing or not safe::
 
 .. versionadded:: 8.3
 
-    The ``UrlHelper::getSameSitePath()`` method was introduced in Symfony 8.3.
+    The ``UrlHelper::isLocalUrl()`` method was introduced in Symfony 8.3.
 
 Learn More
 ----------

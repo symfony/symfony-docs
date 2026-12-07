@@ -152,7 +152,7 @@ and ``redirect()`` methods::
     The ``redirect()`` method does not check its destination in any way. If you
     redirect to a URL provided by end-users, your application may be open
     to the `unvalidated redirects security vulnerability`_. Use the
-    :ref:`UrlHelper::getSameSitePath() <http-foundation-same-site-path>` method
+    :ref:`UrlHelper::isLocalUrl() <http-foundation-local-url>` method
     to check that such a URL is a path on your own site.
 
 .. _controller-redirect-caching:
