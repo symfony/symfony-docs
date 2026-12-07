@@ -1632,17 +1632,6 @@ when importing the routes.
     If you use a regular string (e.g. ``'../src/Controller'``) the ``exclude``
     value will be ignored.
 
-.. note::
-
-    In debug mode, Symfony checks on every request whether files were added to
-    or removed from the directories matched by a glob ``resource``, so it loads
-    new controllers without clearing the cache. This check recursively scans
-    every directory matched by the part of the pattern before the first ``**``.
-    For example, ``'../src/**/Controller/**/*Controller.php'`` scans the entire
-    ``src/`` directory on every request. In applications with many files, limit
-    the depth of that first part instead
-    (e.g. ``'../src/{*,*/*}/Controller/**/*Controller.php'``).
-
 In this example, the route of the ``index()`` action will be called ``blog_index``
 and its URL will be ``/blog/{_locale}``. The route of the ``show()`` action will be called
 ``blog_show`` and its URL will be ``/blog/{_locale}/posts/{slug}``. Both routes
