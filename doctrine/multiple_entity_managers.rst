@@ -48,7 +48,6 @@ The following configuration code shows how you can configure two entity managers
                                 is_bundle: false
                                 dir: '%kernel.project_dir%/src/Entity/Main'
                                 prefix: 'App\Entity\Main'
-                                alias: Main
                     customer:
                         connection: customer
                         mappings:
@@ -56,7 +55,6 @@ The following configuration code shows how you can configure two entity managers
                                 is_bundle: false
                                 dir: '%kernel.project_dir%/src/Entity/Customer'
                                 prefix: 'App\Entity\Customer'
-                                alias: Customer
 
     .. code-block:: xml
 
@@ -88,7 +86,6 @@ The following configuration code shows how you can configure two entity managers
                             is_bundle="false"
                             dir="%kernel.project_dir%/src/Entity/Main"
                             prefix="App\Entity\Main"
-                            alias="Main"
                         />
                     </doctrine:entity-manager>
 
@@ -98,7 +95,6 @@ The following configuration code shows how you can configure two entity managers
                             is_bundle="false"
                             dir="%kernel.project_dir%/src/Entity/Customer"
                             prefix="App\Entity\Customer"
-                            alias="Customer"
                         />
                     </doctrine:entity-manager>
                 </doctrine:orm>
@@ -127,16 +123,13 @@ The following configuration code shows how you can configure two entity managers
             $defaultEntityManager->mapping('Main')
                 ->isBundle(false)
                 ->dir('%kernel.project_dir%/src/Entity/Main')
-                ->prefix('App\Entity\Main')
-                ->alias('Main');
+                ->prefix('App\Entity\Main');
             $customerEntityManager = $doctrine->orm()->entityManager('customer');
             $customerEntityManager->connection('customer');
             $customerEntityManager->mapping('Customer')
                 ->isBundle(false)
                 ->dir('%kernel.project_dir%/src/Entity/Customer')
-                ->prefix('App\Entity\Customer')
-                ->alias('Customer')
-            ;
+                ->prefix('App\Entity\Customer');
         };
 
 In this case, you've defined two entity managers and called them ``default``
