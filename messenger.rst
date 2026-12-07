@@ -3366,7 +3366,7 @@ The Redis transport DSN may look like this:
     # .env
     MESSENGER_TRANSPORT_DSN=redis://localhost:6379/messages
     # Full DSN Example (the path sets the stream, the group and the consumer name)
-    MESSENGER_TRANSPORT_DSN=redis://password@localhost:6379/messages/symfony/consumer?auto_setup=true&serializer=1&stream_max_entries=0&dbindex=0
+    MESSENGER_TRANSPORT_DSN=redis://password@localhost:6379/messages/symfony/consumer?auto_setup=true&stream_max_entries=0&dbindex=0
     # Redis Cluster Example
     MESSENGER_TRANSPORT_DSN=redis://host-01:6379,redis://host-02:6379,redis://host-03:6379,redis://host-04:6379
     # Redis Cluster with automatic node discovery
@@ -3433,8 +3433,18 @@ the value from the DSN is used:
 ``lazy`` (default: ``false``)
     Connect only when a connection is really needed
 
-``serializer`` (default: ``Redis::SERIALIZER_PHP``)
-    How to serialize the final payload in Redis (the ``Redis::OPT_SERIALIZER`` option)
+``serializer`` (default: ``Redis::SERIALIZER_NONE``)
+    How to serialize the final payload in Redis (the ``Redis::OPT_SERIALIZER``
+    option). The transport already stores messages as JSON strings, so it
+    doesn't need the serializer of the Redis extension. The transport ignores
+    the ``Redis::SERIALIZER_PHP`` value (``1``) and still consumes the messages
+    queued with it. If you use any other value, consume all queued messages
+    before removing this option; otherwise, the transport can't decode them.
+
+    .. deprecated:: 8.3
+
+        Setting the ``serializer`` option to a value other than
+        ``Redis::SERIALIZER_NONE`` was deprecated in Symfony 8.3.
 
 ``stream_max_entries`` (default: ``0``)
     The maximum number of entries which the stream will be trimmed to. Set it to
