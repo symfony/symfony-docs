@@ -391,6 +391,35 @@ if some are missing:
 
     $ php bin/console importmap:install
 
+The licenses of many packages require you to distribute the license text along
+with their code. Enable the ``importmap_download_licenses`` option to also
+download the license file found at the root of each npm package:
+
+.. code-block:: yaml
+
+    # config/packages/asset_mapper.yaml
+    framework:
+        asset_mapper:
+            importmap_download_licenses: true
+
+The ``importmap:install`` command skips the packages that are already
+downloaded. To get the license files of those packages, remove the vendor
+directory (``assets/vendor/`` by default) and run the command again. It
+downloads the same versions pinned in ``importmap.php``:
+
+.. code-block:: terminal
+
+    $ rm -rf assets/vendor/
+    $ php bin/console importmap:install
+
+The ``asset-map:compile`` command copies these license files to
+``public/assets/`` and adds a content hash to their filenames, like any other
+asset.
+
+.. versionadded:: 8.3
+
+    The ``importmap_download_licenses`` option was introduced in Symfony 8.3.
+
 .. _importmaps-specific-files:
 
 Importing Specific Files From a 3rd Party Package
