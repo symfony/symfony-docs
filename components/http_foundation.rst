@@ -1255,6 +1255,58 @@ methods. You can inject this as a service anywhere in your application::
         }
     }
 
+.. _http-foundation-same-site-path:
+
+Validating Redirect Targets from the Request
+--------------------------------------------
+
+Applications often redirect users back to the page they came from by passing
+that page in the URL (e.g. ``/vouchers/42/edit?return=/companies/7``). Redirecting
+to such a value without checking it makes your application vulnerable to the
+`unvalidated redirects security vulnerability`_, and checking only that it starts
+with a slash is not enough: browsers resolve values like ``//evil.example`` and
+``/\evil.example`` to another host.
+
+The static :method:`Symfony\\Component\\HttpFoundation\\UrlHelper::getSameSitePath`
+method returns the given string if it is an absolute path on the current site
+and ``null`` otherwise::
+
+    use Symfony\Component\HttpFoundation\UrlHelper;
+
+    UrlHelper::getSameSitePath('/companies/7?tab=notes'); // '/companies/7?tab=notes'
+    UrlHelper::getSameSitePath('companies/7');            // null (not an absolute path)
+    UrlHelper::getSameSitePath('https://evil.example/');  // null (absolute URL)
+    UrlHelper::getSameSitePath('//evil.example');         // null (protocol-relative URL)
+    UrlHelper::getSameSitePath('/\evil.example');         // null (browsers read "\" as "/")
+    UrlHelper::getSameSitePath("/\t/evil.example");       // null (browsers remove tabs and line breaks)
+
+Use it in a controller to redirect to the given page and fall back to a default
+one when the value is missing or not safe::
+
+    use Symfony\Component\HttpFoundation\Request;
+    use Symfony\Component\HttpFoundation\Response;
+    use Symfony\Component\HttpFoundation\UrlHelper;
+
+    public function edit(Request $request): Response
+    {
+        // ...
+
+        if (null !== $return = UrlHelper::getSameSitePath($request->query->getString('return'))) {
+            return $this->redirect($return);
+        }
+
+        return $this->redirectToRoute('voucher_index');
+    }
+
+.. note::
+
+    The method only checks the format of the value; it doesn't check that the
+    path matches a route of your application.
+
+.. versionadded:: 8.3
+
+    The ``UrlHelper::getSameSitePath()`` method was introduced in Symfony 8.3.
+
 Learn More
 ----------
 
@@ -1277,4 +1329,5 @@ Learn More
 .. _Doctrine Batch processing: https://www.doctrine-project.org/projects/doctrine-orm/en/2.14/reference/batch-processing.html#iterating-results
 .. _`CHIPS`: https://developer.mozilla.org/en-US/docs/Web/Privacy/Partitioned_cookies
 .. _`Server-Sent Events (SSE)`: https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events
+.. _`unvalidated redirects security vulnerability`: https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html
 .. _`the WHATWG SSE specification`: https://html.spec.whatwg.org/multipage/server-sent-events.html
