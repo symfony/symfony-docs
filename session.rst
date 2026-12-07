@@ -265,6 +265,30 @@ It's common to use ``notice``, ``warning`` and ``error`` as the keys of the
 different types of flash messages, but you can use any key that fits your
 needs.
 
+To translate flash messages, store a
+:ref:`translatable object <translatable-objects>` instead of a string, so
+you don't need to inject the translator in the controller::
+
+    use function Symfony\Component\Translation\t;
+
+    // the session stores this object serialized, so use only scalar values
+    // as parameters (e.g. the user name instead of the User entity)
+    $this->addFlash('notice', t('profile.saved', ['%name%' => $user->getName()]));
+
+Then, translate the message in the template that displays it:
+
+.. code-block:: html+twig
+
+    {% for message in app.flashes('notice') %}
+        <div class="flash-notice">
+            {{ message|trans }}
+        </div>
+    {% endfor %}
+
+This translates the message into the locale of the page that displays it,
+which can differ from the locale of the request that added it (e.g. if the
+user switches to another language before seeing the message).
+
 .. tip::
 
     Accessing flash messages requires starting the session, which in turn
