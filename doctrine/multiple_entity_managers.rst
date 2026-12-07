@@ -48,7 +48,6 @@ The following configuration code shows how you can configure two entity managers
                                 is_bundle: false
                                 dir: '%kernel.project_dir%/src/Entity/Main'
                                 prefix: 'App\Entity\Main'
-                                alias: Main
                     customer:
                         connection: customer
                         mappings:
@@ -56,7 +55,6 @@ The following configuration code shows how you can configure two entity managers
                                 is_bundle: false
                                 dir: '%kernel.project_dir%/src/Entity/Customer'
                                 prefix: 'App\Entity\Customer'
-                                alias: Customer
 
     .. code-block:: php
 
@@ -86,7 +84,6 @@ The following configuration code shows how you can configure two entity managers
                                     'is_bundle' => false,
                                     'dir' => '%kernel.project_dir%/src/Entity/Main',
                                     'prefix' => 'App\Entity\Main',
-                                    'alias' => 'Main',
                                 ],
                             ],
                         ],
@@ -97,7 +94,6 @@ The following configuration code shows how you can configure two entity managers
                                     'is_bundle' => false,
                                     'dir' => '%kernel.project_dir%/src/Entity/Customer',
                                     'prefix' => 'App\Entity\Customer',
-                                    'alias' => 'Customer',
                                 ],
                             ],
                         ],
