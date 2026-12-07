@@ -124,6 +124,28 @@ users because the trace contains sensitive data.
     PHP errors are turned into exceptions as well by default, so you can also
     access these error details using ``exception``.
 
+Use ``exception.class`` to show a different message for a specific exception
+while keeping a single template per status code. This variable stores the fully
+qualified class name of the original exception. For example, when users submit
+a form with an invalid CSRF token to a controller that uses the
+:ref:`#[IsCsrfTokenValid] <csrf-controller-attributes>` attribute, Symfony
+returns a 403 error, the same as for any other denied access. The
+``error403.html.twig`` template can tell both cases apart:
+
+.. code-block:: html+twig
+
+    {# templates/bundles/TwigBundle/Exception/error403.html.twig #}
+    {% extends 'base.html.twig' %}
+
+    {% block body %}
+        {# in Twig strings, backslashes must be escaped #}
+        {% if exception.class == 'Symfony\\Component\\Security\\Http\\Exception\\InvalidCsrfTokenException' %}
+            <p>Your session expired. Reload the page and try again.</p>
+        {% else %}
+            <p>You are not allowed to access this page.</p>
+        {% endif %}
+    {% endblock %}
+
 Security & 404 Pages
 --------------------
 
