@@ -1458,6 +1458,40 @@ the error-handling code (by calling ``$response->getStatusCode()``), you will
 disable these fallback mechanisms as the destructor won't have anything
 remaining to do.
 
+.. _http-client-reported-urls:
+
+Credentials in Exception Messages and Logs
+..........................................
+
+The messages of these exceptions and the log messages of the client contain the
+URL of the request. Because many APIs receive their credentials as a query string
+parameter, the client replaces the values of the parameters that usually contain
+secrets by ``REDACTED`` before writing the URL:
+
+.. code-block:: text
+
+    HTTP/1.1 403 Forbidden returned for "https://maps.example.com/geocode?address=Berlin&key=REDACTED".
+
+The masked parameters are ``token``, ``access_token``, ``refresh_token``,
+``id_token``, ``key``, ``api_key``, ``apikey``, ``secret``, ``client_secret``,
+``password``, ``code``, ``user_code``, the SAML parameters and the parameters of
+signed AWS S3, Google Cloud Storage and Azure SAS URLs (``X-Amz-Signature``,
+``X-Amz-Credential``, ``X-Amz-Security-Token``, ``AWSAccessKeyId``,
+``Signature``, ``sig`` and ``X-Goog-Signature``).
+
+The names are matched case-insensitively. Only the reported text changes: the
+request is sent as is and ``$response->getInfo('url')`` returns the real URL.
+
+.. warning::
+
+    Parameters with other names are not masked. If an API expects its
+    credential in such a parameter, send it in a header when the API allows it.
+
+.. versionadded:: 8.3
+
+    Masking sensitive query string parameters in exception messages and logs
+    was introduced in Symfony 8.3.
+
 .. _http-client-concurrent-requests:
 
 Concurrent Requests
@@ -3064,8 +3098,9 @@ Before writing a file, the recorder masks credentials: the ``Authorization``,
 ``Cookie``, ``Set-Cookie`` and other authentication headers, and the
 query-string, form and JSON fields that usually contain secrets, such as the
 OAuth, OpenID Connect and SAML parameters (e.g. ``access_token``,
-``client_secret``, ``code``) and fields like ``password``, ``token`` or
-``api_key``. The recorder also masks the requests made by your tests before
+``client_secret``, ``code``), the parameters of signed AWS S3, Google Cloud
+Storage and Azure SAS URLs (e.g. ``X-Amz-Signature``, ``sig``) and fields like
+``password``, ``token`` or ``api_key``. The recorder also masks the requests made by your tests before
 matching them, so you can mask values that change on every request to make
 them match the recorded ones:
 
@@ -3103,6 +3138,13 @@ them match the recorded ones:
 To replace the built-in masking logic entirely, define your own service and set
 it in the ``redactor`` option of the
 :ref:`recorder configuration <reference-http-client-recorder>`.
+
+.. versionadded:: 8.3
+
+    Masking the parameters of signed AWS S3, Google Cloud Storage and Azure SAS
+    URLs was introduced in Symfony 8.3. Files recorded before with these
+    parameters don't match the requests anymore: record them again, or list
+    these parameters in the ``redact_except`` option.
 
 By default, the file of each test is named after its test method and stored in
 a directory named after its test class, next to the test file. Tests that use a
