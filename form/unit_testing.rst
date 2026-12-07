@@ -90,7 +90,7 @@ First, you verify that the ``FormType`` compiles. This includes basic class
 inheritance, the ``buildForm()`` method and options resolution. This should
 be the first test you write::
 
-    $form = $this->factory->create(TestedType::class, $formData);
+    $form = $this->factory->create(TestedType::class, $model);
 
 This test checks that none of your data transformers used by the form
 produces an error. The :method:`Symfony\\Component\\Form\\FormInterface::isSynchronized`
@@ -110,7 +110,7 @@ method is only set to ``false`` if a data transformer throws an exception::
 Next, verify the submission and mapping of the form. The test below checks if
 all the fields are correctly specified::
 
-    $this->assertEquals($expected, $formData);
+    $this->assertEquals($expected, $model);
 
 Finally, check the creation of the ``FormView``. You can check that a custom
 variable exists and will be available in your form themes::
