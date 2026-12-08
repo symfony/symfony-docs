@@ -1373,9 +1373,8 @@ Using OAuth 2.0 Token Introspection
 Use OAuth 2.0 Token Introspection (`RFC 7662`_) when your application
 receives opaque access tokens that only the authorization server can
 validate. The ``oauth2`` token handler sends each token to the
-introspection endpoint of that server and creates an
-:class:`Symfony\\Component\\Security\\Core\\User\\OAuth2User` from its
-response, so your application never reads the token itself.
+introspection endpoint of that server, so your application never reads the
+token itself.
 
 This token handler requires the ``symfony/http-client`` package to make
 the needed HTTP requests. If you haven't installed it yet, run this
@@ -1517,6 +1516,12 @@ the dates included in the response. However, when you configure the
 corresponding member. The token is also rejected when the authorization
 server can't be reached or returns an error or something other than a JSON
 object.
+
+If the firewall has a :ref:`user provider <security-user-providers>`, Symfony
+uses it to load the user identified in the response and rejects the token when
+that user doesn't exist. Otherwise, the handler creates an
+:class:`Symfony\\Component\\Security\\Core\\User\\OAuth2User` object from the
+response.
 
 If you only need to configure the HTTP client, pass its service ID
 directly as the value of the ``oauth2`` option:
