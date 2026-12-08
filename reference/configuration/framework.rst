@@ -4553,6 +4553,20 @@ signs new data and all of them verify the signatures:
 secrets
 ~~~~~~~
 
+algorithm
+.........
+
+**type**: ``string`` **default**: ``x25519``
+
+.. versionadded:: 8.3
+
+    The ``algorithm`` option was introduced in Symfony 8.3.
+
+The algorithm used when generating new vault keys. The allowed values are
+``x25519`` and ``xwing`` (a post-quantum hybrid of X25519 and ML-KEM-768).
+Existing keys keep their algorithm until you rotate them. Read more about
+:ref:`using post-quantum keys <secrets-post-quantum-keys>`.
+
 decryption_env_var
 ..................
 
