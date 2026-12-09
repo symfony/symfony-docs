@@ -92,6 +92,16 @@ Once the extension is registered, any method that you've overridden (e.g.
 
         $ php bin/console debug:form
 
+    To check which extensions apply to a given field, select that field in the
+    Form panel of the :doc:`Symfony profiler </profiler>` and open its
+    "Type Extensions" tab. It lists the extensions of all the parent types
+    (starting with ``FormType``) followed by the ones of the field's own type.
+
+    .. versionadded:: 8.3
+
+        The "Type Extensions" tab of the form profiler was introduced in
+        Symfony 8.3.
+
 Adding the Extension Business Logic
 -----------------------------------
 
