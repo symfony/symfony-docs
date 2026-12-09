@@ -8,8 +8,10 @@ options. To force that a value is equal, see
 .. warning::
 
     This constraint compares using ``!=``, so ``3`` and ``"3"`` are considered
-    equal. Use :doc:`/reference/constraints/NotIdenticalTo` to compare with
-    ``!==``.
+    equal. This also applies to booleans: ``true`` is equal to any non-zero
+    number and any non-empty string except ``"0"``, so ``NotEqualTo('DELETE')``
+    rejects ``true`` and ``NotEqualTo(0)`` rejects ``false``. Use
+    :doc:`/reference/constraints/NotIdenticalTo` to compare with ``!==``.
 
 ==========  ===================================================================
 Applies to  :ref:`property or method <validation-property-target>`
