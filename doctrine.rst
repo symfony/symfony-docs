@@ -987,6 +987,43 @@ repository as arguments. It can return a single entity or a list of entities
 
     Support for using closures in the ``expr`` option was introduced in Symfony 8.2.
 
+The closure also receives a
+:class:`Symfony\\Bridge\\Doctrine\\Attribute\\MapEntityContext` object as its
+third argument. Its ``getUser()`` method returns the currently authenticated user (or
+``null`` when nobody is logged in), which is useful to fetch only the entities
+that belong to that user::
+
+    use App\Entity\Post;
+    use App\Repository\PostRepository;
+    use Symfony\Bridge\Doctrine\Attribute\MapEntityContext;
+    use Symfony\Component\HttpFoundation\Request;
+    // ...
+
+    #[Route('/my-posts/{id}')]
+    public function editPost(
+        #[MapEntity(
+            expr: static function (
+                Request $request,
+                PostRepository $repository,
+                MapEntityContext $context,
+            ): ?Post {
+                return $repository->findOneBy([
+                    'id' => $request->attributes->get('id'),
+                    'author' => $context->getUser(),
+                ]);
+            },
+        )]
+        Post $post
+    ): Response {
+    }
+
+The user is read lazily, only when ``getUser()`` is called. In console commands,
+there's no current user, so calling ``getUser()`` throws a ``\LogicException``.
+
+.. versionadded:: 8.3
+
+    The ``MapEntityContext`` argument of closures was introduced in Symfony 8.3.
+
 .. note::
 
     When using the ``{param:argument}`` route syntax, the request attribute
