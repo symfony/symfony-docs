@@ -701,6 +701,15 @@ Any hex color is supported for foreground and background colors. Besides that, t
     the nearest color depending on the terminal capabilities. E.g. ``#c0392b`` is
     degraded to ``#d75f5f`` in 256-color terminals and to ``red`` in 8-color terminals.
 
+    In 8-color terminals, Symfony picks the color with the closest hue (e.g. the
+    dark red ``#6d0000`` becomes ``red``). Very dark colors become ``black``,
+    very light colors become ``white`` and nearly gray colors become ``black``
+    or ``white`` depending on their brightness.
+
+    .. versionadded:: 8.3
+
+        Choosing the 8-color replacement by hue was introduced in Symfony 8.3.
+
 The available options are: ``bold``, ``underscore``, ``blink``, ``reverse``
 (enables the "reverse video" mode where the background and foreground colors
 are swapped) and ``conceal`` (sets the foreground color to transparent, making
