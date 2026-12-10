@@ -966,7 +966,7 @@ of your application:
             http_client:
                 default_options:
                     vars:
-                        - secret: 'secret-token'
+                        secret: 'secret-token'
 
     .. code-block:: xml
 
