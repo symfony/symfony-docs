@@ -109,6 +109,50 @@ If you're not using ``autoconfigure``, you have to tag the service with
             ],
         ]);
 
+Using the Serializer's Default Context
+--------------------------------------
+
+Your custom normalizer can use the options defined in the
+:ref:`default context <serializer-default-context>` of the serializer. Add an
+``array $defaultContext`` argument to its constructor and Symfony injects the
+default context of the serializer where the normalizer is registered (including
+:ref:`named serializers <serializer-named-serializers>`)::
+
+    // src/Serializer/TopicNormalizer.php
+    namespace App\Serializer;
+
+    use Symfony\Component\DependencyInjection\Attribute\Autowire;
+    use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
+    use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
+
+    class TopicNormalizer implements NormalizerInterface
+    {
+        public function __construct(
+            #[Autowire(service: 'serializer.normalizer.object')]
+            private readonly NormalizerInterface $normalizer,
+            private UrlGeneratorInterface $router,
+            // the argument name and type must be exactly "array $defaultContext"
+            private array $defaultContext = [],
+        ) {
+        }
+
+        public function normalize(mixed $data, ?string $format = null, array $context = []): array
+        {
+            // options passed in $context take precedence over the default ones
+            $context += $this->defaultContext;
+
+            $normalizedData = $this->normalizer->normalize($data, $format, $context);
+            // ...
+
+            return $normalizedData;
+        }
+
+        // ...
+    }
+
+Custom denormalizers, encoders and decoders can use the same ``$defaultContext``
+constructor argument.
+
 Improving Performance of Normalizers/Denormalizers
 --------------------------------------------------
 
