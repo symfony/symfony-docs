@@ -227,11 +227,11 @@ The resulting parser looks like this::
     // src/Webhook/AcmeWebhookRequestParser.php
     namespace App\Webhook;
 
+    use Symfony\Component\HttpFoundation\ChainRequestMatcher;
     use Symfony\Component\HttpFoundation\Request;
-    use Symfony\Component\HttpFoundation\RequestMatcher\ChainRequestMatcher;
     use Symfony\Component\HttpFoundation\RequestMatcher\IsJsonRequestMatcher;
     use Symfony\Component\HttpFoundation\RequestMatcher\MethodRequestMatcher;
-    use Symfony\Component\HttpFoundation\RequestMatcher\RequestMatcherInterface;
+    use Symfony\Component\HttpFoundation\RequestMatcherInterface;
     use Symfony\Component\RemoteEvent\RemoteEvent;
     use Symfony\Component\Webhook\Client\AbstractRequestParser;
 
