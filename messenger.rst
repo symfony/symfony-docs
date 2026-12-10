@@ -1859,6 +1859,11 @@ The transport has a number of options:
 ``retry``
     (no description available)
 
+``rpc_timeout``
+    Maximum time in seconds to wait for synchronous AMQP operations (e.g.
+    declaring a queue or closing a channel). It doesn't apply to publisher confirmations, which use
+    ``confirm_timeout``. Note: 0 or greater seconds. May be fractional.
+
 ``sasl_method``
     (no description available)
 
