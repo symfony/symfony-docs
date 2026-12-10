@@ -1860,7 +1860,11 @@ The transport has a number of options:
     (no description available)
 
 ``sasl_method``
-    (no description available)
+    The SASL mechanism used to authenticate with the AMQP service: ``0``
+    (``AMQP_SASL_METHOD_PLAIN``, the default) uses the ``login`` and
+    ``password`` options; ``1`` (``AMQP_SASL_METHOD_EXTERNAL``) uses the TLS
+    client certificate defined in the ``cert`` and ``key`` options (the server
+    must support this mechanism).
 
 ``connection_name``
     For custom connection names (requires at least version 1.10 of the PHP AMQP
