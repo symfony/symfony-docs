@@ -65,7 +65,7 @@ rules:
     no_empty_literals: ~
     no_explicit_use_of_code_block_php: ~
     no_footnotes: ~
-    no_inheritdoc: ~
+    no_inheritdoc_in_code_examples: ~
     no_merge_conflict: ~
     no_namespace_after_use_statements: ~
     no_non_breaking_space: ~
@@ -93,6 +93,7 @@ rules:
     use_double_backticks_for_inline_literals: ~
     use_named_constructor_without_new_keyword_rule: ~
     use_https_xsd_urls: ~
+    use_single_backticks_for_ref_and_doc: ~
     valid_inline_highlighted_namespaces: ~
     valid_use_statements: ~
     versionadded_directive_should_have_version: ~
