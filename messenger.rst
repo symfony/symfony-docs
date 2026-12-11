@@ -1832,10 +1832,6 @@ The transport has a number of options:
     Username to use to connect to the AMQP service. You can also define it
     with the ``user`` option; if you define both, ``login`` takes precedence.
 
-    .. versionadded:: 7.4.9
-
-        The ``user`` option was introduced in Symfony 7.4.9.
-
 ``password``
     Password to use to connect to the AMQP service
 
