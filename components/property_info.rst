@@ -410,7 +410,7 @@ naming conventions (e.g. ``getFoo()``, ``setFoo()``, ``addFoo()`` and
 ``removeFoo()`` methods for a ``foo`` property). If some methods of your class
 don't follow these conventions, use the
 :class:`Symfony\\Component\\PropertyInfo\\Attribute\\WithAccessors` attribute to
- define the accessors and mutators of that property explicitly::
+define the accessors and mutators of that property explicitly::
 
     use Symfony\Component\PropertyInfo\Attribute\WithAccessors;
 
