@@ -811,14 +811,6 @@ The service ID of the Doctrine DBAL connection to use as the default cache
 provider. The provider is available as the ``cache.default_doctrine_dbal_provider``
 service.
 
-default_doctrine_provider
-.........................
-
-**type**: ``string``
-
-The service name to use as your default Doctrine provider. The provider is
-available as the ``cache.default_doctrine_provider`` service.
-
 default_memcached_provider
 ..........................
 
