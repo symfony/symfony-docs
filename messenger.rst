@@ -2138,7 +2138,7 @@ Use the :class:`Symfony\\Component\\Messenger\\Bridge\\Beanstalkd\\Transport\\Be
 and pass a number to specify the priority (default = ``1024``; lower numbers mean higher priority)::
 
     use App\Message\SomeMessage;
-    use Symfony\Component\Messenger\Stamp\BeanstalkdPriorityStamp;
+    use Symfony\Component\Messenger\Bridge\Beanstalkd\Transport\BeanstalkdPriorityStamp;
 
     $this->bus->dispatch(new SomeMessage('some data'), [
         // 0 = highest priority
