@@ -1850,6 +1850,11 @@ The transport has a number of options:
 ``retry``
     (no description available)
 
+``rpc_timeout``
+    Maximum time in seconds to wait for synchronous AMQP operations (e.g.
+    declaring a queue or closing a channel). It doesn't apply to publisher confirmations, which use
+    ``confirm_timeout``. Note: 0 or greater seconds. May be fractional.
+
 ``sasl_method``
     The SASL mechanism used to authenticate with the AMQP service: ``0``
     (``AMQP_SASL_METHOD_PLAIN``, the default) uses the ``login`` and
