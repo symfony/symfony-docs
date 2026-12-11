@@ -855,7 +855,7 @@ service.
 directory
 .........
 
-**type**: ``string`` **default**: ``%kernel.cache_dir%/pools``
+**type**: ``string`` **default**: ``%kernel.share_dir%/pools/app``
 
 The path to the cache directory used by services inheriting from the
 ``cache.adapter.filesystem`` adapter (including ``cache.app``).
@@ -4501,21 +4501,21 @@ If not set, Symfony uses ``php.ini``'s `session.name`_ directive.
 save_path
 .........
 
-**type**: ``string`` | ``null`` **default**: ``%kernel.cache_dir%/sessions``
+**type**: ``string`` | ``null`` **default**: ``null``
 
-This option defines the directory where session files are stored when using
-the native file session handler (i.e. when ``handler_id`` is ``null`` and no
-DSN is configured). It overrides PHP's `session.save_path`_ directive.
+This option defines the directory where the native file session handler stores
+session files. It overrides PHP's `session.save_path`_ directive.
 
-By default, Symfony stores session files in ``%kernel.cache_dir%/sessions/``.
-If you set this option to ``null``, PHP's default path from ``php.ini`` will
-be used instead:
+When neither this option nor ``handler_id`` is set, Symfony uses the
+``session.save_path`` value from ``php.ini``. When ``handler_id`` is set to a
+session handler service (e.g. ``session.handler.native_file``) and this option
+is not set, Symfony stores session files in ``%kernel.share_dir%/sessions/``.
 
-.. note::
+When ``handler_id`` is set to a DSN (e.g. ``redis://localhost`` or
+``file://%kernel.project_dir%/var/sessions``), this option is ignored because
+the DSN already defines the storage location.
 
-    When ``handler_id`` is set to a DSN (e.g. ``redis://localhost`` or
-    ``file://%kernel.project_dir%/var/sessions``), this option is ignored
-    because the storage location is already part of the DSN.
+Set this option to ``null`` to use the path from ``php.ini``:
 
 .. configuration-block::
 
