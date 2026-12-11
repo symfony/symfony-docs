@@ -669,6 +669,8 @@ in a single call, such as Amazon SQS, Redis, AMQP and Doctrine.
     To properly stop a worker, throw an instance of
     :class:`Symfony\\Component\\Messenger\\Exception\\StopWorkerException`.
 
+.. _messenger-deploying-to-production:
+
 Deploying to Production
 ~~~~~~~~~~~~~~~~~~~~~~~
 

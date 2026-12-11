@@ -383,7 +383,8 @@ into new ``Tag`` objects and added to the ``tags`` property of the ``Task`` obje
 JavaScript with Stimulus
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
-If you're using `Stimulus`_, wrap everything in a ``<div>``:
+If you're using :ref:`Stimulus <encore-stimulus-symfony-ux>`, wrap everything
+in a ``<div>``:
 
 .. code-block:: html+twig
 
@@ -749,4 +750,3 @@ remove the relationship between the removed ``Tag`` and ``Task`` object.
 .. _`@a2lix/symfony-collection`: https://github.com/a2lix/symfony-collection
 .. _`ArrayCollection`: https://www.doctrine-project.org/projects/doctrine-collections/en/1.6/index.html
 .. _`Symfony UX Demo of Form Collections`: https://ux.symfony.com/live-component/demos/form-collection-type
-.. _`Stimulus`: https://symfony.com/doc/current/frontend/encore/simple-example.html#stimulus-symfony-ux

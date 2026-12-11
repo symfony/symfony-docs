@@ -211,6 +211,8 @@ PSR-7 Objects Resolver:
     ``Psr\Http\Message\RequestInterface`` or ``Psr\Http\Message\MessageInterface``.
     It requires installing :doc:`the PSR-7 Bridge </components/psr7>` component.
 
+.. _managing-value-resolvers:
+
 Managing Value Resolvers
 ------------------------
 
