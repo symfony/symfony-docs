@@ -1035,7 +1035,8 @@ the Messenger component:
     Depending on your deployment scenario, you may prefer automating the execution of
     the Messenger worker process using tools like cron, Supervisor, or systemd.
     This ensures workers are running continuously. For more details, refer to the
-    `Deploying to Production`_ section of the Messenger component documentation.
+    :ref:`Deploying to Production <messenger-deploying-to-production>` section
+    of the Messenger component documentation.
     In development, the Symfony CLI can also
     :ref:`run this worker along with the web server <symfony-server_configuring-workers>`.
 
@@ -1467,7 +1468,6 @@ attributes, pass that name in the ``transports`` argument::
         // ...
     }
 
-.. _`Deploying to Production`: https://symfony.com/doc/current/messenger.html#deploying-to-production
 .. _`Memoizing`: https://en.wikipedia.org/wiki/Memoization
 .. _`cron command-line utility`: https://en.wikipedia.org/wiki/Cron
 .. _`crontab.guru website`: https://crontab.guru/
