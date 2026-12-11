@@ -469,11 +469,16 @@ Resend          ``mailer.webhook.request_parser.resend``      :class:`Symfony\\C
 Scaleway        ``mailer.webhook.request_parser.scaleway``    :class:`Symfony\\Component\\Mailer\\Bridge\\Scaleway\\RemoteEvent\\ScalewayPayloadConverter`
 Sendgrid        ``mailer.webhook.request_parser.sendgrid``    :class:`Symfony\\Component\\Mailer\\Bridge\\Sendgrid\\RemoteEvent\\SendgridPayloadConverter`
 Sweego          ``mailer.webhook.request_parser.sweego``      :class:`Symfony\\Component\\Mailer\\Bridge\\Sweego\\RemoteEvent\\SweegoPayloadConverter`
+Teneo           ``mailer.webhook.request_parser.teneo``       :class:`Symfony\\Component\\Mailer\\Bridge\\Teneo\\RemoteEvent\\TeneoPayloadConverter`
 ==============  ============================================  ================================================================================================
 
 .. versionadded:: 8.2
 
     The Scaleway webhook parser was introduced in Symfony 8.2.
+
+.. versionadded:: 8.3
+
+    The Teneo webhook parser was introduced in Symfony 8.3.
 
 .. note::
 
