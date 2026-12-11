@@ -1,0 +1,5 @@
+---------------------------------------------------------------------------
+
+by kremnyi at 2026-12-10T23:25:43Z
+
+The failed "Code Blocks" job reports `Symfony\Component\Messenger\Bridge\Beanstalkd\Transport\BeanstalkdPriorityStamp` as missing (`messenger.rst` line 2115). The class exists on 7.4: https://github.com/symfony/symfony/blob/7.4/src/Symfony/Component/Messenger/Bridge/Beanstalkd/Transport/BeanstalkdPriorityStamp.php. The application that the checker uses (symfony-tools/symfony-application) does not require `symfony/beanstalkd-messenger`, so it cannot load the class. The old import was not reported only because the job compares against a baseline of the base branch.
