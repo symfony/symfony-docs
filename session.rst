@@ -347,7 +347,7 @@ configuration <config-framework-session>` in
                 <framework:session handler-id="null"
                                    cookie-secure="auto"
                                    cookie-samesite="lax"
-                                   storage_factory_id="session.storage.factory.native"/>
+                                   storage-factory-id="session.storage.factory.native"/>
             </framework:config>
         </container>
 
@@ -1144,9 +1144,9 @@ the MongoDB connection as an argument, and the required parameters:
 
             <services>
                 <service id="Symfony\Component\HttpFoundation\Session\Storage\Handler\MongoDbSessionHandler">
-                    <argument type="service">doctrine_mongodb.odm.default_connection</argument>
+                    <argument type="service" id="doctrine_mongodb.odm.default_connection"/>
                     <argument type="collection">
-                        <argument key="database">%env('MONGODB_DB')%</argument>
+                        <argument key="database">%env(MONGODB_DB)%</argument>
                         <argument key="collection">sessions</argument>
                     </argument>
                 </service>
@@ -1166,7 +1166,7 @@ the MongoDB connection as an argument, and the required parameters:
             $services->set(MongoDbSessionHandler::class)
                 ->args([
                     service('doctrine_mongodb.odm.default_connection'),
-                    ['database' => '%env("MONGODB_DB")%', 'collection' => 'sessions']
+                    ['database' => '%env(MONGODB_DB)%', 'collection' => 'sessions']
                 ])
             ;
         };
@@ -1261,9 +1261,9 @@ configure these values with the second argument passed to the
 
             <services>
                 <service id="Symfony\Component\HttpFoundation\Session\Storage\Handler\MongoDbSessionHandler">
-                    <argument type="service">doctrine_mongodb.odm.default_connection</argument>
+                    <argument type="service" id="doctrine_mongodb.odm.default_connection"/>
                     <argument type="collection">
-                        <argument key="database">%env('MONGODB_DB')%</argument>
+                        <argument key="database">%env(MONGODB_DB)%</argument>
                         <argument key="collection">sessions</argument>
                         <argument key="id_field">_guid</argument>
                         <argument key="expiry_field">eol</argument>
@@ -1286,8 +1286,8 @@ configure these values with the second argument passed to the
                 ->args([
                     service('doctrine_mongodb.odm.default_connection'),
                     [
-                        'database' => '%env('MONGODB_DB')%',
-                        'collection' => 'sessions'
+                        'database' => '%env(MONGODB_DB)%',
+                        'collection' => 'sessions',
                         'id_field' => '_guid',
                         'expiry_field' => 'eol',
                     ],
@@ -1939,7 +1939,7 @@ the example below:
                 https://symfony.com/schema/dic/services/services-1.0.xsd">
 
             <framework:config>
-                <framework:session storage-id="session.storage.factory.php_bridge"
+                <framework:session storage-factory-id="session.storage.factory.php_bridge"
                     handler-id="session.handler.native_file"
                 />
             </framework:config>
