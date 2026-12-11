@@ -6259,6 +6259,115 @@ closure that returns the new id:
             ],
         ]);
 
+.. _messenger-on-behalf-of-stamp:
+
+Recording the User Who Dispatched a Message
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. versionadded:: 8.3
+
+    The ``on_behalf_of_stamp`` option, the ``OnBehalfOfStamp`` class and the
+    ``HandledEnvelopeProviderInterface`` interface were introduced in Symfony 8.3.
+
+Workers have no security token, so a handler can't know which user caused the
+message that it handles. Enable the ``on_behalf_of_stamp`` option to make
+Messenger record it in all dispatched messages:
+
+.. configuration-block::
+
+    .. code-block:: yaml
+
+        # config/packages/messenger.yaml
+        framework:
+            messenger:
+                on_behalf_of_stamp: true
+
+    .. code-block:: php
+
+        // config/packages/messenger.php
+        namespace Symfony\Component\DependencyInjection\Loader\Configurator;
+
+        return App::config([
+            'framework' => [
+                'messenger' => [
+                    'on_behalf_of_stamp' => true,
+                ],
+            ],
+        ]);
+
+This option requires the :doc:`Security component </security>`. When it's
+enabled, Messenger adds an :class:`Symfony\\Component\\Messenger\\Stamp\\OnBehalfOfStamp`
+with the user identifier of the current security token to the messages that the
+application dispatches. Messages dispatched without an authenticated user (e.g.
+from a console command) don't get the stamp.
+
+To read the stamp in a handler, :ref:`add an argument typed with its class
+<messenger-handler-arguments>`::
+
+    // src/MessageHandler/GenerateReportHandler.php
+    namespace App\MessageHandler;
+
+    use App\Message\GenerateReport;
+    use Symfony\Component\Messenger\Attribute\AsMessageHandler;
+    use Symfony\Component\Messenger\Stamp\OnBehalfOfStamp;
+
+    #[AsMessageHandler]
+    final class GenerateReportHandler
+    {
+        public function __invoke(GenerateReport $message, ?OnBehalfOfStamp $onBehalfOf): void
+        {
+            // null when the message was not dispatched on behalf of a user
+            $userIdentifier = $onBehalfOf?->getUserIdentifier();
+
+            // ...
+        }
+    }
+
+When the user is :doc:`impersonating another one </security/impersonating_user>`,
+``getUserIdentifier()`` returns the identifier of the impersonated user and
+``getImpersonatorIdentifier()`` returns the identifier of the impersonator.
+
+The stamp is :ref:`propagated <messenger-propagated-stamps>`: the messages
+dispatched while a message is handled inherit its stamp instead of getting the
+user of the current security token. For example, when an administrator retries
+a failed message from a web interface, the message and the ones dispatched by
+its handlers are still attributed to the user who caused the original message.
+A message that already has the stamp keeps it too.
+
+Outside a handler (e.g. in a Doctrine listener or a log processor), inject
+:class:`Symfony\\Component\\Messenger\\HandledEnvelopeProviderInterface` to get
+the envelope of the message being handled::
+
+    use Symfony\Component\Messenger\HandledEnvelopeProviderInterface;
+    use Symfony\Component\Messenger\Stamp\OnBehalfOfStamp;
+
+    class AuditLogger
+    {
+        public function __construct(
+            private HandledEnvelopeProviderInterface $handledEnvelopeProvider,
+        ) {
+        }
+
+        public function log(string $action): void
+        {
+            // getHandledEnvelope() returns null when no message is being handled
+            $userIdentifier = $this->handledEnvelopeProvider
+                ->getHandledEnvelope()
+                ?->last(OnBehalfOfStamp::class)
+                ?->getUserIdentifier();
+
+            // ...
+        }
+    }
+
+.. warning::
+
+    The stamp only tells who caused the message; it doesn't authenticate that
+    user in the worker and it doesn't change the result of ``isGranted()``.
+    Like the rest of the message, it can be set by anyone who can write to the
+    transport. Only grant access based on it when all the transports of the
+    flow :ref:`sign their messages <messenger-transport-signing>`.
+
 .. _messenger_middleware:
 
 Middleware
