@@ -1126,10 +1126,12 @@ The period of time in which the ``max_attempts`` are counted (e.g. ``'1 minute'`
 lock_factory
 ............
 
-**type**: ``string`` **default**: ``null``
+**type**: ``string`` **default**: ``'auto'``
 
-The service id of the lock factory used by the rate limiter. Set to ``null`` to
-disable locking.
+The service id of the lock factory used by the rate limiter. The default
+``'auto'`` value uses the ``lock.factory`` service when :doc:`locking </lock>`
+is enabled in your application; otherwise, the rate limiter doesn't use any
+lock. Set this option to ``null`` to disable locking.
 
 cache_pool
 ..........

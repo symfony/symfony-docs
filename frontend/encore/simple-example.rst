@@ -218,6 +218,8 @@ added to the output file (``app.js``). Refresh to see the message!
     ``import 'jquery-ui/ui/widgets/progressbar.js'``). Before Encore 7.0, the
     extension was optional.
 
+.. _encore-stimulus-symfony-ux:
+
 Stimulus & Symfony UX
 ---------------------
 
