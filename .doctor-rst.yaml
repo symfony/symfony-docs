@@ -43,6 +43,13 @@ rules:
     max_blank_lines:
         max: 2
     max_colons: ~
+    no_absolute_urls_to_internal_docs:
+        patterns:
+            - '{^https?://symfony\.com/doc/}'
+        allowed_patterns:
+            # third-party docs hosted on symfony.com
+            - '{^https?://symfony\.com/doc/[^/]+/bundles/\w+Bundle/}'
+            - '{^https?://symfony\.com/doc/[^/]+/cloud/}'
     no_app_console: ~
     no_attribute_redundant_parenthesis: ~
     no_blank_line_after_filepath_in_php_code_block: ~
@@ -114,6 +121,8 @@ exclude_rule_for_file:
       rule_name: no_relative_doc_path
     - path: components/phpunit_bridge.rst
       rule_name: indention
+    - path: _build/maintainer_guide.rst
+      rule_name: no_absolute_urls_to_internal_docs
 
 # do not report as violation
 whitelist:
