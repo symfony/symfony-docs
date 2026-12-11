@@ -10,6 +10,7 @@ rules:
     ensure_attribute_between_backticks_in_content: ~
     ensure_bash_prompt_before_composer_command: ~
     ensure_class_constant: ~
+    ensure_code_block_indentation: ~
     ensure_correct_format_for_phpfunction: ~
     ensure_exactly_one_space_before_directive_type: ~
     ensure_exactly_one_space_between_link_definition_and_link: ~
@@ -74,6 +75,7 @@ rules:
     no_space_before_self_xml_closing_tag: ~
     no_standalone_syntax_element: ~
     no_typographic_quotes: ~
+    no_unused_inc_files: ~
     non_static_phpunit_assertions: ~
     only_backslashes_in_namespace_in_php_code_block: ~
     only_backslashes_in_use_statements_in_php_code_block: ~
