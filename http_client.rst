@@ -1458,6 +1458,35 @@ the error-handling code (by calling ``$response->getStatusCode()``), you will
 disable these fallback mechanisms as the destructor won't have anything
 remaining to do.
 
+.. _http-client-reported-urls:
+
+Credentials in Exception Messages and Logs
+..........................................
+
+The messages of these exceptions and the log messages of the client contain the
+URL of the request. Because many APIs receive their credentials as a query string
+parameter, the client masks the values of the parameters that usually contain
+secrets (``token``, ``access_token``, ``refresh_token``, ``id_token``, ``key``,
+``api_key``, ``apikey``, ``secret``, ``client_secret``, ``password``, ``code``,
+``user_code`` and the SAML parameters) before writing the URL:
+
+.. code-block:: text
+
+    HTTP/1.1 403 Forbidden returned for "https://maps.example.com/geocode?address=Berlin&key=%5BREDACTED%5D".
+
+The names are matched case-insensitively. Only the reported text changes: the
+request is sent as is and ``$response->getInfo('url')`` returns the real URL.
+
+.. warning::
+
+    Parameters with other names are not masked. If an API expects its
+    credential in such a parameter, send it in a header when the API allows it.
+
+.. versionadded:: 8.3
+
+    Masking sensitive query string parameters in exception messages and logs
+    was introduced in Symfony 8.3.
+
 .. _http-client-concurrent-requests:
 
 Concurrent Requests
