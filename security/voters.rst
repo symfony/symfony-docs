@@ -70,21 +70,26 @@ instead. It implements ``vote()`` and only asks for two methods::
         // return false to make the voter ignore this attribute and subject
         abstract protected function supports(string $attribute, mixed $subject): bool;
 
-        // called only when supports() returned true: true grants, false denies
-        abstract protected function voteOnAttribute(string $attribute, mixed $subject, TokenInterface $token, ?Vote $vote = null): bool;
+        // called only when supports() returned true:
+        // true grants, false denies and null abstains
+        abstract protected function voteOnAttribute(string $attribute, mixed $subject, TokenInterface $token, ?Vote $vote = null): ?bool;
     }
 
-``Voter::vote()`` returns ``ACCESS_ABSTAIN`` when ``supports()`` returns
-``false`` for every attribute, ``ACCESS_GRANTED`` as soon as
-``voteOnAttribute()`` returns ``true`` for one of them, and ``ACCESS_DENIED``
-otherwise.
+``Voter::vote()`` returns ``ACCESS_GRANTED`` as soon as ``voteOnAttribute()``
+returns ``true`` for one of the attributes. Otherwise, it returns
+``ACCESS_DENIED`` if ``voteOnAttribute()`` returned ``false`` for one of them
+and ``ACCESS_ABSTAIN`` if ``supports()`` returned ``false`` or
+``voteOnAttribute()`` returned ``null`` for all of them.
 
-.. tip::
+``supports()`` doesn't receive the token, so return ``null`` from
+``voteOnAttribute()`` to abstain depending on it (e.g. when the user isn't one
+your voter decides for). To make a voter that only grants access, declare
+``?true`` as the return type of ``voteOnAttribute()``. To make one that only
+denies access, declare ``?false``. PHP then rejects any other value.
 
-    ``supports()`` doesn't receive the token and ``voteOnAttribute()`` returns
-    a boolean, so a ``Voter`` subclass can't abstain depending on the token
-    (e.g. on the current user). Implement ``VoterInterface`` directly in that
-    case.
+.. versionadded:: 8.3
+
+    Returning ``null`` from ``voteOnAttribute()`` was introduced in Symfony 8.3.
 
 .. note::
 
@@ -206,14 +211,16 @@ by its author. A voter that implements this logic could look like this::
             return true;
         }
 
-        protected function voteOnAttribute(string $attribute, mixed $subject, TokenInterface $token, ?Vote $vote = null): bool
+        protected function voteOnAttribute(string $attribute, mixed $subject, TokenInterface $token, ?Vote $vote = null): ?bool
         {
             $user = $token->getUser();
 
             if (!$user instanceof User) {
-                // the user must be logged in; if not, deny access
-                $vote?->addReason('The user is not logged in.');
-                return false;
+                // abstain if this voter doesn't handle this kind of user (e.g. if
+                // your app has several user classes), so that other voters decide
+                $vote?->addReason('This voter only handles App\Entity\User users.');
+
+                return null;
             }
 
             // you know $subject is a Post object, thanks to `supports()`
@@ -277,11 +284,15 @@ To recap, here's what's expected from the two abstract methods:
 
 ``voteOnAttribute(string $attribute, mixed $subject, TokenInterface $token, ?Vote $vote = null)``
     If you return ``true`` from ``supports()``, then this method is called. Your
-    job is to return ``true`` to allow access and ``false`` to deny access.
+    job is to return ``true`` to allow access, ``false`` to deny access or
+    ``null`` to abstain (e.g. when the user isn't one your voter decides for).
     The ``$token`` can be used to find the current user object (if any).
     The ``$vote`` argument can be used to provide an explanation for the vote.
     This explanation is included in log messages and on exception pages, and
-    you can also :ref:`read it in templates <security-template>`.
+    you can also :ref:`read it in templates <security-template>`. Only the
+    explanations of the votes that match the final decision are shown there,
+    but the profiler shows the explanations of all votes, abstentions
+    included.
 
 .. _declaring-the-voter-as-a-service:
 
@@ -349,7 +360,7 @@ with ``ROLE_SUPER_ADMIN``::
         ) {
         }
 
-        protected function voteOnAttribute($attribute, mixed $subject, TokenInterface $token, ?Vote $vote = null): bool
+        protected function voteOnAttribute($attribute, mixed $subject, TokenInterface $token, ?Vote $vote = null): ?bool
         {
             // ...
 
@@ -468,7 +479,8 @@ Changing the Access Decision Strategy
 -------------------------------------
 
 Normally, only one voter will vote at any given time (the rest will "abstain", which
-means they return ``false`` from ``supports()``). But in theory, you could make multiple
+means they return ``false`` from ``supports()`` or ``null`` from
+``voteOnAttribute()``). But in theory, you could make multiple
 voters vote for one action and object. For instance, suppose you have one voter that
 checks if the user is a member of the site and a second one that checks if the user
 is older than 18.
@@ -524,6 +536,69 @@ security configuration:
             ],
         ]);
 
+.. _security-voters-deny-or-abstain:
+
+Denying or Abstaining
+~~~~~~~~~~~~~~~~~~~~~
+
+Return ``false`` from a voter only when its rule applies and refuses access,
+and ``null`` when the rule doesn't apply (e.g. when the user isn't one your
+voter decides for). With the default ``affirmative`` strategy, denying and
+abstaining end the same as long as ``allow_if_all_abstain`` is ``false``, its
+default. With the other strategies, a voter that denies everything it doesn't
+grant denies access to everyone else with ``unanimous``, counts against the
+voters granting access with ``consensus`` and hides the voters called after it
+with ``priority``. Abstaining keeps your voters working when you change the
+strategy or add voters for other cases.
+
+For example, this voter adds a rule on top of the ``PostVoter``: users must
+verify their email address before editing posts. It never grants access, so it
+declares ``?false``::
+
+    // src/Security/UnverifiedUserVoter.php
+    namespace App\Security;
+
+    use App\Entity\User;
+    use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
+    use Symfony\Component\Security\Core\Authorization\Voter\Vote;
+    use Symfony\Component\Security\Core\Authorization\Voter\Voter;
+
+    class UnverifiedUserVoter extends Voter
+    {
+        protected function supports(string $attribute, mixed $subject): bool
+        {
+            return PostVoter::EDIT === $attribute;
+        }
+
+        protected function voteOnAttribute(string $attribute, mixed $subject, TokenInterface $token, ?Vote $vote = null): ?false
+        {
+            $user = $token->getUser();
+
+            // abstain for the kinds of users this voter doesn't handle and for
+            // users who verified their email address
+            if (!$user instanceof User || $user->isVerified()) {
+                return null;
+            }
+
+            $vote?->addReason('Verify your email address to edit posts.');
+
+            return false;
+        }
+    }
+
+With the default ``affirmative`` strategy, this voter changes nothing for
+unverified authors: the ``PostVoter`` grants them access. It takes effect with
+the ``unanimous`` strategy, or with the ``priority`` strategy and a
+:ref:`priority <security-voter-priority>` higher than the ``PostVoter`` one.
+
+.. warning::
+
+    When the ``allow_if_all_abstain`` option is ``true``, access is granted if
+    all voters abstain. Each ``false`` turned into ``null`` makes this case more
+    likely and can grant access when no other voter decides. For example, if no
+    other voter decides on posts, the ``PostVoter`` above then lets anonymous
+    users, and users of other classes, edit any post.
+
 .. _security-custom-access-decision-strategy:
 
 Custom Access Decision Strategy
@@ -575,7 +650,7 @@ have the same weight, you could store a ``score`` value for each vote::
     {
         // ...
 
-        protected function voteOnAttribute(string $attribute, mixed $subject, TokenInterface $token, ?Vote $vote = null): bool
+        protected function voteOnAttribute(string $attribute, mixed $subject, TokenInterface $token, ?Vote $vote = null): ?bool
         {
             // ...
             $vote->extraData['score'] = 10;
