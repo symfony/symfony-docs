@@ -93,8 +93,8 @@ Take the following ``access_control`` entries as an example:
                     <ip>%env(TRUSTED_IPS)%</ip>
                 </rule>
 
-                <!-- for custom matching needs, use a request matcher service -->
-                <rule role="ROLE_USER" request-matcher="App\Security\RequestMatcher\MyRequestMatcher"/>
+                <!-- for custom matching needs, use a request matcher service
+                     (you can't configure this option in XML; use YAML or PHP instead) -->
 
                 <!-- require ROLE_ADMIN for 'admin' route. You can use the shortcut route="xxx" -->
                 <rule role="ROLE_ADMIN">
