@@ -88,13 +88,19 @@ Take the following ``access_control`` entries as an example:
 
             <config>
                 <!-- ... -->
-                <rule path="^/admin" role="ROLE_USER_PORT" ip="127.0.0.1" port="8080"/>
-                <rule path="^/admin" role="ROLE_USER_IP" ip="127.0.0.1"/>
+                <rule path="^/admin" role="ROLE_USER_PORT" port="8080">
+                    <ip>127.0.0.1</ip>
+                </rule>
+                <rule path="^/admin" role="ROLE_USER_IP">
+                    <ip>127.0.0.1</ip>
+                </rule>
                 <rule path="^/admin" role="ROLE_USER_HOST" host="symfony\.com$"/>
                 <rule path="^/admin" role="ROLE_USER_METHOD" methods="POST, PUT"/>
 
                 <!-- ips can be comma-separated, which is especially useful when using env variables -->
-                <rule path="^/admin" role="ROLE_USER_IP" ip="%env(TRUSTED_IPS)%"/>
+                <rule path="^/admin" role="ROLE_USER_IP">
+                    <ip>%env(TRUSTED_IPS)%</ip>
+                </rule>
                 <rule path="^/admin" role="ROLE_USER_IP">
                     <ip>127.0.0.1</ip>
                     <ip>::1</ip>
@@ -117,6 +123,7 @@ Take the following ``access_control`` entries as an example:
         // config/packages/security.php
         use Symfony\Component\DependencyInjection\ContainerBuilder;
         use Symfony\Config\SecurityConfig;
+        use function Symfony\Component\DependencyInjection\Loader\Configurator\env;
 
         return static function (ContainerBuilder $container, SecurityConfig $security): void {
             $container->setParameter('env(TRUSTED_IPS)', '10.0.0.1, 10.0.0.2');
