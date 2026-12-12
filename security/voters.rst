@@ -291,6 +291,11 @@ To recap, here's what's expected from the two abstract methods:
     This explanation is included in log messages and on exception pages, and
     you can also :ref:`read it in templates <security-template>`.
 
+.. tip::
+
+    The ``make:voter`` command of `MakerBundle`_ generates a voter class with
+    these two methods.
+
 .. _declaring-the-voter-as-a-service:
 
 Configuring the Voter
@@ -345,7 +350,7 @@ with ``ROLE_SUPER_ADMIN``::
     is granted permission::
 
         // DON'T DO THIS
-        use Symfony\Component\Security\Core\Security;
+        use Symfony\Bundle\SecurityBundle\Security;
         // ...
 
         if ($this->security->isGranted('ROLE_SUPER_ADMIN')) {
@@ -358,10 +363,14 @@ with ``ROLE_SUPER_ADMIN``::
     changed or could change in the meantime. Always use the ``AccessDecisionManager``
     instead.
 
+    For the same reason, get the user from the ``$token`` argument, not from
+    ``Security::getUser()``. When you call ``isGrantedForUser()``, your voter
+    receives a token for that user, which isn't the one in the token storage.
+
 If you're using the :ref:`default services.yaml configuration <service-container-services-load-example>`,
 no extra configuration is needed. Symfony will automatically pass the
-``security.helper`` service when instantiating your voter (thanks to
-autowiring).
+``security.access.decision_manager`` service when instantiating your voter
+(thanks to autowiring).
 
 .. _voter-improve-performance:
 
@@ -666,3 +675,5 @@ must implement the :class:`Symfony\\Component\\Security\\Core\\Authorization\\Ac
                 // ...
             ;
         };
+
+.. _`MakerBundle`: https://symfony.com/doc/current/bundles/SymfonyMakerBundle/index.html
