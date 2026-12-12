@@ -19,7 +19,7 @@ things:
 1. Matching Options
 -------------------
 
-Symfony creates an instance of :class:`Symfony\\Component\\HttpFoundation\\RequestMatcher`
+Symfony creates an instance of :class:`Symfony\\Component\\HttpFoundation\\ChainRequestMatcher`
 for each ``access_control`` entry, which determines whether or not a given
 access control should be used on this request. The following ``access_control``
 options are used for matching:
