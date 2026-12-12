@@ -5,7 +5,7 @@ Symfony grants or denies access by checking a *security attribute*: a role
 such as ``ROLE_ADMIN``, a special attribute such as ``IS_AUTHENTICATED``, an
 expression or a closure. You check attributes with the ``isGranted()`` and
 ``denyAccessUnlessGranted()`` methods, the ``#[IsGranted]`` attribute, the
-``is_granted()`` Twig function and the ``roles`` option of
+``is_granted()`` Twig function and the ``is_granted`` option of
 :ref:`access_control <security-authorization-access-control>` rules. Then,
 :doc:`voters </security/voters>` decide whether the current user has them.
 
