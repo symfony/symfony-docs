@@ -30,8 +30,15 @@ on this request. The following ``access_control`` options are used for matching:
 * ``host``: a regular expression
 * ``methods``: one or many HTTP methods
 * ``request_matcher``: a service implementing ``RequestMatcherInterface``
-* ``attributes``: an array, which can be used to specify one or more :ref:`request attributes <accessing-request-data>` that must match exactly
-* ``route``: a route name
+* ``attributes``: an array of :ref:`request attribute <accessing-request-data>`
+  names and the regular expressions (without delimiters) that their values must
+  match
+* ``route``: a regular expression (without delimiters) that the route name must
+  match; it's a shortcut for the ``_route`` request attribute
+
+Regular expressions can match any part of the value. For example, ``route: login``
+also matches a route called ``admin_login_as``. Add the ``^`` and ``$`` anchors
+to match the whole value (e.g. ``route: ^login$``).
 
 Take the following ``access_control`` entries as an example:
 
@@ -58,9 +65,10 @@ Take the following ``access_control`` entries as an example:
                 # for custom matching needs, use a request matcher service
                 - { roles: ROLE_USER, request_matcher: App\Security\RequestMatcher\MyRequestMatcher }
 
-                # require ROLE_ADMIN for 'admin' route. You can use the shortcut "route: "xxx", instead of "attributes": ["_route": "xxx"]
-                - { attributes: {'_route': 'admin'}, roles: ROLE_ADMIN }
-                - { route: 'admin', roles: ROLE_ADMIN }
+                # require ROLE_ADMIN for the 'admin' route; these two entries are
+                # equivalent because 'route' is a shortcut for the '_route' attribute
+                - { attributes: { _route: '^admin$' }, roles: ROLE_ADMIN }
+                - { route: '^admin$', roles: ROLE_ADMIN }
 
     .. code-block:: xml
 
@@ -102,11 +110,12 @@ Take the following ``access_control`` entries as an example:
                 <!-- for custom matching needs, use a request matcher service
                      (you can't configure this option in XML; use YAML or PHP instead) -->
 
-                <!-- require ROLE_ADMIN for 'admin' route. You can use the shortcut route="xxx" -->
+                <!-- require ROLE_ADMIN for the 'admin' route; these two entries are
+                     equivalent because 'route' is a shortcut for the '_route' attribute -->
                 <rule role="ROLE_ADMIN">
-                    <attribute key="_route">admin</attribute>
+                    <attribute key="_route">^admin$</attribute>
                 </rule>
-                <rule route="admin" role="ROLE_ADMIN"/>
+                <rule route="^admin$" role="ROLE_ADMIN"/>
             </config>
         </srv:container>
 
@@ -160,15 +169,15 @@ Take the following ``access_control`` entries as an example:
                 ->requestMatcher('App\Security\RequestMatcher\MyRequestMatcher')
             ;
 
-            // require ROLE_ADMIN for 'admin' route. You can use the shortcut route('xxx') method,
-            // instead of attributes(['_route' => 'xxx']) method
+            // require ROLE_ADMIN for the 'admin' route; these two entries are
+            // equivalent because route() is a shortcut for the '_route' attribute
             $security->accessControl()
                 ->roles(['ROLE_ADMIN'])
-                ->attributes(['_route' => 'admin'])
+                ->attribute('_route', '^admin$')
             ;
             $security->accessControl()
                 ->roles(['ROLE_ADMIN'])
-                ->route('admin')
+                ->route('^admin$')
             ;
         };
 
