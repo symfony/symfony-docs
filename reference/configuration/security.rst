@@ -160,7 +160,10 @@ allow_if_all_abstain
 
 If ``true``, access is granted when all :doc:`voters </security/voters>`
 abstain (no voter explicitly grants or denies access). If ``false``
-(the default), access is denied when all voters abstain.
+(the default), access is denied when all voters abstain. With ``true``, each
+voter that abstains instead of denying access makes it more likely that all
+voters abstain and that access is granted (read
+:ref:`security-voters-deny-or-abstain`).
 
 allow_if_equal_granted_denied
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
