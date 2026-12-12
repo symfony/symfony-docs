@@ -30,8 +30,21 @@ on this request. The following ``access_control`` options are used for matching:
 * ``host``: a regular expression
 * ``methods``: one or many HTTP methods
 * ``request_matcher``: a service implementing ``RequestMatcherInterface``
-* ``attributes``: an array, which can be used to specify one or more :ref:`request attributes <accessing-request-data>` that must match exactly
-* ``route``: a route name
+* ``request_attributes``: the :ref:`request attributes <accessing-request-data>`
+  to match (e.g. ``_controller`` or ``_format``); each value is a regular
+  expression
+
+  .. versionadded:: 8.3
+
+      The ``request_attributes`` option was introduced in Symfony 8.3.
+
+  .. deprecated:: 8.3
+
+      The ``attributes`` (or ``attribute``) option was deprecated in
+      Symfony 8.3. Use ``request_attributes`` instead; a rule can't define both.
+
+* ``route``: a route name, as a regular expression (it's a shortcut for the
+  ``_route`` request attribute)
 
 Take the following ``access_control`` entries as an example:
 
@@ -46,21 +59,24 @@ Take the following ``access_control`` entries as an example:
         security:
             # ...
             access_control:
-                - { path: '^/admin', roles: ROLE_USER_PORT, ip: 127.0.0.1, port: 8080 }
-                - { path: '^/admin', roles: ROLE_USER_IP, ip: 127.0.0.1 }
-                - { path: '^/admin', roles: ROLE_USER_HOST, host: symfony\.com$ }
-                - { path: '^/admin', roles: ROLE_USER_METHOD, methods: [POST, PUT] }
+                - { path: '^/admin', is_granted: ROLE_USER_PORT, ip: 127.0.0.1, port: 8080 }
+                - { path: '^/admin', is_granted: ROLE_USER_IP, ip: 127.0.0.1 }
+                - { path: '^/admin', is_granted: ROLE_USER_HOST, host: symfony\.com$ }
+                - { path: '^/admin', is_granted: ROLE_USER_METHOD, methods: [POST, PUT] }
 
                 # ips can be comma-separated, which is especially useful when using env variables
-                - { path: '^/admin', roles: ROLE_USER_IP, ips: '%env(TRUSTED_IPS)%' }
-                - { path: '^/admin', roles: ROLE_USER_IP, ips: [127.0.0.1, ::1, '%env(TRUSTED_IPS)%'] }
+                - { path: '^/admin', is_granted: ROLE_USER_IP, ips: '%env(TRUSTED_IPS)%' }
+                - { path: '^/admin', is_granted: ROLE_USER_IP, ips: [127.0.0.1, ::1, '%env(TRUSTED_IPS)%'] }
 
                 # for custom matching needs, use a request matcher service
-                - { roles: ROLE_USER, request_matcher: App\Security\RequestMatcher\MyRequestMatcher }
+                - { is_granted: ROLE_USER, request_matcher: App\Security\RequestMatcher\MyRequestMatcher }
 
-                # require ROLE_ADMIN for 'admin' route. You can use the shortcut "route: "xxx", instead of "attributes": ["_route": "xxx"]
-                - { attributes: {'_route': 'admin'}, roles: ROLE_ADMIN }
-                - { route: 'admin', roles: ROLE_ADMIN }
+                # values are regular expressions: without ^ and $, 'json'
+                # would also match other formats, like 'jsonld'
+                - { request_attributes: { _format: '^json$' }, is_granted: ROLE_API_USER }
+
+                # "route" is a shortcut for the "_route" request attribute
+                - { route: '^admin$', is_granted: ROLE_ADMIN }
 
     .. code-block:: php
 
@@ -75,21 +91,24 @@ Take the following ``access_control`` entries as an example:
             ],
             'security' => [
                 'access_control' => [
-                    ['path' => '^/admin', 'roles' => 'ROLE_USER_PORT', 'ips' => ['127.0.0.1'], 'port' => 8080],
-                    ['path' => '^/admin', 'roles' => 'ROLE_USER_IP', 'ips' => ['127.0.0.1']],
-                    ['path' => '^/admin', 'roles' => 'ROLE_USER_HOST', 'host' => 'symfony\.com$'],
-                    ['path' => '^/admin', 'roles' => 'ROLE_USER_METHOD', 'methods' => ['POST', 'PUT']],
+                    ['path' => '^/admin', 'is_granted' => 'ROLE_USER_PORT', 'ips' => ['127.0.0.1'], 'port' => 8080],
+                    ['path' => '^/admin', 'is_granted' => 'ROLE_USER_IP', 'ips' => ['127.0.0.1']],
+                    ['path' => '^/admin', 'is_granted' => 'ROLE_USER_HOST', 'host' => 'symfony\.com$'],
+                    ['path' => '^/admin', 'is_granted' => 'ROLE_USER_METHOD', 'methods' => ['POST', 'PUT']],
 
                     // ips can be comma-separated, which is especially useful when using env variables
-                    ['path' => '^/admin', 'roles' => 'ROLE_USER_IP', 'ips' => env('TRUSTED_IPS')],
-                    ['path' => '^/admin', 'roles' => 'ROLE_USER_IP', 'ips' => ['127.0.0.1', '::1', env('TRUSTED_IPS')]],
+                    ['path' => '^/admin', 'is_granted' => 'ROLE_USER_IP', 'ips' => env('TRUSTED_IPS')],
+                    ['path' => '^/admin', 'is_granted' => 'ROLE_USER_IP', 'ips' => ['127.0.0.1', '::1', env('TRUSTED_IPS')]],
 
                     // for custom matching needs, use a request matcher service
-                    ['roles' => 'ROLE_USER', 'request_matcher' => MyRequestMatcher::class],
+                    ['is_granted' => 'ROLE_USER', 'request_matcher' => MyRequestMatcher::class],
 
-                    // require ROLE_ADMIN for 'admin' route. You can use the shortcut "route: "xxx", instead of "attributes": ["_route": "xxx"]
-                    ['attributes' => ['_route' => 'admin'], 'roles' => 'ROLE_ADMIN'],
-                    ['route' => 'admin', 'roles' => 'ROLE_ADMIN'],
+                    // values are regular expressions: without ^ and $, 'json'
+                    // would also match other formats, like 'jsonld'
+                    ['request_attributes' => ['_format' => '^json$'], 'is_granted' => 'ROLE_API_USER'],
+
+                    // "route" is a shortcut for the "_route" request attribute
+                    ['route' => '^admin$', 'is_granted' => 'ROLE_ADMIN'],
                 ],
             ],
         ]);
@@ -154,18 +173,17 @@ Example #7:
 ---------------------
 
 Once Symfony has decided which ``access_control`` entry matches (if any),
-it then *enforces* access restrictions based on the ``roles``, ``allow_if`` and ``requires_channel``
-options:
+it then *enforces* access restrictions based on the ``is_granted``, ``allow_if``
+and ``requires_channel`` options:
 
-* ``roles`` If the user does not have the given role, then access is denied
-  (internally, an :class:`Symfony\\Component\\Security\\Core\\Exception\\AccessDeniedException`
-  is thrown).
+* ``is_granted`` If the user isn't granted the given attribute, then access is
+  denied (internally, an :class:`Symfony\\Component\\Security\\Core\\Exception\\AccessDeniedException`
+  is thrown). The attribute is a role (e.g. ``ROLE_ADMIN``) or another
+  security attribute (e.g. ``IS_AUTHENTICATED_FULLY`` or ``PUBLIC_ACCESS``);
 
-  .. deprecated:: 8.2
+  .. versionadded:: 8.3
 
-      Passing more than one role to the ``roles`` option was deprecated in
-      Symfony 8.2. Use a :ref:`role hierarchy <security-role-hierarchy>` or
-      an ``allow_if`` expression instead.
+      The ``is_granted`` option was introduced in Symfony 8.3.
 
 * ``allow_if`` If the expression returns false, then access is denied;
 
@@ -173,26 +191,27 @@ options:
   does not match this value (e.g. ``https``), the user will be redirected
   (e.g. redirected from ``http`` to ``https``, or vice versa).
 
+The ``is_granted`` option takes a single attribute (not a list or a
+comma-separated string) and can't be combined with ``allow_if``. To require
+any of several roles, use a :ref:`role hierarchy <security-role-hierarchy>` or
+call ``is_granted()`` in an :ref:`allow_if expression <security-allow-if>`
+(e.g. ``is_granted('ROLE_ACCOUNTANT') or is_granted('ROLE_AUDITOR')``), which
+can also combine a role with other conditions.
+
+.. deprecated:: 8.3
+
+    The ``roles`` (or ``role``) option was deprecated in Symfony 8.3. Use
+    ``is_granted`` for a single role, and move several roles, or roles defined
+    next to ``allow_if``, into the ``allow_if`` expression. A rule can't define
+    both ``roles`` and ``is_granted``.
+
 .. tip::
 
-    Internally, the array value of ``roles`` is passed as the
-    ``$attributes`` argument to each voter in the application with the
+    Internally, the value of ``is_granted`` is passed in the ``$attributes``
+    argument of each voter in the application, with the
     :class:`Symfony\\Component\\HttpFoundation\\Request` as ``$subject``. You
     can learn how to use your custom attributes by reading
     :ref:`security/custom-voter`.
-
-.. warning::
-
-    If you define both ``roles`` and ``allow_if``, and your Access Decision
-    Strategy is the default one (``affirmative``), then the user will be granted
-    access if there's at least one valid condition. If this behavior doesn't fit
-    your needs, :ref:`change the Access Decision Strategy <security-voters-change-strategy>`.
-
-.. deprecated:: 8.2
-
-    Defining both ``roles`` and ``allow_if`` in the same rule was deprecated
-    in Symfony 8.2. Check the roles inside the ``allow_if`` expression instead
-    (e.g. ``is_granted('ROLE_ADMIN') or ...``).
 
 .. tip::
 
@@ -233,8 +252,8 @@ pattern so that it is only accessible by requests from the local server itself:
             access_control:
                 #
                 # the 'ips' option supports IP addresses and subnet masks
-                - { path: '^/internal', roles: PUBLIC_ACCESS, ips: [127.0.0.1, ::1, 192.168.0.1/24] }
-                - { path: '^/internal', roles: ROLE_NO_ACCESS }
+                - { path: '^/internal', is_granted: PUBLIC_ACCESS, ips: [127.0.0.1, ::1, 192.168.0.1/24] }
+                - { path: '^/internal', is_granted: ROLE_NO_ACCESS }
 
     .. code-block:: php
 
@@ -245,8 +264,8 @@ pattern so that it is only accessible by requests from the local server itself:
             'security' => [
                 'access_control' => [
                     // the 'ips' option supports IP addresses and subnet masks
-                    ['path' => '^/internal', 'roles' => 'PUBLIC_ACCESS', 'ips' => ['127.0.0.1', '::1', '192.168.0.1/24']],
-                    ['path' => '^/internal', 'roles' => 'ROLE_NO_ACCESS'],
+                    ['path' => '^/internal', 'is_granted' => 'PUBLIC_ACCESS', 'ips' => ['127.0.0.1', '::1', '192.168.0.1/24']],
+                    ['path' => '^/internal', 'is_granted' => 'ROLE_NO_ACCESS'],
                 ],
             ],
         ]);
@@ -278,8 +297,8 @@ Securing by an Expression
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Once an ``access_control`` entry is matched, you can deny access via the
-``roles`` key or use more complex logic with an expression in the ``allow_if``
-key:
+``is_granted`` key or use more complex logic with an expression in the
+``allow_if`` key:
 
 .. configuration-block::
 
@@ -316,9 +335,10 @@ includes the ``X-Secure-Access`` header.
 
 .. note::
 
-    Internally, ``allow_if`` triggers the built-in
+    Internally, the expression of ``allow_if`` is passed to the voters like
+    the attribute of ``is_granted``, and the built-in
     :class:`Symfony\\Component\\Security\\Core\\Authorization\\Voter\\ExpressionVoter`
-    as if it were part of the attributes defined in the ``roles`` option.
+    evaluates it.
 
 Inside the expression, you have access to a number of different variables
 and functions including ``request``, which is the Symfony
@@ -348,7 +368,7 @@ access those URLs via a specific port. This could be useful, for example, for
         security:
             # ...
             access_control:
-                - { path: ^/cart/checkout, roles: PUBLIC_ACCESS, port: 8080 }
+                - { path: ^/cart/checkout, is_granted: PUBLIC_ACCESS, port: 8080 }
 
     .. code-block:: php
 
@@ -358,7 +378,7 @@ access those URLs via a specific port. This could be useful, for example, for
         return App::config([
             'security' => [
                 'access_control' => [
-                    ['path' => '^/cart/checkout', 'roles' => 'PUBLIC_ACCESS', 'port' => 8080],
+                    ['path' => '^/cart/checkout', 'is_granted' => 'PUBLIC_ACCESS', 'port' => 8080],
                 ],
             ],
         ]);
@@ -381,7 +401,7 @@ the user will be redirected to ``https``:
         security:
             # ...
             access_control:
-                - { path: ^/cart/checkout, roles: PUBLIC_ACCESS, requires_channel: https }
+                - { path: ^/cart/checkout, is_granted: PUBLIC_ACCESS, requires_channel: https }
 
     .. code-block:: php
 
@@ -391,7 +411,7 @@ the user will be redirected to ``https``:
         return App::config([
             'security' => [
                 'access_control' => [
-                    ['path' => '^/cart/checkout', 'roles' => 'PUBLIC_ACCESS', 'requires_channel' => 'https'],
+                    ['path' => '^/cart/checkout', 'is_granted' => 'PUBLIC_ACCESS', 'requires_channel' => 'https'],
                 ],
             ],
         ]);
@@ -399,7 +419,7 @@ the user will be redirected to ``https``:
 The best policy is to force HTTPS on all URLs. You can do that in your web
 server configuration or by adding the ``requires_channel`` option to every
 ``access_control`` entry, including a catch-all entry for all other URLs
-(e.g. ``{ path: '^/', roles: PUBLIC_ACCESS, requires_channel: https }``).
+(e.g. ``{ path: '^/', is_granted: PUBLIC_ACCESS, requires_channel: https }``).
 
 To simplify development, use an environment variable for this option (e.g.
 ``requires_channel: '%env(REQUIRED_SCHEME)%'``). In your ``.env`` file, set
