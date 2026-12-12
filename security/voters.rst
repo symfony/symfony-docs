@@ -25,16 +25,17 @@ For basic rules like this one, you can also pass
 In that sense, the following example used throughout this page is a minimal
 example for voters.
 
-Here's how Symfony works with voters: All voters are called each time you
-use the ``isGranted()`` method on Symfony's authorization checker or call
-``denyAccessUnlessGranted()`` in a controller (which uses the authorization
-checker) or when Symfony checks
+Here's how Symfony works with voters: The voters are called one after the
+other each time you use the ``isGranted()`` method on Symfony's authorization
+checker or call ``denyAccessUnlessGranted()`` in a controller (which uses the
+authorization checker) or when Symfony checks
 :ref:`access controls <security-access-control-enforcement-options>`.
 
-Ultimately, Symfony takes the responses from all voters and makes the final
+Ultimately, Symfony takes the responses of the voters and makes the final
 decision (to allow or deny access to the resource) according to
 :ref:`the strategy defined in the application <security-voters-change-strategy>`,
-which can be: affirmative, consensus, unanimous or priority.
+which can be: affirmative, consensus, unanimous or priority. Depending on the
+strategy, Symfony stops calling the voters as soon as the decision is known.
 
 The Voter Interface
 -------------------
@@ -452,19 +453,25 @@ To handle these cases, the access decision manager uses a "strategy" which you c
 There are four strategies available:
 
 ``affirmative`` (default)
-    This grants access as soon as there is *one* voter granting access;
+    This grants access as soon as there is *one* voter granting access,
+    without calling the next voters. Otherwise, access is denied if at least
+    one voter denies it, or if all voters abstain and ``allow_if_all_abstain``
+    is ``false`` (the default);
 
 ``consensus``
     This grants access if there are more voters granting access than
-    denying. In case of a tie the decision is based on the
-    ``allow_if_equal_granted_denied`` config option (defaulting to ``true``);
+    denying. Voters that abstain aren't counted: if 10 out of 100 voters
+    abstain, 46 voters must grant access. In case of a tie (45 against 45) the
+    decision is based on the ``allow_if_equal_granted_denied`` config option
+    (defaulting to ``true``). This strategy always calls all voters;
 
 ``unanimous``
-    This only grants access if there is no voter denying access.
+    This only grants access if there is no voter denying access. It denies
+    access as soon as one voter denies it, without calling the next voters;
 
 ``priority``
     This grants or denies access by the first voter that does not abstain,
-    based on their service priority;
+    based on their service priority, without calling the next voters;
 
 Regardless of the chosen strategy, if all voters abstained from voting, the
 decision is based on the ``allow_if_all_abstain`` config option (which
