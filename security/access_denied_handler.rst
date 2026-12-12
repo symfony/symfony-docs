@@ -223,9 +223,9 @@ separate firewalls:
                     form_login: ~
 
             access_control:
-                - { path: '^/login', roles: PUBLIC_ACCESS }
-                - { path: '^/api', roles: ROLE_API_USER }
-                - { path: '^/', roles: ROLE_USER }
+                - { path: '^/login', is_granted: PUBLIC_ACCESS }
+                - { path: '^/api', is_granted: ROLE_API_USER }
+                - { path: '^/', is_granted: ROLE_USER }
 
     .. code-block:: php
 
@@ -249,9 +249,9 @@ separate firewalls:
                     ],
                 ],
                 'access_control' => [
-                    ['path' => '^/login', 'roles' => 'PUBLIC_ACCESS'],
-                    ['path' => '^/api', 'roles' => 'ROLE_API_USER'],
-                    ['path' => '^/', 'roles' => 'ROLE_USER'],
+                    ['path' => '^/login', 'is_granted' => 'PUBLIC_ACCESS'],
+                    ['path' => '^/api', 'is_granted' => 'ROLE_API_USER'],
+                    ['path' => '^/', 'is_granted' => 'ROLE_USER'],
                 ],
             ],
         ]);
