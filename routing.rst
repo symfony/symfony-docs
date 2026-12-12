@@ -485,6 +485,14 @@ controller action that you expect:
 
       [OK] Route "app_lucky_number" matches
 
+    # the argument is the URL path without the query string; if some route
+    # condition checks the query string, pass it with this option
+    $ php bin/console router:match /blog --query="page=2"
+
+.. versionadded:: 8.3
+
+    The ``--query`` option of ``router:match`` was introduced in Symfony 8.3.
+
 .. _routing-route-parameters:
 
 Route Parameters
