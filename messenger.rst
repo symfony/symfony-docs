@@ -690,6 +690,18 @@ time. So, instead of allowing your worker to run forever, use a flag like
 before exiting (then the process manager will create a new process). There are
 also other options like ``--memory-limit=128M`` and ``--time-limit=3600``.
 
+If you run the :class:`Symfony\\Component\\Messenger\\Worker` class in your own
+code instead of using the ``messenger:consume`` command, set the time limit with
+the ``time_limit`` option::
+
+    // the time limit is defined in seconds
+    $worker->run(['time_limit' => 3600]);
+
+.. deprecated:: 8.1
+
+    The :class:`Symfony\\Component\\Messenger\\EventListener\\StopWorkerOnTimeLimitListener`
+    class was deprecated in Symfony 8.1 in favor of the ``time_limit`` option.
+
 **Stopping Workers That Encounter Errors**
 
 If a worker dependency like your database server is down, or a timeout is reached,
