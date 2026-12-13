@@ -2558,11 +2558,11 @@ to ``true``::
     }
 
     // ...
-    $data = ['firstName' => 'John'];
-    $person = $serializer->deserialize($data, Person::class, 'json', [
+    $jsonData = '{"firstName":"John"}';
+    $person = $serializer->deserialize($jsonData, Person::class, 'json', [
         AbstractNormalizer::REQUIRE_ALL_PROPERTIES => true,
     ]);
-    // throws Symfony\Component\Serializer\Exception\MissingConstructorArgumentException
+    // throws Symfony\Component\Serializer\Exception\MissingConstructorArgumentsException
 
 Collecting Type Errors While Denormalizing
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
