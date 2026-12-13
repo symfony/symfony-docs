@@ -303,12 +303,26 @@ The YAML specification defines some tags to set the type of any data explicitly:
         # this value is parsed as a float number (it will be 3.0 instead of 3)
         price: !!float 3
 
+        # this value is parsed as an integer
+        stock: !!int 25
+
+        # this value is parsed as a boolean
+        is_published: !!bool true
+
+        # this value is parsed as null
+        end_date: !!null null
+
         # this value is parsed as binary data encoded in base64
         picture: !!binary |
             R0lGODlhDAAMAIQAAP//9/X
             17unp5WZmZgAAAOfn515eXv
             Pz7Y6OjuDg4J+fn5OTk6enp
             56enmleECcgggoBADs=
+
+.. versionadded:: 8.2
+
+    Support for the ``!!bool``, ``!!int`` and ``!!null`` tags was introduced in
+    Symfony 8.2.
 
 Symfony Specific Features
 ~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -377,8 +391,8 @@ The following YAML features are not supported by the Symfony Yaml component:
 * Multi-documents (``---`` and ``...`` markers);
 * Complex mapping keys and complex values starting with ``?``;
 * Tagged values as keys;
-* The following tags and types: ``!!set``, ``!!omap``, ``!!pairs``, ``!!seq``,
-  ``!!bool``, ``!!int``, ``!!merge``, ``!!null``, ``!!timestamp``, ``!!value``, ``!!yaml``;
+* The following tags and types: ``!!merge``, ``!!omap``, ``!!pairs``, ``!!seq``,
+  ``!!set``, ``!!timestamp``, ``!!value``, ``!!yaml``;
 * Tags (``TAG`` directive; example: ``%TAG ! tag:example.com,2000:app/``)
   and tag references (example: ``!<tag:example.com,2000:app/foo>``);
 * Using sequence-like syntax for mapping elements (example: ``{foo, bar}``; use
