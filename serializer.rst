@@ -1882,7 +1882,17 @@ normalizers (in order of priority):
 
 :class:`Symfony\\Component\\Serializer\\Normalizer\\ProblemNormalizer`
     Normalizes :class:`Symfony\\Component\\ErrorHandler\\Exception\\FlattenException`
-    errors according to the API Problem spec `RFC 7807`_.
+    errors according to the API Problem spec `RFC 9457`_.
+
+    Use the ``type`` and ``title`` context options to change those values in the
+    output. If you set ``type`` to ``about:blank`` and don't set a ``title``, the
+    title is the HTTP status text (e.g. ``Not Found`` for a 404 error). In any
+    other case, the default title is ``An error occurred``.
+
+    .. versionadded:: 8.3
+
+        Using the HTTP status text as the default title of ``about:blank``
+        problems was introduced in Symfony 8.3.
 
 :class:`Symfony\\Component\\Serializer\\Normalizer\\UidNormalizer`
     Normalizes objects that extend :class:`Symfony\\Component\\Uid\\AbstractUid`.
@@ -1919,7 +1929,7 @@ normalizers (in order of priority):
 :class:`Symfony\\Component\\Serializer\\Normalizer\\ConstraintViolationListNormalizer`
     This normalizer converts objects that implement
     :class:`Symfony\\Component\\Validator\\ConstraintViolationListInterface`
-    into a list of errors according to the `RFC 7807`_ standard.
+    into a list of errors according to the `RFC 9457`_ standard.
 
 :class:`Symfony\\Component\\Serializer\\Normalizer\\DateTimeZoneNormalizer`
     This normalizer converts between :phpclass:`DateTimeZone` objects and strings that
@@ -1935,7 +1945,7 @@ normalizers (in order of priority):
     :class:`Symfony\\Component\\Form\\FormInterface`.
 
     It will get errors from the form and normalize them according to the
-    API Problem spec `RFC 7807`_.
+    API Problem spec `RFC 9457`_.
 
 :class:`Symfony\\Component\\Serializer\\Normalizer\\TranslatableNormalizer`
     This normalizer converts objects implementing :class:`Symfony\\Contracts\\Translation\\TranslatableInterface`
@@ -3533,7 +3543,7 @@ Going Further with the Serializer
 .. _`GraphQL`: https://graphql.org
 .. _`JSON:API`: https://jsonapi.org
 .. _`HAL`: https://stateless.group/hal_specification.html
-.. _`RFC 7807`: https://tools.ietf.org/html/rfc7807
+.. _`RFC 9457`: https://www.rfc-editor.org/rfc/rfc9457.html
 .. _`RFC 4122`: https://tools.ietf.org/html/rfc4122
 .. _`RFC 3339`: https://tools.ietf.org/html/rfc3339#section-5.8
 .. _`list of PHP timezones`: https://www.php.net/manual/en/timezones.php
