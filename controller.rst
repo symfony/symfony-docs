@@ -161,11 +161,13 @@ redirects (``301`` and ``308``) don't include it, so browsers can cache them as
 the HTTP specification allows. Set the ``Cache-Control`` header yourself to
 change this::
 
+    use Symfony\Component\HttpFoundation\Response;
+
     // browsers can cache this permanent HTTP 308 redirect
-    return $this->redirectToRoute('homepage', [], 308);
+    return $this->redirectToRoute('homepage', [], Response::HTTP_PERMANENT_REDIRECT);
 
     // caches must revalidate this permanent redirect with your application
-    $response = $this->redirectToRoute('homepage', [], 308);
+    $response = $this->redirectToRoute('homepage', [], Response::HTTP_PERMANENT_REDIRECT);
     $response->headers->set('Cache-Control', 'no-cache, private');
 
     return $response;
@@ -173,6 +175,16 @@ change this::
 .. versionadded:: 8.2
 
     Browser caching of ``308`` redirects was introduced in Symfony 8.2.
+
+.. versionadded:: 8.3
+
+    The ``Response::HTTP_PERMANENT_REDIRECT`` constant was introduced
+    in Symfony 8.3.
+
+.. deprecated:: 8.3
+
+    The ``Response::HTTP_PERMANENTLY_REDIRECT`` constant was deprecated
+    in Symfony 8.3.
 
 .. _controller-forwarding:
 
