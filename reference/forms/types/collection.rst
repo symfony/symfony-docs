@@ -280,6 +280,41 @@ you'd use the :doc:`EmailType </reference/forms/types/email>`. If you want
 to embed a collection of some other form, pass the form type class as this
 option (e.g. ``MyFormType::class``).
 
+inherit_required
+~~~~~~~~~~~~~~~~
+
+**type**: ``boolean`` **default**: ``true``
+
+.. versionadded:: 8.3
+
+    The ``inherit_required`` option was introduced in Symfony 8.3.
+
+By default, the entries and the prototype inherit the ``required`` value of the
+collection: a field is never required when its parent form isn't, so setting
+the ``required`` option of the collection to ``false`` also makes its entries
+and its prototype optional. Set this option to ``false`` to stop this
+inheritance and make the collection optional while its entries and its
+prototype keep their own ``required`` value::
+
+    use Symfony\Component\Form\Extension\Core\Type\CollectionType;
+    use Symfony\Component\Form\Extension\Core\Type\EmailType;
+    // ...
+
+    $builder->add('emails', CollectionType::class, [
+        'entry_type' => EmailType::class,
+        // the collection can be empty...
+        'required' => false,
+        // ...but each email field added to it is still required, because the
+        // entries don't inherit 'required' => false from the collection (use
+        // 'entry_options' and 'prototype_options' to change this)
+        'inherit_required' => false,
+    ]);
+
+This option only ignores the ``required`` value of the collection itself. If
+any form above the collection isn't required, the entries and the prototype
+aren't required either (unless that form is also a collection that sets this
+option to ``false``).
+
 keep_as_list
 ~~~~~~~~~~~~
 
