@@ -398,6 +398,48 @@ for the collection itself (``collection_*``) and its entries (``collection_entry
     {% block collection_entry_help %} ... {% endblock %}
     {% block collection_entry_errors %} ... {% endblock %}
 
+.. _form-customization-collection-entries:
+
+Customizing the Entries of a Collection Type
+............................................
+
+The ``collection_entry_*`` blocks apply to the entries of all collections. To
+customize only the entries of some collections, use the ``<prefix>_entry``
+block prefixes. Entries and prototypes get one of them for each block prefix
+of their collection: the ones of its form type, of its parent types (except
+``FormType``) and of its ``block_prefix`` option. Consider a custom
+``TagCollectionType`` whose parent type is ``CollectionType``::
+
+    $builder->add('tags', TagCollectionType::class, [
+        'entry_type' => TagType::class,
+        'block_prefix' => 'highlighted_tags',
+    ]);
+
+These are the blocks that customize the entries of this collection:
+
+.. code-block:: twig
+
+    {# entries of any collection with the 'highlighted_tags' block_prefix option #}
+    {% block highlighted_tags_entry_row %} ... {% endblock %}
+
+    {# entries of any TagCollectionType collection #}
+    {% block tag_collection_entry_row %} ... {% endblock %}
+
+    {# entries of any collection (TagCollectionType extends CollectionType) #}
+    {% block collection_entry_row %} ... {% endblock %}
+
+Symfony uses the most specific block that exists, so
+``highlighted_tags_entry_row`` takes precedence over
+``tag_collection_entry_row``, which takes precedence over
+``collection_entry_row``. The blocks of the entry type and of its
+``block_prefix`` option (e.g. ``tag_row``) take precedence over all of them,
+but the blocks of the parent types of the entry type don't.
+
+.. versionadded:: 8.3
+
+    The ``<prefix>_entry`` block prefixes other than ``collection_entry`` were
+    introduced in Symfony 8.3.
+
 Customizing a Specific Collection
 .................................
 
