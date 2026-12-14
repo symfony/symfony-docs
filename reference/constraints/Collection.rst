@@ -213,7 +213,7 @@ you can do the following:
         # config/validator/validation.yaml
         App\Entity\Author:
             properties:
-                profile_data:
+                profileData:
                     - Collection:
                         fields:
                             personal_email:
@@ -235,7 +235,7 @@ you can do the following:
             xsi:schemaLocation="http://symfony.com/schema/dic/constraint-mapping https://symfony.com/schema/dic/constraint-mapping/constraint-mapping-1.0.xsd">
 
             <class name="App\Entity\Author">
-                <property name="profile_data">
+                <property name="profileData">
                     <constraint name="Collection">
                         <option name="fields">
                             <value key="personal_email">
@@ -287,9 +287,9 @@ you can do the following:
 
 Even without ``allowMissingFields`` set to true, you can now omit the ``alternate_email``
 property completely from the ``profileData`` array, since it is ``Optional``.
-However, if the ``personal_email`` field does not exist in the array,
-the ``NotBlank`` constraint will still be applied (since it is wrapped in
-``Required``) and you will receive a constraint violation.
+However, if the ``personal_email`` field does not exist in the array, you will
+receive a constraint violation with the `missingFieldsMessage`_ message. In that
+case, the constraints wrapped in ``Required`` are not applied.
 
 When you define groups in nested constraints, they are automatically added to
 the ``Collection`` constraint itself so it can be traversed for all nested
