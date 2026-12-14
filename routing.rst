@@ -687,6 +687,17 @@ URL                       Route          Parameters
                 ],
             ]);
 
+    If the parameter holds the ID of a database record stored in a signed
+    32-bit integer column, use ``Requirement::POSITIVE_INT32``. It only matches
+    values from ``1`` to ``2147483647`` without leading zeros (e.g. ``42``
+    matches, but ``0``, ``042`` and ``2147483648`` don't), so out-of-range IDs
+    don't match the route instead of reaching the database.
+
+    .. versionadded:: 8.3
+
+        The ``Requirement::POSITIVE_INT32`` constant was introduced in
+        Symfony 8.3.
+
 .. tip::
 
     Route requirements (and route paths too) can include
