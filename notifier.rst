@@ -553,6 +553,21 @@ A "from" address set explicitly in the email message of the notification
     The fallback to the global ``From`` header of the mailer was introduced
     in Symfony 8.2.
 
+When the email channel uses Messenger, it dispatches a
+:class:`Symfony\\Component\\Mailer\\Event\\MessageEvent` before dispatching the
+email to the message bus. When ``$event->isQueued()`` returns ``true``, you can
+add Messenger stamps with ``$event->addStamp()`` or prevent dispatch with
+``$event->reject()``.
+
+The queued event receives copies of the email and its envelope. To change
+the email itself, handle the event that Mailer dispatches at send time. For
+that event, ``$event->isQueued()`` returns ``false``.
+
+.. versionadded:: 8.3
+
+    The email channel started dispatching the queued ``MessageEvent`` in
+    Symfony 8.3.
+
 .. _notifier-push-channel:
 
 Push Channel
