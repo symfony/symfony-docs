@@ -844,6 +844,24 @@ changing the rest of the application, set the ``request.serializer``
 
     The ``request.serializer`` option was introduced in Symfony 8.2.
 
+To use a different serializer for a single controller argument, set the
+``serializer`` argument of the ``#[MapRequestPayload]`` or ``#[MapQueryString]``
+attribute. This overrides the ``request.serializer`` option::
+
+    public function dashboard(
+        // use the name of the named serializer, not its service ID
+        // (e.g. 'api' instead of 'serializer.api')
+        #[MapRequestPayload(serializer: 'api')] UserDto $userDto
+    ): Response
+    {
+        // ...
+    }
+
+.. versionadded:: 8.3
+
+    The ``serializer`` argument of the ``#[MapRequestPayload]`` and
+    ``#[MapQueryString]`` attributes was introduced in Symfony 8.3.
+
 You can also customize the validation groups used, the status code to return if
 the validation fails as well as the supported payload formats::
 
@@ -1519,6 +1537,9 @@ The ``#[Serialize]`` attribute accepts the following arguments:
     Whether to stream the returned value as JSON with the
     :doc:`JsonStreamer component </serializer/streaming_json>` instead of
     serializing it (default: ``false``; see :ref:`controller_serialize_stream`).
+``serializer``
+    The name of the :ref:`named serializer <serializer-named-serializers>` to
+    use instead of the one configured in the ``response.serializer`` option.
 
 The response format is determined by the request format (``$request->getRequestFormat()``),
 which defaults to ``json``. The ``Content-Type`` header is set automatically
@@ -1578,6 +1599,32 @@ ID in the ``response.serializer``
 .. versionadded:: 8.2
 
     The ``response.serializer`` option was introduced in Symfony 8.2.
+
+To use a different serializer for a single action, set the ``serializer``
+argument of the ``#[Serialize]`` attribute. This overrides the
+``response.serializer`` option::
+
+    use Symfony\Component\HttpKernel\Attribute\Serialize;
+
+    class ProductController
+    {
+        // use the name of the named serializer, not its service ID
+        // (e.g. 'api' instead of 'serializer.api')
+        #[Serialize(serializer: 'api')]
+        public function show(): Product
+        {
+            return new Product(1, 'Asus UX550');
+        }
+    }
+
+The ``serializer`` argument can't be combined with ``stream: true``, because
+streamed responses use the :doc:`JsonStreamer component </serializer/streaming_json>`
+instead of the Serializer.
+
+.. versionadded:: 8.3
+
+    The ``serializer`` argument of the ``#[Serialize]`` attribute was
+    introduced in Symfony 8.3.
 
 .. _controller_serialize_map:
 
