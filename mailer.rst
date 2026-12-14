@@ -3011,6 +3011,55 @@ With this configuration, all emails will be sent to ``youremail@example.com``.
 Additionally, emails sent to ``internal@example.com``, ``internal-monitoring@example.fr``,
 etc., will also be delivered to those addresses.
 
+If the addresses change depending on the environment or the developer, define
+them in an environment variable and use the ``csv``
+:ref:`env var processor <env-var-processors>` to turn its value into a list:
+
+.. configuration-block::
+
+    .. code-block:: yaml
+
+        # config/packages/mailer.yaml
+        when@dev:
+            framework:
+                mailer:
+                    envelope:
+                        # e.g. MAILER_RECIPIENTS=alice@example.com,bob@example.com
+                        recipients: '%env(csv:MAILER_RECIPIENTS)%'
+                        # you can also combine fixed addresses and env vars:
+                        # recipients: ['youremail@example.com', '%env(csv:MAILER_RECIPIENTS)%']
+
+    .. code-block:: php
+
+        // config/packages/mailer.php
+        namespace Symfony\Component\DependencyInjection\Loader\Configurator;
+
+        return App::config([
+            'when@dev' => [
+                'framework' => [
+                    'mailer' => [
+                        'envelope' => [
+                            // e.g. MAILER_RECIPIENTS=alice@example.com,bob@example.com
+                            'recipients' => env('MAILER_RECIPIENTS')->csv(),
+                            // you can also combine fixed addresses and env vars:
+                            // 'recipients' => ['youremail@example.com', env('MAILER_RECIPIENTS')->csv()],
+                        ],
+                    ],
+                ],
+            ],
+        ]);
+
+.. warning::
+
+    Empty strings and ``null`` values are ignored. If the resulting list is empty
+    (e.g. because ``MAILER_RECIPIENTS`` is empty), Symfony sends the emails to
+    their *real* recipients.
+
+.. versionadded:: 8.3
+
+    Support for env var processors in the ``recipients`` option was introduced
+    in Symfony 8.3.
+
 Write a Functional Test
 ~~~~~~~~~~~~~~~~~~~~~~~
 
