@@ -210,6 +210,23 @@ The command requires the debug mode to be enabled. It returns a non-zero exit
 code when some expression is not valid, so you can run it in your continuous
 integration pipeline along with the other ``lint:*`` commands.
 
+Use the ``--format`` option to change the output of the command:
+
+.. code-block:: terminal
+
+    # outputs the results as JSON, so you can process them in a script
+    $ php bin/console lint:expressions --format=json
+
+    # adds GitHub annotations for the errors to the default text output
+    $ php bin/console lint:expressions --format=github
+
+When running the command inside `GitHub Actions`_, the ``github`` format is used
+by default. Use ``--format=txt`` to disable the annotations.
+
+.. versionadded:: 8.3
+
+    The ``--format`` option was introduced in Symfony 8.3.
+
 When using the ExpressionLanguage component as a standalone library, call the
 :method:`Symfony\\Component\\ExpressionLanguage\\ExpressionLanguage::lint`
 method instead. It throws a :class:`Symfony\\Component\\ExpressionLanguage\\SyntaxError`
@@ -499,3 +516,4 @@ routing and security expressions by tagging its service with one of the
 
 .. _`AST`: https://en.wikipedia.org/wiki/Abstract_syntax_tree
 .. _`CacheItemPoolInterface`: https://github.com/php-fig/cache/blob/master/src/CacheItemPoolInterface.php
+.. _`GitHub Actions`: https://docs.github.com/en/free-pro-team@latest/actions
