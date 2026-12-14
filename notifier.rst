@@ -396,6 +396,11 @@ Service
     recipient of each message instead of the ``receiver`` of the DSN, was
     introduced in Symfony 8.2.
 
+.. versionadded:: 8.3
+
+    The ``TargetType::Fid`` target of the Firebase bridge, which sends a
+    message to a Firebase installation ID, was introduced in Symfony 8.3.
+
 .. deprecated:: 8.2
 
     The ``firebase://USERNAME:PASSWORD@default`` DSN was deprecated in Symfony
