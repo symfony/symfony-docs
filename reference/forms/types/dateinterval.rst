@@ -213,6 +213,24 @@ following:
   will be validated against the format ``PnYnMnDTnHnMnS`` (or ``PnW`` if using
   only weeks).
 
+  The input also includes an HTML ``pattern`` attribute built from the enabled
+  ``with_*`` options, so the browser checks the format before submitting the
+  form. The value must include all the enabled parts and no others (e.g. with
+  the default options, users must type ``P1Y0M3D`` instead of ``P1Y3D``).
+  To change this check, define the ``pattern`` key of the `attr`_ option::
+
+      $builder->add('remindEvery', DateIntervalType::class, [
+          'widget' => 'single_text',
+          // set it to your own regular expression or to false to remove it
+          // (the server still validates the value against the same format)
+          'attr' => ['pattern' => false],
+      ]);
+
+  .. versionadded:: 8.3
+
+      The ``pattern`` attribute of the ``single_text`` widget was introduced
+      in Symfony 8.3.
+
 ``with_days``
 ~~~~~~~~~~~~~
 
