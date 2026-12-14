@@ -62,6 +62,17 @@ You can retrieve any widget by its id::
 
     $widget = $tui->getById('name-input');
 
+Call ``all()`` to get all the widgets added to the root container::
+
+    // this only returns the top-level widgets, not their children
+    foreach ($tui->all() as $widget) {
+        // ...
+    }
+
+.. versionadded:: 8.3
+
+    The ``Tui::all()`` method was introduced in Symfony 8.3.
+
 Setting Focus
 -------------
 
