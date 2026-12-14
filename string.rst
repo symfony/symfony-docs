@@ -44,6 +44,11 @@ the same word written in English (``hello``) and Hindi (``नमस्ते``):
 .. image:: /_images/components/string/bytes-points-graphemes.png
     :alt: Each letter in "hello" is made up of one byte, one code point and one grapheme cluster. In the Hindi translation, the first two letters ("नम") take up three bytes, one code point and one grapheme cluster. The last letters ("स्ते") each take up six bytes, two code points and one grapheme cluster.
 
+The rules to split a string into grapheme clusters can change between Unicode
+versions. For example, recent versions treat ``स्ते`` as a single grapheme cluster,
+so ``नमस्ते`` has three clusters instead of the four shown in the image. The result
+in your application depends on the Unicode version used by your PHP installation.
+
 Usage
 -----
 
@@ -171,7 +176,7 @@ characters::
     $word = 'नमस्ते';
     new ByteString($word)->length();      // 18 (bytes)
     new CodePointString($word)->length(); // 6 (code points)
-    new UnicodeString($word)->length();   // 4 (graphemes)
+    new UnicodeString($word)->length();   // 3 (graphemes; 4 in older Unicode versions)
 
     // some symbols require double the width of others to represent them when using
     // a monospaced font (e.g. in a console). This method returns the total width
@@ -480,9 +485,9 @@ objects::
     u('спасибо')->ascii(); // 'spasibo'
 
     // returns an array with the code point or points stored at the given position
-    // (code points of 'नमस्ते' graphemes = [2344, 2350, 2360, 2340])
     u('नमस्ते')->codePointsAt(0); // [2344]
-    u('नमस्ते')->codePointsAt(2); // [2360]
+    // (in older Unicode versions, the following returns [2360, 2381])
+    u('नमस्ते')->codePointsAt(2); // [2360, 2381, 2340, 2375]
 
 `Unicode equivalence`_ is the specification by the Unicode standard that
 different sequences of code points represent the same character. For example,
