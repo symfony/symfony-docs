@@ -41,6 +41,20 @@ this option to ``string`` can be useful if the underlying data is a string
 for precision reasons (for example, Doctrine uses strings for the ``decimal``
 type).
 
+.. note::
+
+    When this option is ``string``, the value is never converted to a
+    ``float``, so numbers with more than 15 significant digits keep all their
+    digits when the form is rendered or submitted (they are still rounded
+    according to the `scale`_ option). The normalized data of the form is then
+    a numeric string instead of a ``float``, so ``SUBMIT`` event listeners must
+    set a numeric string too.
+
+    .. versionadded:: 8.3
+
+        Keeping all the digits of ``string`` input values was introduced in
+        Symfony 8.3.
+
 scale
 ~~~~~
 
