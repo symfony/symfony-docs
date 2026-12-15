@@ -286,6 +286,11 @@ can check that a person must be at least 18 years old like this:
             }
         }
 
+Comparing Values of Different Types
+-----------------------------------
+
+.. include:: /reference/constraints/_comparison-type-mismatch.rst.inc
+
 Options
 -------
 
