@@ -360,13 +360,13 @@ object whenever a command argument has a type implementing
     }
 
 Adding a new value resolver requires creating a class that implements
-:class:`Symfony\\Component\\Console\\ArgumentResolver\\ValueResolverInterface`
+:class:`Symfony\\Component\\Console\\ArgumentResolver\\ValueResolver\\ValueResolverInterface`
 and defining a service for it.
 
 This interface contains a ``resolve()`` method, which is called for each
 argument of the command. It receives the argument name, the current
 ``InputInterface`` object and a
-:class:`Symfony\\Component\\Console\\ArgumentResolver\\ReflectionMember`
+:class:`Symfony\\Component\\Console\\Attribute\\Reflection\\ReflectionMember`
 instance, which contains all information from the method signature.
 
 The ``resolve()`` method should return either an empty array (if it cannot resolve
@@ -378,8 +378,8 @@ values. That's why you must always return an array, even for single values::
     namespace App\Console\ValueResolver;
 
     use App\IdentifierInterface;
-    use Symfony\Component\Console\ArgumentResolver\ReflectionMember;
-    use Symfony\Component\Console\ArgumentResolver\ValueResolverInterface;
+    use Symfony\Component\Console\ArgumentResolver\ValueResolver\ValueResolverInterface;
+    use Symfony\Component\Console\Attribute\Reflection\ReflectionMember;
     use Symfony\Component\Console\Input\InputInterface;
 
     class BookingIdValueResolver implements ValueResolverInterface
@@ -430,7 +430,7 @@ but you can set it yourself to change its ``priority`` or ``name`` attributes.
         // src/Console/ValueResolver/BookingIdValueResolver.php
         namespace App\Console\ValueResolver;
 
-        use Symfony\Component\Console\ArgumentResolver\ValueResolverInterface;
+        use Symfony\Component\Console\ArgumentResolver\ValueResolver\ValueResolverInterface;
         use Symfony\Component\DependencyInjection\Attribute\AsTaggedItem;
 
         #[AsTaggedItem(index: 'booking_id', priority: 150)]
@@ -501,7 +501,7 @@ to your resolver and pass your custom name as its first argument::
     // src/Console/ValueResolver/BookingIdValueResolver.php
     namespace App\Console\ValueResolver;
 
-    use Symfony\Component\Console\ArgumentResolver\ValueResolverInterface;
+    use Symfony\Component\Console\ArgumentResolver\ValueResolver\ValueResolverInterface;
     use Symfony\Component\Console\Attribute\AsTargetedValueResolver;
 
     #[AsTargetedValueResolver('booking_id')]
