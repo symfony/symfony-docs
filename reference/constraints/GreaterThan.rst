@@ -298,6 +298,11 @@ and testable by using :ref:`MockClock <clock-mockclock>`.
 
 .. include:: /reference/constraints/_comparison-bcmath-number.rst.inc
 
+Comparing Values of Different Types
+-----------------------------------
+
+.. include:: /reference/constraints/_comparison-type-mismatch.rst.inc
+
 Options
 -------
 
