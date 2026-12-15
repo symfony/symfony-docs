@@ -1961,13 +1961,34 @@ The ``lint:yaml`` and ``lint:xliff`` commands validate the YAML and XML syntax
 of the translation files, but not their contents. Use the following command
 to check that the translation contents are also correct:
 
-    .. code-block:: terminal
+.. code-block:: terminal
 
-        # checks the contents of all the translation catalogs in all locales
-        $ php bin/console lint:translations
+    # checks the contents of all the translation catalogs in all locales
+    $ php bin/console lint:translations
 
-        # checks the contents of the translation catalogs for Italian (it) and Japanese (ja) locales
-        $ php bin/console lint:translations --locale=it --locale=ja
+    # checks the contents of the translation catalogs for Italian (it) and Japanese (ja) locales
+    $ php bin/console lint:translations --locale=it --locale=ja
+
+Like the other linters, this command supports the ``--format`` option to
+process its results in scripts and CI tools:
+
+.. code-block:: terminal
+
+    # returns one entry per locale and domain with a "valid" flag and a "messages"
+    # list that includes the key and the error of each invalid translation
+    $ php bin/console lint:translations --format=json
+
+    # adds an error annotation for each invalid translation in addition to the
+    # text report (this is the default format when running inside GitHub Actions)
+    $ php bin/console lint:translations --format=github
+
+    # displays only the text report (use it to disable annotations in GitHub Actions)
+    $ php bin/console lint:translations --format=txt
+
+.. versionadded:: 8.3
+
+    The ``--format`` option of the ``lint:translations`` command was
+    introduced in Symfony 8.3.
 
 Testing Translations
 --------------------
