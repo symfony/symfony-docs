@@ -151,7 +151,9 @@ and ``redirect()`` methods::
 
     The ``redirect()`` method does not check its destination in any way. If you
     redirect to a URL provided by end-users, your application may be open
-    to the `unvalidated redirects security vulnerability`_.
+    to the `unvalidated redirects security vulnerability`_. Read
+    :ref:`how to check those URLs <controller-redirect-user-provided-urls>`
+    before redirecting to them.
 
 .. _controller-redirect-caching:
 
@@ -185,6 +187,52 @@ change this::
 
     The ``Response::HTTP_PERMANENTLY_REDIRECT`` constant was deprecated
     in Symfony 8.3.
+
+.. _controller-redirect-user-provided-urls:
+
+Redirecting to URLs Provided by Users
+.....................................
+
+Applications often redirect users back to the page they came from, passing that
+page in the query string (e.g. ``/vouchers/42/edit?return=/companies/7``). Before
+redirecting to such a value, use the static
+:method:`Symfony\\Component\\HttpFoundation\\UrlHelper::isLocalUrl` method to
+check that it's a path of your own site::
+
+    use Symfony\Component\HttpFoundation\Request;
+    use Symfony\Component\HttpFoundation\Response;
+    use Symfony\Component\HttpFoundation\UrlHelper;
+
+    // ...
+    public function edit(Request $request): Response
+    {
+        // ...
+
+        $returnPath = $request->query->getString('return');
+        // redirect to a default page when the value is missing or not local
+        if (!UrlHelper::isLocalUrl($returnPath)) {
+            return $this->redirectToRoute('voucher_index');
+        }
+
+        return $this->redirect($returnPath);
+    }
+
+Checking only that the value starts with ``/`` is not enough, because browsers
+resolve some of those values to another host::
+
+    UrlHelper::isLocalUrl('/companies/7?tab=notes'); // true
+    UrlHelper::isLocalUrl('companies/7');            // false (relative path)
+    UrlHelper::isLocalUrl('https://example.com/');   // false (absolute URL)
+    UrlHelper::isLocalUrl('//example.com');          // false (protocol-relative URL)
+    UrlHelper::isLocalUrl('/\example.com');          // false (browsers read "\" as "/")
+    UrlHelper::isLocalUrl("/\t/example.com");        // false (browsers remove tabs)
+
+This method only checks the format of the value; it doesn't check that the path
+matches a route of your application.
+
+.. versionadded:: 8.3
+
+    The ``UrlHelper::isLocalUrl()`` method was introduced in Symfony 8.3.
 
 .. _controller-forwarding:
 
