@@ -110,7 +110,7 @@ constraint that contains a ``File`` or ``Image`` constraint is guessed as a
 The ``accept`` attribute only helps users pick a file: the browser doesn't
 enforce it, so the constraints still validate the uploaded files.
 
-.. caution::
+.. warning::
 
     Before Symfony 8.3, a property like ``$photos`` above was guessed as a
     ``CollectionType`` because of its ``Count`` constraint. If you add such a
