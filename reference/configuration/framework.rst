@@ -4433,6 +4433,8 @@ resource
 The path to the main routing resource (e.g. a YAML file) that contains the
 routes and imports the router should load.
 
+.. _reference-framework-router-strict-requirements:
+
 strict_requirements
 ...................
 

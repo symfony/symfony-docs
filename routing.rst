@@ -486,7 +486,7 @@ controller action that you expect:
       [OK] Route "app_lucky_number" matches
 
     # the argument is the URL path without the query string; if some route
-    # condition checks the query string, pass it with this option
+    # checks the query string, pass it with this option
     $ php bin/console router:match /blog --query="page=2"
 
 .. versionadded:: 8.3
@@ -1060,7 +1060,8 @@ special parameters created by Symfony:
 ``_query``
     An array of query parameters to add to the generated URL. When defined as a
     route default, it also sets the :ref:`default query parameters <routing-default-query-parameters>`
-    of that route.
+    of that route. When defined as a route requirement, it lists the
+    :ref:`query parameters that the route requires <routing-query-requirements>`.
 
 You can include these attributes (except ``_fragment``) both in individual routes
 and in route imports. Symfony defines some special attributes with the same name
@@ -1246,6 +1247,193 @@ override them::
 .. versionadded:: 8.2
 
     Defining ``_query`` as a route default was introduced in Symfony 8.2.
+
+.. _routing-query-requirements:
+
+Query Parameter Requirements
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. versionadded:: 8.3
+
+    The ``_query`` requirement was introduced in Symfony 8.3.
+
+Some routes share the same path and differ only by their query string, such as
+a list and its exports (``/orders`` and ``/orders?format=csv``) or the variants
+of an A/B test (``/pricing?variant=b``). Use the ``_query`` key of the
+``requirements`` option to define the regular expressions that some query
+parameters must match. When a parameter is missing or doesn't match, Symfony
+tries the next routes:
+
+.. configuration-block::
+
+    .. code-block:: php-attributes
+
+        // src/Controller/OrderController.php
+        namespace App\Controller;
+
+        use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+        use Symfony\Component\HttpFoundation\Response;
+        use Symfony\Component\Routing\Attribute\Route;
+
+        class OrderController extends AbstractController
+        {
+            #[Route(
+                '/orders',
+                name: 'order_export',
+                requirements: ['_query' => ['format' => 'csv|xlsx']],
+                defaults: ['_query' => ['format' => 'csv']],
+            )]
+            public function export(): Response
+            {
+                // ...
+            }
+
+            // this route matches /orders with any query string, so it
+            // must be defined after the routes that require query parameters
+            #[Route('/orders', name: 'order_list')]
+            public function list(): Response
+            {
+                // ...
+            }
+        }
+
+    .. code-block:: yaml
+
+        # config/routes.yaml
+        order_export:
+            path:       /orders
+            controller: App\Controller\OrderController::export
+            requirements:
+                _query:
+                    format: 'csv|xlsx'
+            defaults:
+                _query:
+                    format: csv
+
+        # this route matches /orders with any query string, so it
+        # must be defined after the routes that require query parameters
+        order_list:
+            path:       /orders
+            controller: App\Controller\OrderController::list
+
+    .. code-block:: php
+
+        // config/routes.php
+        namespace Symfony\Component\Routing\Loader\Configurator;
+
+        use App\Controller\OrderController;
+
+        return Routes::config([
+            'order_export' => [
+                'path' => '/orders',
+                'controller' => [OrderController::class, 'export'],
+                'requirements' => ['_query' => ['format' => 'csv|xlsx']],
+                'defaults' => ['_query' => ['format' => 'csv']],
+            ],
+            // this route matches /orders with any query string, so it
+            // must be defined after the routes that require query parameters
+            'order_list' => [
+                'path' => '/orders',
+                'controller' => [OrderController::class, 'list'],
+            ],
+        ]);
+
+=====================================  ================
+URL                                    Route
+=====================================  ================
+``/orders?format=csv``                 ``order_export``
+``/orders?status=paid&format=xlsx``    ``order_export``
+``/orders?format=pdf``                 ``order_list``
+``/orders?format=csv.gz``              ``order_list``
+``/orders``                            ``order_list``
+=====================================  ================
+
+The route matches when the query string contains each required parameter and
+its whole value matches the regular expression. Other query parameters don't
+matter. In addition:
+
+* the ``_query`` :ref:`default <routing-default-query-parameters>` doesn't make
+  the parameter optional: the query string must still contain it;
+* a parameter with an array value (e.g. ``?format[]=csv``) never matches;
+* Symfony matches the values as UTF-8 characters, even when the
+  :ref:`utf8 option <reference-routing-utf8>` of the route is disabled:
+  ``\w`` matches ``é`` and a value that isn't valid UTF-8 never matches;
+* like the path, Symfony reads the query string from the URL. Changing the
+  query parameters of the ``Request`` object (e.g. in an event listener)
+  doesn't change the matched route.
+
+Pass the query string to the ``router:match`` command to check which route
+matches a URL:
+
+.. code-block:: terminal
+
+    $ php bin/console router:match /orders --query="format=pdf"
+
+     Route "order_export" almost matches but query parameter "format" does not match the requirement ("csv|xlsx")
+
+     [OK] Route "order_list" matches
+
+The URL generator needs a value for each required query parameter. It checks
+that value like the value of a path parameter, according to the
+:ref:`strict_requirements <reference-framework-router-strict-requirements>`
+option::
+
+    // /orders?format=csv (without the '_query' default, the 'format'
+    // parameter would be missing and this would throw an exception)
+    $url = $this->generateUrl('order_export');
+
+    // /orders?format=xlsx
+    $url = $this->generateUrl('order_export', ['format' => 'xlsx']);
+
+    // 'pdf' doesn't match the requirement: in debug mode, this throws
+    // an exception
+    $url = $this->generateUrl('order_export', ['format' => 'pdf']);
+
+A path parameter with the same name as a required query parameter only fills
+the path. Pass the value of the query parameter in the ``_query`` parameter::
+
+    // for an /orders/{format} route that requires a 'format' query
+    // parameter, this generates /orders/html?format=csv
+    $url = $this->generateUrl('order_format', [
+        'format' => 'html',
+        '_query' => ['format' => 'csv'],
+    ]);
+
+The ``_query`` requirements of a controller class apply to all its routes. Each
+method can add more of them, or redefine the ones of the class::
+
+    // src/Controller/ExportController.php
+    namespace App\Controller;
+
+    // ...
+
+    #[Route(requirements: ['_query' => ['format' => 'csv|xlsx']])]
+    class ExportController extends AbstractController
+    {
+        // this route requires both the 'format' and the 'status' query parameters
+        #[Route(
+            '/invoices',
+            name: 'invoice_export',
+            requirements: ['_query' => ['status' => 'paid|unpaid']],
+        )]
+        public function invoices(): Response
+        {
+            // ...
+        }
+    }
+
+The ``_query`` requirements of a :ref:`route import <routing-route-groups>` are
+merged in the same way, but they replace the ones of the imported routes for
+the same query parameter.
+
+Query parameters with a name that PHP changes when parsing the query string
+(e.g. ``a.b``, which becomes ``a_b``) can't have a requirement. Neither can
+``_fragment``, which the generator turns into the fragment of the URL.
+
+A :ref:`condition <routing-matching-expressions>` can also check query
+parameters, but the URL generator ignores conditions. Use the ``_query``
+requirement when a regular expression is enough, and a condition for other
+checks (e.g. a parameter that must be absent).
 
 .. _routing-slash-in-parameters:
 
@@ -1896,6 +2084,11 @@ method must define exactly one ``#[Route]``. In this example, Symfony names the
 redirect routes ``blog_show_redirect`` and ``blog_show_redirect_1``. Use the
 ``name`` argument to choose a different name; the name prefix of the
 class-level ``#[Route]`` is also added to custom names.
+
+When the route :ref:`requires query parameters <routing-query-requirements>`,
+its ``#[RedirectFrom]`` attributes must set ``keepQueryParams`` to ``true``,
+because only the query string of the old URL can give these parameters to the
+new one. Otherwise, Symfony throws an exception when loading the routes.
 
 .. versionadded:: 8.3
 

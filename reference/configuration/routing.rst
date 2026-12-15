@@ -452,6 +452,10 @@ host) must match. The
 constants for the most common requirements (digits, UUIDs, etc.). Read more
 about :ref:`parameters validation <routing-requirements>`.
 
+Under the ``_query`` key, it defines the regular expressions that query
+parameters must match. Read more about
+:ref:`query parameter requirements <routing-query-requirements>`.
+
 .. configuration-block::
 
     .. code-block:: php-attributes
