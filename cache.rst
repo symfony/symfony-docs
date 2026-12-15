@@ -1812,7 +1812,7 @@ Once all the items signed with the old secret have expired, remove it from the
 list. If several applications share the same cache pools, they must all use
 the same signing secret.
 
-.. caution::
+.. warning::
 
     After upgrading to Symfony 8.3, the existing (unsigned) cache entries
     become cache misses. To keep reading them until they expire, add ``null``
