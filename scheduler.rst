@@ -1235,7 +1235,7 @@ due for longer than the given delay, instead of starting them::
                 ->stateful($this->cache)
                 // the delay can be a relative date string, a number of
                 // seconds or a \DateInterval object
-                ->maxRunDelay('30 minutes')
+                ->maxRunDelay('30 minutes');
         }
     }
 
