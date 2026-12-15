@@ -82,6 +82,50 @@ constraints that are set in the child classes ``BookMetadata`` and
             }
         }
 
+Which Properties Are Validated
+------------------------------
+
+This constraint adds the :doc:`/reference/constraints/Valid` constraint to
+every property of the class whose type is one of the following:
+
+* a class or an interface (e.g. ``Author`` or
+  ``Doctrine\Common\Collections\Collection``);
+* ``array`` or ``iterable``;
+* a nullable version of these types (e.g. ``?Author``);
+* an intersection type (e.g. ``\Countable&\Traversable``);
+* a union type whose types are all included in this list (e.g.
+  ``Author|Editor`` is validated but ``Author|string`` isn't).
+
+Properties without a type or with a scalar type (e.g. ``string`` or ``int``)
+are ignored. If an untyped property stores an object, add the ``Valid``
+constraint to it explicitly.
+
+When a property stores an array or an object that implements ``\Traversable``,
+the validator iterates over it and validates each of its items. This can have
+side effects, such as initializing lazy Doctrine collections or consuming
+generators. Use the `exclude`_ option to skip those properties::
+
+    // src/Entity/BlogPost.php
+    namespace App\Entity;
+
+    use Doctrine\Common\Collections\Collection;
+    use Symfony\Component\Validator\Constraints as Assert;
+
+    #[Assert\Cascade(exclude: ['comments'])]
+    class BlogPost
+    {
+        // the validator doesn't iterate over this property, so the
+        // lazy collection isn't loaded from the database
+        public Collection $comments;
+
+        // ...
+    }
+
+.. versionadded:: 8.3
+
+    Support for properties typed with an interface or with ``iterable`` was
+    introduced in Symfony 8.3.
+
 Options
 -------
 
