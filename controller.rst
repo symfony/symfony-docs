@@ -1025,6 +1025,9 @@ uploaded files::
     {
        public ?string $name = null;
        public ?UploadedFile $image = null;
+
+       /** @var list<UploadedFile> */
+       public array $gallery = [];
     }
 
 And map it directly in a controller action::
@@ -1038,6 +1041,7 @@ And map it directly in a controller action::
     {
         // $data->name contains request parameters
         // $data->image contains the uploaded file as an UploadedFile instance
+        // $data->gallery contains a list of UploadedFile instances
 
         return new Response('OK');
     }
@@ -1047,6 +1051,24 @@ And map it directly in a controller action::
     Uploaded files are resolved from ``$request->files`` and merged with request
     parameters before deserialization. This works with standard form submissions
     and multipart requests.
+
+Uploaded files are only mapped to properties typed for files:
+:class:`Symfony\\Component\\HttpFoundation\\File\\UploadedFile`,
+:class:`Symfony\\Component\\HttpFoundation\\File\\File`, :phpclass:`SplFileInfo`
+or a collection of them declared with PHPDoc (e.g. ``list<UploadedFile>``).
+Any other property (untyped, ``mixed``, ``string``, ``array`` without PHPDoc,
+etc.) receives an internal object that isn't a file and can't be cast to a
+string. This prevents an upload from being mapped as the path of its temporary
+file: string constraints report a type violation and casting the value throws
+an error.
+
+.. note::
+
+    Nested objects, renamed properties and collections of files require the
+    :doc:`PropertyInfo component </components/property_info>`. If you use
+    ``#[MapRequestPayload]`` outside of the Symfony framework, also register the
+    :class:`Symfony\\Component\\HttpKernel\\Controller\\ArgumentResolver\\UploadedFileDenormalizer`
+    in your serializer.
 
 Mapping Empty Data
 ~~~~~~~~~~~~~~~~~~
