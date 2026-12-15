@@ -5127,6 +5127,29 @@ Set this option to ``null`` to use the path from ``php.ini``:
             ],
         ]);
 
+.. _reference-session-signing-secret:
+
+signing_secret
+..............
+
+.. versionadded:: 8.3
+
+    The ``signing_secret`` option was introduced in Symfony 8.3.
+
+**type**: ``string`` | ``array`` **default**: ``[]``
+
+The secret used to sign the session data with HMAC-SHA256, so that the data
+that wasn't written by your application for the same session ID is rejected
+before PHP decodes it. Session data isn't signed when this option is empty.
+
+Define a list of secrets to rotate them: the first one signs the data and all
+of them verify it. A ``null`` item means "no signature": add it at the end of
+the list to keep the sessions stored before you enabled signing (until they
+expire, because unsigned data is accepted as long as ``null`` is listed).
+Secrets can't be empty strings.
+
+Read more about it in :ref:`session-signing`.
+
 .. _storage_id:
 
 storage_factory_id
