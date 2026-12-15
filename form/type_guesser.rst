@@ -42,17 +42,23 @@ Create a PHPDoc Type Guesser
 In this section, you are going to build a guesser that reads information about
 fields from the PHPDoc of the properties. First, you need to create a class
 which implements :class:`Symfony\\Component\\Form\\FormTypeGuesserInterface`.
-This interface requires four methods:
+Symfony calls the following methods on the guesser:
 
 :method:`Symfony\\Component\\Form\\FormTypeGuesserInterface::guessType`
     Tries to guess the type of a field;
 :method:`Symfony\\Component\\Form\\FormTypeGuesserInterface::guessRequired`
     Tries to guess the value of the :ref:`required <reference-form-option-required>`
     option;
+``guessMinLength()``
+    Tries to guess the value of the ``minlength`` input attribute;
 :method:`Symfony\\Component\\Form\\FormTypeGuesserInterface::guessMaxLength`
     Tries to guess the value of the ``maxlength`` input attribute;
 :method:`Symfony\\Component\\Form\\FormTypeGuesserInterface::guessPattern`
     Tries to guess the value of the ``pattern`` input attribute.
+
+.. versionadded:: 8.3
+
+    The ``guessMinLength()`` method was introduced in Symfony 8.3.
 
 Start by creating the class and these methods. Next, you'll learn how to fill each in::
 
@@ -70,6 +76,10 @@ Start by creating the class and these methods. Next, you'll learn how to fill ea
         }
 
         public function guessRequired(string $class, string $property): ?ValueGuess
+        {
+        }
+
+        public function guessMinLength(string $class, string $property): ?ValueGuess
         {
         }
 
@@ -163,8 +173,8 @@ PHPDoc!
 Guessing Field Options
 ~~~~~~~~~~~~~~~~~~~~~~
 
-The other three methods (``guessMaxLength()``, ``guessRequired()`` and
-``guessPattern()``) return a :class:`Symfony\\Component\\Form\\Guess\\ValueGuess`
+The other methods (``guessRequired()``, ``guessMinLength()``, ``guessMaxLength()``
+and ``guessPattern()``) return a :class:`Symfony\\Component\\Form\\Guess\\ValueGuess`
 instance with the value of the option. This constructor has 2 arguments:
 
 * The value of the option;

@@ -1866,6 +1866,17 @@ the following options will be guessed too:
         Guessing the ``required`` option from the declared type of the
         property was introduced in Symfony 8.2.
 
+``minlength``
+    If the field is some sort of text field, then the ``minlength`` HTML attribute
+    is guessed from the ``min`` option of the :doc:`Length </reference/constraints/Length>`
+    constraint (e.g. ``#[Assert\Length(min: 3)]`` adds ``minlength="3"``). It's not
+    guessed if the constraint uses a charset other than UTF-8 or counts the
+    length in bytes.
+
+    .. versionadded:: 8.3
+
+        Guessing the ``minlength`` attribute was introduced in Symfony 8.3.
+
 ``maxlength``
     If the field is some sort of text field, then the ``maxlength`` option attribute
     is guessed from the validation constraints (if ``Length`` or ``Range`` is used)
