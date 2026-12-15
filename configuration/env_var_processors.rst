@@ -562,6 +562,45 @@ Symfony provides the following env var processors:
                 ],
             ]);
 
+``env(not_empty:FOO)``
+    Returns the value of the ``FOO`` env var and throws an exception if that
+    value is ``''`` (an empty string) or ``null``. Other "falsy" values such
+    as ``'0'`` are valid.
+
+    Use it to declare secrets with an empty value in the committed ``.env``
+    file (e.g. ``WEBHOOK_SECRET=``) and fail early when neither the real
+    environment nor the :doc:`secrets vault </configuration/secrets>` provides
+    a value for them:
+
+    .. configuration-block::
+
+        .. code-block:: yaml
+
+            # config/services.yaml
+            parameters:
+                # throws an exception if neither the env var nor
+                # a secret with the same name has a non-empty value
+                webhook_secret: '%env(not_empty:WEBHOOK_SECRET)%'
+
+        .. code-block:: php
+
+            // config/services.php
+            namespace Symfony\Component\DependencyInjection\Loader\Configurator;
+
+            return App::config([
+                'parameters' => [
+                    // throws an exception if neither the env var nor
+                    // a secret with the same name has a non-empty value
+                    'webhook_secret' => env('WEBHOOK_SECRET')->notEmpty(),
+                ],
+            ]);
+
+    You can combine it with other processors (e.g. ``env(int:not_empty:PORT)``).
+
+    .. versionadded:: 8.3
+
+        The ``not_empty`` env var processor was introduced in Symfony 8.3.
+
 .. _urlencode_environment_variable_processor:
 
 ``env(urlencode:FOO)``
