@@ -1369,7 +1369,7 @@ stored before you enabled signing:
             ],
         ]);
 
-.. caution::
+.. warning::
 
     Enabling this option without listing ``null`` invalidates all the existing
     sessions, which logs out all your users. Listing ``null`` keeps them, and
