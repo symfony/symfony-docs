@@ -440,6 +440,102 @@ With this configuration, consumers are invoked asynchronously via the
 message bus. Without it, consumers are processed synchronously during
 the webhook request.
 
+.. _webhook-delivery-events:
+
+Listening to Webhook Deliveries
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The webhook controller dispatches events to let you log, monitor or audit
+every incoming delivery, independently of what your consumers do with it:
+
+* :class:`Symfony\\Component\\Webhook\\Event\\WebhookReceivedEvent` is
+  dispatched when the request parser accepts a delivery, *before* its remote
+  events are dispatched to the message bus. This way, your listeners know
+  about the delivery even when a synchronous consumer fails;
+* :class:`Symfony\\Component\\Webhook\\Event\\WebhookRejectedEvent` is
+  dispatched when the request parser rejects a delivery by throwing a
+  :class:`Symfony\\Component\\Webhook\\Exception\\RejectWebhookException`.
+  The exception is rethrown after the event is dispatched.
+
+Both events give access to the webhook type (the routing name), a unique ID
+generated for each delivery and the incoming request::
+
+    // src/EventListener/WebhookDeliveryListener.php
+    namespace App\EventListener;
+
+    use Psr\Log\LoggerInterface;
+    use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
+    use Symfony\Component\Webhook\Event\WebhookReceivedEvent;
+    use Symfony\Component\Webhook\Event\WebhookRejectedEvent;
+
+    final class WebhookDeliveryListener
+    {
+        public function __construct(
+            private LoggerInterface $logger,
+        ) {
+        }
+
+        #[AsEventListener]
+        public function onReceived(WebhookReceivedEvent $event): void
+        {
+            // the list is empty when the parser accepted the delivery but
+            // returned no remote event to consume (e.g. the intermediate
+            // statuses of an SMS sent with Twilio or Vonage)
+            $remoteEvents = $event->getRemoteEvents();
+
+            $this->logger->info('Webhook "{type}" received ({id}): {count} events', [
+                'type' => $event->getType(),
+                'id' => $event->getDeliveryId(),
+                'count' => \count($remoteEvents),
+            ]);
+        }
+
+        #[AsEventListener]
+        public function onRejected(WebhookRejectedEvent $event): void
+        {
+            $this->logger->warning('Webhook "{type}" rejected ({id}): {reason}', [
+                'type' => $event->getType(),
+                'id' => $event->getDeliveryId(),
+                'reason' => $event->getException()->getMessage(),
+            ]);
+        }
+    }
+
+In addition, each
+:class:`Symfony\\Component\\RemoteEvent\\Messenger\\ConsumeRemoteEventMessage`
+dispatched by the webhook controller carries a
+:class:`Symfony\\Component\\Webhook\\Messenger\\WebhookDeliveryStamp` holding
+the webhook type and the delivery ID. Use it (e.g. in a
+:ref:`Messenger middleware <messenger_middleware>`) to relate a message to the
+delivery it comes from::
+
+    use Symfony\Component\Webhook\Messenger\WebhookDeliveryStamp;
+
+    $deliveryId = $envelope->last(WebhookDeliveryStamp::class)?->getDeliveryId();
+
+.. versionadded:: 8.3
+
+    The ``WebhookReceivedEvent``, ``WebhookRejectedEvent`` and
+    ``WebhookDeliveryStamp`` classes were introduced in Symfony 8.3.
+
+Debugging Inbound Webhooks
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+When the :doc:`profiler </profiler>` is enabled, the **Inbound Webhooks**
+panel shows the deliveries received during the request: their status
+(received or rejected), webhook type, delivery ID, HTTP method and content
+type, the rejection reason and the remote events returned by the request
+parser, with their payload.
+
+The panel also lists the consumer results (whether each remote event was
+consumed or left unhandled, and why). These results are only available when
+the remote events are consumed during the request, that is, when
+``ConsumeRemoteEventMessage`` is not routed to an asynchronous transport.
+
+.. versionadded:: 8.3
+
+    The Inbound Webhooks profiler panel was introduced in Symfony 8.3.
+
 Built-in Integrations
 ~~~~~~~~~~~~~~~~~~~~~
 
