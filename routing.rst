@@ -1795,8 +1795,103 @@ in the main article about Symfony templates.
 Redirecting to URLs and Routes Directly from a Route
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Use the ``redirect_to_route`` option to redirect to another route and the
-``redirect_to`` option to redirect to an absolute path or URL:
+When you change the path of a route, define redirect routes from the old paths
+so that links and bookmarks pointing to the old URLs keep working. With
+attributes, add ``#[RedirectFrom]`` next to the ``#[Route]`` attribute that
+defines the new URL. In YAML and PHP, define a route with the
+``redirect_to_route`` option:
+
+.. configuration-block::
+
+    .. code-block:: php-attributes
+
+        // src/Controller/BlogController.php
+        namespace App\Controller;
+
+        use Symfony\Component\HttpFoundation\Response;
+        use Symfony\Component\Routing\Attribute\RedirectFrom;
+        use Symfony\Component\Routing\Attribute\Route;
+
+        #[Route('/blog', name: 'blog_')]
+        class BlogController
+        {
+            #[Route('/{slug}', name: 'show')]
+            #[RedirectFrom('/articles/{slug}', permanent: true, keepQueryParams: true)]
+            #[RedirectFrom('/posts/{slug}')]
+            public function show(string $slug): Response
+            {
+                // ...
+            }
+        }
+
+    .. code-block:: yaml
+
+        # config/routes.yaml
+        blog_show:
+            path: /blog/{slug}
+            controller: App\Controller\BlogController::show
+
+        blog_show_redirect:
+            path: /articles/{slug}
+            # the name of the route to redirect to
+            redirect_to_route: 'blog_show'
+            defaults:
+                # redirections are temporary by default (code 302) but you can make them permanent (code 301)
+                permanent: true
+                # add this to keep the original query string parameters when redirecting
+                keepQueryParams: true
+
+        blog_show_redirect_1:
+            path: /posts/{slug}
+            redirect_to_route: 'blog_show'
+
+    .. code-block:: php
+
+        // config/routes.php
+        namespace Symfony\Component\Routing\Loader\Configurator;
+
+        use App\Controller\BlogController;
+
+        return Routes::config([
+            'blog_show' => [
+                'path' => '/blog/{slug}',
+                'controller' => [BlogController::class, 'show'],
+            ],
+            'blog_show_redirect' => [
+                'path' => '/articles/{slug}',
+                // the name of the route to redirect to
+                'redirect_to_route' => 'blog_show',
+                'defaults' => [
+                    // redirections are temporary by default (code 302) but you can make them permanent (code 301)
+                    'permanent' => true,
+                    // add this to keep the original query string parameters when redirecting
+                    'keepQueryParams' => true,
+                ],
+            ],
+            'blog_show_redirect_1' => [
+                'path' => '/posts/{slug}',
+                'redirect_to_route' => 'blog_show',
+            ],
+        ]);
+
+A request to ``/articles/hello?ref=newsletter`` redirects permanently (301) to
+``/blog/hello?ref=newsletter``. The second redirect uses the default options,
+so ``/posts/hello?ref=newsletter`` redirects temporarily (302) to
+``/blog/hello``, without the query string. The path prefix of the class-level
+``#[Route]`` applies only to the new URL, not to the old paths.
+
+You can repeat ``#[RedirectFrom]`` to redirect several old paths, but the
+method must define exactly one ``#[Route]``. In this example, Symfony names the
+redirect routes ``blog_show_redirect`` and ``blog_show_redirect_1``. Use the
+``name`` argument to choose a different name; the name prefix of the
+class-level ``#[Route]`` is also added to custom names.
+
+.. versionadded:: 8.3
+
+    The ``#[RedirectFrom]`` attribute was introduced in Symfony 8.3.
+
+In YAML and PHP, redirect routes support more options, and the ``redirect_to``
+option redirects to an absolute path or URL instead of a route:
 
 .. configuration-block::
 
@@ -1811,10 +1906,6 @@ Use the ``redirect_to_route`` option to redirect to another route and the
                 # optionally you can define some arguments passed to the route
                 page: 'index'
                 version: 'current'
-                # redirections are temporary by default (code 302) but you can make them permanent (code 301)
-                permanent: true
-                # add this to keep the original query string parameters when redirecting
-                keepQueryParams: true
                 # add this to keep the HTTP method when redirecting. The redirect status changes
                 # * for temporary redirects, it uses the 307 status code instead of 302
                 # * for permanent redirects, it uses the 308 status code instead of 301
@@ -1845,10 +1936,6 @@ Use the ``redirect_to_route`` option to redirect to another route and the
                     // optionally you can define some arguments passed to the route
                     'page' => 'index',
                     'version' => 'current',
-                    // redirections are temporary by default (code 302) but you can make them permanent (code 301)
-                    'permanent' => true,
-                    // add this to keep the original query string parameters when redirecting
-                    'keepQueryParams' => true,
                     // add this to keep the HTTP method when redirecting. The redirect status changes
                     // * for temporary redirects, it uses the 307 status code instead of 302
                     // * for permanent redirects, it uses the 308 status code instead of 301
