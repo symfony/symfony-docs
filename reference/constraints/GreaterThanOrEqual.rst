@@ -286,6 +286,11 @@ current time:
             }
         }
 
+Comparing Values of Different Types
+-----------------------------------
+
+.. include:: /reference/constraints/_comparison-type-mismatch.rst.inc
+
 Options
 -------
 
