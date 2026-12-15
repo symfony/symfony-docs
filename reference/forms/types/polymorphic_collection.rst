@@ -230,6 +230,18 @@ type class names indexed by entry name. The `entry_type_provider`_ returns these
 entry names and the `entry_options`_, `prototype_options`_ and `prototype_data`_
 options use them as keys.
 
+inherit_required
+~~~~~~~~~~~~~~~~
+
+**type**: ``boolean`` **default**: ``true``
+
+.. versionadded:: 8.3
+
+    The ``inherit_required`` option was introduced in Symfony 8.3.
+
+Behaves as the ``inherit_required`` option of
+:doc:`CollectionType </reference/forms/types/collection>`.
+
 keep_as_list
 ~~~~~~~~~~~~
 
