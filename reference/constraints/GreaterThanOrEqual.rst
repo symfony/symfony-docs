@@ -298,6 +298,11 @@ as a service, comparison validators automatically use it to resolve relative dat
 strings (e.g. ``today``, ``+5 hours``). This makes date comparisons deterministic
 and testable by using :ref:`MockClock <clock-mockclock>`.
 
+Comparing Values of Different Types
+-----------------------------------
+
+.. include:: /reference/constraints/_comparison-type-mismatch.rst.inc
+
 Options
 -------
 
