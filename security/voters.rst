@@ -555,6 +555,10 @@ A few more things to know about ``#[AsVoter]``:
   no service tag to declare these voters by hand;
 * PHP attributes aren't inherited: a child class that overrides a method marked
   with ``#[AsVoter]`` must repeat the attribute for its method to be a voter;
+* to change what a rule does, :doc:`decorate </service_container/decoration>`
+  the service that declares it: the voter then calls the method of the
+  decorator, which must keep the same parameters in the same order. The
+  decorator doesn't need ``#[AsVoter]`` and shouldn't repeat it;
 * Symfony checks each declaration when building the container and tells you
   what to change if it can't honor it (e.g. when the class of the subject
   doesn't exist because of a missing ``use`` statement);
