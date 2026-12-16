@@ -87,6 +87,21 @@ You can also set this option to ``string``, which can be useful if the
 underlying data is a string for precision reasons (for example, Doctrine uses
 strings for the decimal type).
 
+.. note::
+
+    When this option is ``string`` and the `divisor`_ option is ``1``, the
+    value is never converted to a ``float``, so numbers with more than 15
+    significant digits keep all their digits when the form is rendered or
+    submitted (they are still rounded according to the `scale`_ option). The
+    normalized data of the form is then a numeric string instead of a
+    ``float``, so ``SUBMIT`` event listeners must set a numeric string too.
+    With any other divisor, the normalized data is still a ``float``.
+
+    .. versionadded:: 8.3
+
+        Keeping all the digits of ``string`` input values was introduced in
+        Symfony 8.3.
+
 scale
 ~~~~~
 
