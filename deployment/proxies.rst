@@ -177,6 +177,26 @@ enough, as it will only trust the node sitting directly above your application
 ranges of any additional proxy (e.g. `CloudFront IP ranges`_) to the array of
 trusted proxies.
 
+Each proxy must append the IP address of the client connected to it to the
+``X-Forwarded-For`` or ``Forwarded`` header. This is the configuration needed
+by some common proxies:
+
+* Nginx: ``proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;``.
+  When Nginx listens on a Unix socket, it writes ``unix:`` instead of an IP
+  address
+* Apache: ``ProxyAddHeaders On`` (enabled by default)
+* HAProxy: ``option forwardfor``, without the ``if-none`` argument
+* Squid: ``forwarded_for on`` (enabled by default). With ``off``, Squid writes
+  ``unknown`` instead of an IP address
+* Caddy and Traefik: no configuration needed (they append the IP address by
+  default)
+
+When a proxy writes a value that isn't an IP address (e.g. ``unknown``,
+``unix:`` or an obfuscated identifier like ``_hidden``), Symfony can't know who
+the client is. Symfony ignores all the addresses listed before that value,
+because the client could have forged them, and uses the IP address of that proxy
+as the client IP.
+
 Reverse proxy in a subpath / subfolder
 --------------------------------------
 
