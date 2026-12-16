@@ -1417,14 +1417,26 @@ the messages to a translation file in a specific format.
 
 Symfony already comes with many dumpers:
 
-* :class:`Symfony\\Component\\Translation\\Dumper\\CsvFileDumper`
-* :class:`Symfony\\Component\\Translation\\Dumper\\IcuResFileDumper`
-* :class:`Symfony\\Component\\Translation\\Dumper\\IniFileDumper`
-* :class:`Symfony\\Component\\Translation\\Dumper\\MoFileDumper`
-* :class:`Symfony\\Component\\Translation\\Dumper\\PoFileDumper`
-* :class:`Symfony\\Component\\Translation\\Dumper\\QtFileDumper`
-* :class:`Symfony\\Component\\Translation\\Dumper\\XliffFileDumper`
-* :class:`Symfony\\Component\\Translation\\Dumper\\YamlFileDumper`
+* :class:`Symfony\\Component\\Translation\\Dumper\\CsvFileDumper`:
+  CSV files with one message ID and its translation per row (``.csv``).
+* :class:`Symfony\\Component\\Translation\\Dumper\\IcuResFileDumper`:
+  Binary ICU resource bundles (``.res``).
+* :class:`Symfony\\Component\\Translation\\Dumper\\IniFileDumper`:
+  INI files with key-value pairs (``.ini``).
+* :class:`Symfony\\Component\\Translation\\Dumper\\JsonFileDumper`:
+  JSON files (``.json``).
+* :class:`Symfony\\Component\\Translation\\Dumper\\MoFileDumper`:
+  Binary gettext catalogs, called Machine Object files (``.mo``).
+* :class:`Symfony\\Component\\Translation\\Dumper\\PhpFileDumper`:
+  PHP files that return an array with the translations (``.php``).
+* :class:`Symfony\\Component\\Translation\\Dumper\\PoFileDumper`:
+  Plain text gettext catalogs, called Portable Object files (``.po``).
+* :class:`Symfony\\Component\\Translation\\Dumper\\QtFileDumper`:
+  Qt Linguist XML translation files (``.ts``).
+* :class:`Symfony\\Component\\Translation\\Dumper\\XliffFileDumper`:
+  XLIFF files (``.xlf`` or ``.xliff``).
+* :class:`Symfony\\Component\\Translation\\Dumper\\YamlFileDumper`:
+  YAML files (``.yaml`` or ``.yml``).
 
 You can create your own dumper by extending
 :class:`Symfony\\Component\\Translation\\Dumper\\FileDumper` or implementing
