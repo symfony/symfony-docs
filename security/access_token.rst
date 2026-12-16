@@ -2051,6 +2051,8 @@ By default, the token handler will read the validation URL XML response with a
             ],
         ]);
 
+.. _security-access-token-scopes:
+
 Requiring OAuth 2.0 Scopes
 --------------------------
 
