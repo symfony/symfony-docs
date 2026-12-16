@@ -172,6 +172,11 @@ decides this using whatever logic you want.
 Creating the Custom Voter
 -------------------------
 
+.. tip::
+
+    Run the ``make:voter`` command from the `MakerBundle`_ to generate a voter
+    class that you can adapt to your needs.
+
 Consider the following blog feature in a Symfony application: any authenticated
 user can read a ``Post`` marked as "public", but a ``Post`` can only be edited
 by its author. A voter that implements this logic could look like this::
@@ -368,7 +373,7 @@ with ``ROLE_SUPER_ADMIN``::
     is granted permission::
 
         // DON'T DO THIS
-        use Symfony\Component\Security\Core\Security;
+        use Symfony\Bundle\SecurityBundle\Security;
         // ...
 
         if ($this->security->isGranted('ROLE_SUPER_ADMIN')) {
@@ -381,10 +386,15 @@ with ``ROLE_SUPER_ADMIN``::
     changed or could change in the meantime. Always use the ``AccessDecisionManager``
     instead.
 
+    For the same reason, get the user from the ``$token`` argument instead of
+    calling ``Security::getUser()``. For example, when you check permissions with
+    :ref:`isGrantedForUser() <security-isgrantedforuser>`, the token passed to
+    your voter contains the given user, not the currently logged-in user.
+
 If you're using the :ref:`default services.yaml configuration <service-container-services-load-example>`,
 no extra configuration is needed. Symfony will automatically pass the
-``security.helper`` service when instantiating your voter (thanks to
-autowiring).
+``security.access.decision_manager`` service when instantiating your voter
+(thanks to autowiring).
 
 .. _voter-improve-performance:
 
@@ -641,3 +651,5 @@ must implement the :class:`Symfony\\Component\\Security\\Core\\Authorization\\Ac
                 ],
             ],
         ]);
+
+.. _`MakerBundle`: https://symfony.com/doc/current/bundles/SymfonyMakerBundle/index.html
