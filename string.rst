@@ -348,12 +348,12 @@ These methods look for some contents inside the string and replace them::
     // checks if the string contents are exactly the same as the given contents
     u('foo')->equalsTo('foo'); // true
 
-    // checks if the string content matches the given regular expression.
+    // returns the matches of the given regular expression (or an empty array)
     u('avatar-73647.png')->match('/avatar-(\d+)\.png/');
-    // result = ['avatar-73647.png', '73647', null]
+    // result = ['avatar-73647.png', '73647']
 
-    // You can pass flags for preg_match() as second argument. If PREG_PATTERN_ORDER
-    // or PREG_SET_ORDER are passed, preg_match_all() will be used.
+    // You can pass flags for preg_match() as the second argument. If
+    // PREG_PATTERN_ORDER or PREG_SET_ORDER are passed, preg_match_all() is used.
     u('206-555-0100 and 800-555-1212')->match('/\d{3}-\d{3}-\d{4}/', \PREG_PATTERN_ORDER);
     // result = [['206-555-0100', '800-555-1212']]
 
@@ -385,7 +385,7 @@ These methods look for some contents inside the string and replace them::
     // replaces all occurrences of the given regular expression
     u('(+1) 206-555-0100')->replaceMatches('/[^A-Za-z0-9]++/', ''); // '12065550100'
     // you can pass a callable as the second argument to perform advanced replacements
-    u('123')->replaceMatches('/\d/', function (string $match): string {
+    u('123')->replaceMatches('/\d/', function (array $match): string {
         return '['.$match[0].']';
     }); // result = '[1][2][3]'
 
