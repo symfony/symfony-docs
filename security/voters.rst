@@ -506,8 +506,9 @@ Every parameter of the method is optional and can be declared in any order:
   matched by its name because a string can also be a subject, so type it as
   ``string`` or leave it untyped;
 * the remaining parameter, if any, receives the subject. A parameter typed
-  with ``UserInterface`` or your user class is the subject too, not the
-  current user: get the current user from the token.
+  with ``UserInterface`` or your user class is the subject too (e.g. the user
+  to edit), not the user whose access is checked: get that one with
+  ``$token->getUser()``.
 
 On a class, the attribute turns its ``__invoke()`` method into a voter::
 
