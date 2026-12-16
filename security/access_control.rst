@@ -107,8 +107,9 @@ Take the following ``access_control`` entries as an example:
                     <ip>%env(TRUSTED_IPS)%</ip>
                 </rule>
 
-                <!-- for custom matching needs, use a request matcher service
-                     (you can't configure this option in XML; use YAML or PHP instead) -->
+                <!-- for custom matching needs, use a request matcher service -->
+                <rule role="ROLE_USER"
+                    request-matcher="App\Security\RequestMatcher\MyRequestMatcher"/>
 
                 <!-- require ROLE_ADMIN for the 'admin' route; these two entries are
                      equivalent because 'route' is a shortcut for the '_route' attribute -->
