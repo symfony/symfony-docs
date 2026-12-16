@@ -1371,8 +1371,16 @@ Autocompleting YAML Configuration
     The ``config/schema.json`` file was introduced in Symfony 8.2.
 
 The ``config/schema.json`` file is only generated when the ``symfony/yaml``
-package is installed. Editors don't detect this file automatically, so you have
-to tell them which YAML files it applies to:
+package is installed and the application defines some configuration in YAML
+files (e.g. in ``config/packages/``).
+
+.. versionadded:: 8.3
+
+    Not generating ``config/schema.json`` in applications without YAML
+    configuration files was introduced in Symfony 8.3.
+
+Editors don't detect this file automatically, so you have to tell them which
+YAML files it applies to:
 
 * **Visual Studio Code**, **Neovim** and any other editor that uses
   `yaml-language-server`_: add a comment at the top of each YAML file:
