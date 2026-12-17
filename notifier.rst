@@ -348,6 +348,8 @@ Service
                                          **DSN**: ``googlechat://ACCESS_KEY:ACCESS_TOKEN@default/SPACE?thread_key=THREAD_KEY``
 `Instagram`_                             **Install**: ``composer require symfony/instagram-notifier`` \
                                          **DSN**: ``instagram://ACCESS_TOKEN@default?user_id=USER_ID&api_version=API_VERSION``
+`Jira`_                                  **Install**: ``composer require symfony/jira-notifier`` \
+                                         **DSN**: ``jira://EMAIL:TOKEN@default?cloud_id=CLOUD_ID``
 `LINE Bot`_                              **Install**: ``composer require symfony/line-bot-notifier`` \
                                          **DSN**: ``linebot://TOKEN@default?receiver=RECEIVER``
 `LINE Notify`_                           **Install**: ``composer require symfony/line-notify-notifier`` \
@@ -395,6 +397,10 @@ Service
     The ``LineBotOptions`` class of the LINE Bot bridge, which sets the
     recipient of each message instead of the ``receiver`` of the DSN, was
     introduced in Symfony 8.2.
+
+.. versionadded:: 8.3
+
+    The ``Jira`` integration was introduced in Symfony 8.3.
 
 .. deprecated:: 8.2
 
@@ -1349,6 +1355,7 @@ is dispatched. Listeners receive a
 .. _`Instagram`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/Instagram/README.md
 .. _`Iqsms`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/Iqsms/README.md
 .. _`iSendPro`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/Isendpro/README.md
+.. _`Jira`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/Jira/README.md
 .. _`JoliNotif`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/JoliNotif/README.md
 .. _`KazInfoTeh`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/KazInfoTeh/README.md
 .. _`LINE Bot`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/LineBot/README.md
