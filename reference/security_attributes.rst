@@ -146,14 +146,16 @@ Grants access when the user logged in less than two hours ago, unless they
 were logged in with a :doc:`remember me cookie </security/remember_me>`. The
 ``recent_authentication_lifetime`` option changes this duration. Use it for
 sensitive actions that users shouldn't perform long after they proved who they
-are (e.g. deleting their account or paying). When it's denied, you can
+are (e.g. changing their password, deleting their account or paying). When it's
+denied, you can
 :ref:`ask users to authenticate again <security-re-authentication>`::
 
     // src/Controller/AccountController.php
     // ...
 
+    // users must have logged in less than two hours ago
     #[IsGranted('IS_AUTHENTICATED_RECENTLY')]
-    public function deleteAccount(): Response
+    public function changePassword(): Response
     {
         // ...
     }
@@ -167,18 +169,6 @@ are (e.g. deleting their account or paying). When it's denied, you can
 
     The ``IS_AUTHENTICATED_RECENTLY`` attribute was introduced in Symfony 8.2.
 
-.. _reference-security-attributes-is-authenticated-remembered:
-
-``IS_AUTHENTICATED_REMEMBERED``
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-**Voter**: :class:`Symfony\\Component\\Security\\Core\\Authorization\\Voter\\AuthenticatedVoter`
-
-Grants access when the user is logged in, including with a
-:doc:`remember me cookie </security/remember_me>`. It grants access to the
-same users as `IS_AUTHENTICATED`_; its name makes clear, next to
-`IS_AUTHENTICATED_FULLY`_, that remembered users are accepted.
-
 .. _reference-security-attributes-is-authenticated-very-recently:
 
 ``IS_AUTHENTICATED_VERY_RECENTLY``
@@ -190,12 +180,34 @@ Works like `IS_AUTHENTICATED_RECENTLY`_, but grants access only for five
 minutes after the user logged in. The ``very_recent_authentication_lifetime``
 option changes this duration. Use it for the most critical actions (e.g.
 changing the two-factor authentication settings): users usually have to
-authenticate again right before performing them.
+authenticate again right before performing them::
+
+    // src/Controller/AccountController.php
+    // ...
+
+    // users must have logged in less than five minutes ago
+    #[IsGranted('IS_AUTHENTICATED_VERY_RECENTLY')]
+    public function twoFactorSettings(): Response
+    {
+        // ...
+    }
 
 .. versionadded:: 8.2
 
     The ``IS_AUTHENTICATED_VERY_RECENTLY`` attribute was introduced in
     Symfony 8.2.
+
+.. _reference-security-attributes-is-authenticated-remembered:
+
+``IS_AUTHENTICATED_REMEMBERED``
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**Voter**: :class:`Symfony\\Component\\Security\\Core\\Authorization\\Voter\\AuthenticatedVoter`
+
+Grants access when the user is logged in, including with a
+:doc:`remember me cookie </security/remember_me>`. It grants access to the
+same users as `IS_AUTHENTICATED`_; its name makes clear, next to
+`IS_AUTHENTICATED_FULLY`_, that remembered users are accepted.
 
 .. _reference-security-attributes-is-impersonator:
 
