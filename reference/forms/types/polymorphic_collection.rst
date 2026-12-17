@@ -117,6 +117,17 @@ form theme blocks that customize collection entries (e.g.
 collection itself uses the ``polymorphic_collection`` block prefix instead of
 ``collection``.
 
+Entries and prototypes also include the ``polymorphic_collection_entry`` block
+prefix, plus one ``<prefix>_entry`` block prefix for each custom type that
+extends ``PolymorphicCollectionType`` and for the ``block_prefix`` option of
+the collection. Read more about
+:ref:`customizing the entries of a collection type <form-customization-collection-entries>`.
+
+.. versionadded:: 8.3
+
+    The ``<prefix>_entry`` block prefixes of polymorphic collection entries
+    were introduced in Symfony 8.3.
+
 When `allow_add`_ and `prototype`_ are enabled, the collection builds one
 prototype per entry type instead of a single one. The ``prototypes`` view
 variable holds them, indexed by entry name:
