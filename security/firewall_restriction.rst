@@ -65,6 +65,14 @@ activated if the path starts (due to the ``^`` regex character) with ``/admin``.
 the path does not match this pattern, the firewall will not be activated and the next
 firewalls will have the opportunity to be matched for this request.
 
+.. deprecated:: 8.3
+
+    Using route placeholders such as ``{_locale}`` in the ``pattern`` or
+    ``host`` options was deprecated in Symfony 8.3. Placeholders are not
+    replaced in these regular expressions, so ``pattern: ^/{_locale}/admin``
+    only matches paths that contain ``{_locale}`` literally. Use a regular
+    expression that covers every value instead (e.g. ``^/[^/]+/admin``).
+
 Restricting by Host
 ~~~~~~~~~~~~~~~~~~~
 
