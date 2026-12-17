@@ -38,9 +38,7 @@ role and abstains on the other attributes.
 Use roles to give permissions to groups of users (e.g. ``ROLE_ADMIN`` or
 ``ROLE_EDITOR``). Users have the roles returned by the ``getRoles()`` method of
 the user class, plus the ones they inherit from the
-:ref:`role hierarchy <security-role-hierarchy>`. When the permission depends on
-the object being accessed (e.g. only the author of a post can edit it), write a
-:doc:`voter </security/voters>` instead::
+:ref:`role hierarchy <security-role-hierarchy>`::
 
     // src/Controller/AdminController.php
     // ...
@@ -50,6 +48,14 @@ the object being accessed (e.g. only the author of a post can edit it), write a
     {
         // ...
     }
+
+.. warning::
+
+    The voter ignores the subject: it grants
+    ``isGranted('ROLE_EDITOR', $post)`` to every editor, whatever the post.
+    When the permission depends on the object being accessed (e.g. only the
+    author of a post can edit it), write a :doc:`voter </security/voters>`
+    instead.
 
 .. _reference-security-attributes-role-allowed-to-switch:
 
@@ -93,7 +99,7 @@ logged-in user can access a resource, regardless of their roles:
 .. code-block:: html+twig
 
     {% if is_granted('IS_AUTHENTICATED') %}
-        <a href="{{ path('app_logout') }}">Log out</a>
+        <a href="{{ logout_path() }}">Log out</a>
     {% else %}
         <a href="{{ path('app_login') }}">Log in</a>
     {% endif %}
@@ -106,20 +112,20 @@ logged-in user can access a resource, regardless of their roles:
 **Voter**: :class:`Symfony\\Component\\Security\\Core\\Authorization\\Voter\\AuthenticatedVoter`
 
 Grants access when the user is logged in, unless they were logged in with a
-:doc:`remember me cookie </security/remember_me>`. Use it to protect sensitive
-actions (e.g. changing the password or the email address) from someone else
-using the computer of a remembered user. When a remembered user is denied
-access, Symfony asks them to log in (e.g. redirects them to the login form)
-instead of returning a 403 error. Users keep this attribute for the whole
-session; to require that they logged in a short time ago, use
+:doc:`remember me cookie </security/remember_me>`. Use it to keep someone else
+using the computer of a remembered user away from personal data (e.g. the order
+history or the saved addresses). When a remembered user is denied access,
+Symfony asks them to log in (e.g. redirects them to the login form) instead of
+returning a 403 error. Users keep this attribute for the whole session; for
+sensitive actions such as changing the password, require a recent login with
 `IS_AUTHENTICATED_RECENTLY`_::
 
     // src/Controller/AccountController.php
     // ...
 
-    // remembered users must log in again to change their password
+    // remembered users must log in again to see their orders
     #[IsGranted('IS_AUTHENTICATED_FULLY')]
-    public function changePassword(): Response
+    public function orders(): Response
     {
         // ...
     }
@@ -224,8 +230,11 @@ themselves may perform::
 **Voter**: :class:`Symfony\\Component\\Security\\Core\\Authorization\\Voter\\AuthenticatedVoter`
 
 Grants access only when the user was logged in with a
-:doc:`remember me cookie </security/remember_me>`. Use it to show content to
-remembered users only, such as a way to log in with another account:
+:doc:`remember me cookie </security/remember_me>`. Unlike
+`IS_AUTHENTICATED_REMEMBERED`_, it denies access to users who logged in another
+way (e.g. with the login form), even when they checked the remember me
+checkbox. Use it to show content to remembered users only, such as a way to log
+in with another account:
 
 .. code-block:: html+twig
 
@@ -250,8 +259,10 @@ Symfony only applies the first rule that matches the request. With a
 :ref:`lazy firewall <reference-security-lazy>`, checking this attribute doesn't
 load the user from the session.
 
-This attribute only grants access when it's the only attribute checked: the
-voter ignores it when other attributes are checked at the same time.
+.. warning::
+
+    This attribute only grants access when it's the only attribute checked:
+    the voter ignores it when other attributes are checked at the same time.
 
 .. seealso::
 
