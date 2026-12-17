@@ -582,6 +582,8 @@ Service
                  **DSN**: ``engagespot://API_KEY@default?campaign_name=CAMPAIGN_NAME``
 `Expo`_          **Install**: ``composer require symfony/expo-notifier`` \
                  **DSN**: ``expo://TOKEN@default``
+`Gotify`_        **Install**: ``composer require symfony/gotify-notifier`` \
+                 **DSN**: ``gotify://TOKEN@HOST``
 `Novu`_          **Install**: ``composer require symfony/novu-notifier`` \
                  **DSN**: ``novu://API_KEY@default``
 `Ntfy`_          **Install**: ``composer require symfony/ntfy-notifier`` \
@@ -595,6 +597,10 @@ Service
 `Pushy`_         **Install**: ``composer require symfony/pushy-notifier`` \
                  **DSN**: ``pushy://API_KEY@default``
 ===============  =======================================================================================
+
+.. versionadded:: 8.3
+
+    The ``Gotify`` integration was introduced in Symfony 8.3.
 
 To enable a texter, add the correct DSN in your ``.env`` file and
 configure the ``texter_transports``:
@@ -1351,6 +1357,7 @@ is dispatched. Listeners receive a
 .. _`GatewayApi`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/GatewayApi/README.md
 .. _`GoIP`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/GoIP/README.md
 .. _`GoogleChat`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/GoogleChat/README.md
+.. _`Gotify`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/Gotify/README.md
 .. _`Infobip`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/Infobip/README.md
 .. _`Instagram`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/Instagram/README.md
 .. _`Iqsms`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/Iqsms/README.md
