@@ -326,6 +326,15 @@ The form name comes from your form type class name in snake_case (``UserType`` i
     block lookup for each field. Alternatively, inspect the rendered HTML: the field's
     ``id`` attribute (e.g., ``user_email``) gives you the form and field names.
 
+    To see how each part of a field (``row``, ``label``, ``widget``, etc.) was
+    rendered, select the field in the Form panel and open its "Theme" tab. For
+    each part, it shows the block names that Symfony looked for, the block it
+    rendered and the template that defines that block.
+
+    .. versionadded:: 8.3
+
+        The "Theme" tab of the form profiler was introduced in Symfony 8.3.
+
 **Overriding the field name in blocks:**
 
 Use the ``block_name`` option to change the field name used in the block::
