@@ -40,6 +40,15 @@ Regular expressions can match any part of the value. For example, ``route: login
 also matches a route called ``admin_login_as``. Add the ``^`` and ``$`` anchors
 to match the whole value (e.g. ``route: ^login$``).
 
+.. deprecated:: 8.3
+
+    Using route placeholders such as ``{_locale}`` in the ``path`` or ``host``
+    options was deprecated in Symfony 8.3. These options are regular
+    expressions, not route paths: placeholders are not replaced, so a rule
+    like ``path: ^/{_locale}/admin`` only matches URLs that contain
+    ``{_locale}`` literally. Use a regular expression that covers every value
+    instead (e.g. ``path: ^/[^/]+/admin`` or ``host: [^.]+\.example\.com``).
+
 Take the following ``access_control`` entries as an example:
 
 .. configuration-block::
