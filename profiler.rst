@@ -35,6 +35,18 @@ Symfony Profiler, which will look like this:
     in the ``X-Debug-Token-Link`` HTTP response header. Browse the ``/_profiler``
     URL to see all profiles.
 
+To find requests that use any of several HTTP methods, select them in the
+``Method`` filter of the profiler search form. For example, select ``POST`` and
+``PUT`` to see requests that used either method.
+
+You can share the same search using ``/_profiler/search?method=POST,PUT``.
+The profiler also accepts ``method[]=POST&method[]=PUT``.
+
+.. versionadded:: 8.3
+
+    Support for filtering profiles by multiple HTTP methods was introduced
+    in Symfony 8.3.
+
 .. note::
 
     To limit the storage used by profiles on disk, they are probabilistically
