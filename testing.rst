@@ -363,12 +363,32 @@ concrete one::
 No further configuration is required, as the test service container is a special one
 that allows you to interact with private services and aliases.
 
+If a bundle uses the repository in its ``boot()`` method, replacing it after
+``bootKernel()`` returns is too late. Pass a closure to ``bootKernel()`` to set
+the mock as soon as the test container is ready, before any bundle boots::
+
+    use App\Contracts\Repository\NewsRepositoryInterface;
+    use Symfony\Component\DependencyInjection\ContainerInterface;
+
+    // inside your test method
+    $mock = $this->createMock(NewsRepositoryInterface::class);
+    $configure = static function (ContainerInterface $container) use ($mock): void {
+        $container->set(NewsRepositoryInterface::class, $mock);
+    };
+
+    static::bootKernel(['configure_container' => $configure]);
+
+.. versionadded:: 8.3
+
+    Support for the ``configure_container`` option in
+    ``KernelTestCase::bootKernel()`` was introduced in Symfony 8.3.
+
 .. warning::
 
     :ref:`Application tests <functional-tests>` reboot the kernel before every
     request except the first one, so the services set this way are only used
     in the first request. Use the ``configure_container`` option of
-    ``createClient()`` to set them again after each reboot, as explained in
+    ``createClient()`` to set them again on each reboot, as explained in
     :ref:`Multiple Requests in One Test <testing-multiple-requests-in-one-test>`.
 
 To freeze or change the current time in your tests, use the
@@ -767,8 +787,8 @@ again. This also applies to the requests made by client methods such as
 ``clickLink()``, ``submitForm()`` and ``followRedirect()``.
 
 To keep the replaced services, pass a closure in the ``configure_container``
-option of ``createClient()``. The client calls it right away and again after
-each reboot, until the end of the test::
+option of ``createClient()``. The client calls it before bundles boot, both
+when creating the client and on each subsequent kernel reboot::
 
     use Psr\Clock\ClockInterface;
     use Symfony\Component\Clock\MockClock;
@@ -784,7 +804,7 @@ each reboot, until the end of the test::
     $client->request('GET', '/invoices/2024-0001');
     $this->assertSelectorTextContains('#status', 'Pending');
 
-    // the closure sets the same $clock object after every reboot, so the
+    // the closure sets the same $clock object on every reboot, so the
     // changes made to that object apply to the next requests
     $clock->modify('+2 months');
 
@@ -793,7 +813,13 @@ each reboot, until the end of the test::
 
 .. versionadded:: 8.2
 
-    The ``configure_container`` option was introduced in Symfony 8.2.
+    The ``configure_container`` option of ``createClient()`` was introduced in
+    Symfony 8.2.
+
+.. versionadded:: 8.3
+
+    Running the ``configure_container`` closure before bundles boot was
+    introduced in Symfony 8.3.
 
 .. _testing-multiple-clients:
 
