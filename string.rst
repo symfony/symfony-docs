@@ -180,16 +180,17 @@ characters::
 
     // some symbols require double the width of others to represent them when using
     // a monospaced font (e.g. in a console). This method returns the total width
-    // needed to represent the entire word
+    // needed to represent the entire word (ByteString also returns the width of
+    // the characters, not the bytes, when the string is valid UTF-8)
     $word = 'नमस्ते';
-    new ByteString($word)->width();      // 18
+    new ByteString($word)->width();      // 4
     new CodePointString($word)->width(); // 4
     new UnicodeString($word)->width();   // 4
     // if the text contains multiple lines, it returns the max width of all lines
-    $text = "<<<END
-    This is a
-    multiline text
-    END";
+    $text = <<<END
+        This is a
+        multiline text
+        END;
     u($text)->width(); // 14
 
     // only returns TRUE if the string is exactly an empty string (not even whitespace)
