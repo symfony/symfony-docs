@@ -693,6 +693,24 @@ method::
         'maxStringLength' => 160,
     ]);
 
+To share display options across HTML dumpers, call
+:method:`Symfony\\Component\\VarDumper\\Dumper\\HtmlDumper::setDefaultDisplayOptions`
+before creating them::
+
+    use Symfony\Component\VarDumper\Dumper\HtmlDumper;
+
+    HtmlDumper::setDefaultDisplayOptions(['maxDepth' => 2]);
+
+    $dumper = new HtmlDumper();
+    $dumper->setDisplayOptions(['maxDepth' => 1]);
+
+Changing the defaults does not affect existing dumpers. Options set with
+``setDisplayOptions()`` take precedence for that instance.
+
+.. versionadded:: 8.3
+
+    The ``setDefaultDisplayOptions()`` method was introduced in Symfony 8.3.
+
 The output format of a dumper can be fine tuned by the two flags
 ``DUMP_STRING_LENGTH`` and ``DUMP_LIGHT_ARRAY`` which are passed as a bitmap
 in the third constructor argument. They can also be set via environment
