@@ -442,12 +442,17 @@ are some examples of Twig block names for the postal address type:
 
 ``postal_address_row``
     The full form type block.
-``postal_address_addressLine1_help``
+``_order_address_addressLine1_help``
     The help message block below the first address line.
-``postal_address_state_widget``
+``_order_address_state_widget``
     The text input widget for the State field.
-``postal_address_zipCode_label``
+``_order_address_zipCode_label``
     The label block of the ZIP Code field.
+
+The blocks of the nested fields don't use the ``postal_address`` prefix. Their
+names start with an underscore, followed by the name of the form (``order``,
+which is defined in ``OrderType``), the name of the field that uses the postal
+address type (``address``) and the name of the nested field.
 
 .. warning::
 
