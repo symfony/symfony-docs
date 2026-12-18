@@ -74,6 +74,29 @@ the second argument is not provided, ``true`` is assumed.
 
     The regex defaults to ``/^y/i``.
 
+When using :ref:`SymfonyStyle <symfony-style-questions>`, the prompt shows the
+``yes`` and ``no`` labels. To display them in another language, pass the
+affirmative and negative labels as the fourth and fifth arguments::
+
+    use Symfony\Component\Console\Question\ConfirmationQuestion;
+    use Symfony\Component\Console\Style\SymfonyStyle;
+
+    // ...
+    $io = new SymfonyStyle($input, $output);
+    // the third argument is the answer regex (null means using the default one)
+    $question = new ConfirmationQuestion('Continuer ?', false, null, 'oui', 'non');
+    // displays: Continuer ? (oui/non) [non]
+    $confirmed = $io->askQuestion($question);
+
+When you define a custom affirmative label and don't pass a regex, the question
+accepts the full label (``oui``), ``y`` and ``yes`` as affirmative answers,
+ignoring case. To accept other answers (e.g. ``o``), pass your own regex as the
+third argument (e.g. ``/^(o|oui|y|yes)$/i``).
+
+.. versionadded:: 8.3
+
+    The custom labels of ``ConfirmationQuestion`` were introduced in Symfony 8.3.
+
 .. note::
 
     By default, the question helper uses the error output (``stderr``) as
