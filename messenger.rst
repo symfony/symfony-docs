@@ -856,6 +856,56 @@ option (shortcut ``-eq``):
     The ``--exclude-receivers`` option can only be used together with ``--all``.
     Also, you cannot exclude all receivers.
 
+Sometimes your application sends messages to a transport that only another
+application must consume. Set the ``consumable`` option of that transport to
+``false`` so your workers don't consume those messages by accident:
+
+.. configuration-block::
+
+    .. code-block:: yaml
+
+        # config/packages/messenger.yaml
+        framework:
+            messenger:
+                transports:
+                    # the billing application consumes this transport
+                    billing:
+                        dsn: '%env(BILLING_TRANSPORT_DSN)%'
+                        consumable: false
+
+    .. code-block:: php
+
+        // config/packages/messenger.php
+        namespace Symfony\Component\DependencyInjection\Loader\Configurator;
+
+        return App::config([
+            'framework' => [
+                'messenger' => [
+                    'transports' => [
+                        // the billing application consumes this transport
+                        'billing' => [
+                            'dsn' => env('BILLING_TRANSPORT_DSN'),
+                            'consumable' => false,
+                        ],
+                    ],
+                ],
+            ],
+        ]);
+
+The ``messenger:consume`` command ignores these transports when using the
+``--all`` option or a regular expression, and doesn't include them in the list
+of transports that it shows when you don't pass any name. You can still consume
+them by passing their exact names:
+
+.. code-block:: terminal
+
+    # this consumes the "billing" transport even if its "consumable" option is false
+    $ php bin/console messenger:consume async billing
+
+.. versionadded:: 8.3
+
+    The ``consumable`` transport option was introduced in Symfony 8.3.
+
 Messages that take a long time to process may be redelivered prematurely because
 some transports assume that an unacknowledged message is lost. To prevent this
 issue, use the ``--keepalive`` command option to specify an interval (in seconds;
