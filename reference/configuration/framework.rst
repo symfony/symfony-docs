@@ -3519,6 +3519,21 @@ in routing), a DSN and optional configuration:
                         delay: 1000
                         multiplier: 2
 
+consumable
+""""""""""
+
+**type**: ``boolean`` **default**: ``true``
+
+Set this option to ``false`` if another application consumes messages from this
+transport. The :ref:`messenger:consume command <messenger-worker>` skips it
+when using ``--all``, matching receiver names with a regular expression or
+prompting you to select a receiver. You can still consume messages from the
+transport by passing its name explicitly.
+
+.. versionadded:: 8.3
+
+    The ``consumable`` option was introduced in Symfony 8.3.
+
 dsn
 """
 
