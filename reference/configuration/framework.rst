@@ -3596,6 +3596,20 @@ about :ref:`prioritized transports <messenger-prioritized-transports>`.
 
     The ``priority`` option was introduced in Symfony 8.2.
 
+consumable
+""""""""""
+
+**type**: ``boolean`` **default**: ``true``
+
+Whether the ``messenger:consume`` command consumes this transport when you don't
+pass its name (e.g. when using the ``--all`` option or a regular expression as
+the receiver's name). Set it to ``false`` when another application consumes this
+transport. Read more about :ref:`consuming messages <messenger-worker>`.
+
+.. versionadded:: 8.3
+
+    The ``consumable`` option was introduced in Symfony 8.3.
+
 retry_strategy
 """"""""""""""
 
