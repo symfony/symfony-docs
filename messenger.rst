@@ -914,6 +914,19 @@ Doctrine.
 
     The ``--fetch-size`` option was introduced in Symfony 8.1.
 
+When a worker stops gracefully, it releases the messages that it fetched but
+didn't start handling, so other workers can handle them right away. For example,
+if a worker fetches eight messages and stops after handling two, other workers
+can handle the remaining six messages without waiting for the
+``redeliver_timeout`` of the Doctrine transport. Only the Doctrine transport
+supports this feature. To support it in a custom transport, make its receiver
+implement :class:`Symfony\\Component\\Messenger\\Transport\\Receiver\\ReleasableReceiverInterface`.
+
+.. versionadded:: 8.3
+
+    The release of fetched messages when a worker stops was introduced in
+    Symfony 8.3.
+
 .. tip::
 
     In a development environment and if you're using the Symfony CLI tool,
