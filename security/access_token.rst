@@ -2089,9 +2089,9 @@ scopes between parentheses, separated by spaces::
     }
 
 The same attribute works in
-:ref:`access control rules <security-authorization-access-control>`. When a
-rule lists several attributes in its ``roles`` option, any of them grants
-access:
+:ref:`access control rules <security-authorization-access-control>`. To
+require any of several scopes, check them in an
+:ref:`allow_if expression <security-allow-if>`:
 
 .. configuration-block::
 
@@ -2103,7 +2103,7 @@ access:
             access_control:
                 # the token must have been granted either of these scopes
                 - path: ^/api/profile
-                  roles: ['OAUTH2_SCOPE(profile:read)', 'OAUTH2_SCOPE(admin)']
+                  allow_if: "is_granted('OAUTH2_SCOPE(profile:read)') or is_granted('OAUTH2_SCOPE(admin)')"
 
     .. code-block:: php
 
@@ -2117,10 +2117,7 @@ access:
                     // the token must have been granted either of these scopes
                     [
                         'path' => '^/api/profile',
-                        'roles' => [
-                            'OAUTH2_SCOPE(profile:read)',
-                            'OAUTH2_SCOPE(admin)',
-                        ],
+                        'allow_if' => "is_granted('OAUTH2_SCOPE(profile:read)') or is_granted('OAUTH2_SCOPE(admin)')",
                     ],
                 ],
             ],
