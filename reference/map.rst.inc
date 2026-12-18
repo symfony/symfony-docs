@@ -40,5 +40,6 @@ Others
 * :doc:`/reference/dic_tags`
 * :doc:`Symfony Attributes Overview </reference/attributes>`
 * :doc:`/reference/events`
+* :doc:`/reference/security_attributes`
 
 .. _`Doctrine Migrations`: https://symfony.com/bundles/DoctrineMigrationsBundle/current/index.html#configuration
