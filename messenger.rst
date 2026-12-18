@@ -856,6 +856,56 @@ option (shortcut ``-eq``):
     The ``--exclude-receivers`` option can only be used together with ``--all``.
     Also, you cannot exclude all receivers.
 
+If your application only sends messages to a transport that another application
+consumes, set the ``consumable`` option of that transport to ``false``. This
+prevents your workers from taking the messages meant for the other application:
+
+.. configuration-block::
+
+    .. code-block:: yaml
+
+        # config/packages/messenger.yaml
+        framework:
+            messenger:
+                transports:
+                    # the billing application consumes this transport
+                    billing:
+                        dsn: '%env(BILLING_TRANSPORT_DSN)%'
+                        consumable: false
+
+    .. code-block:: php
+
+        // config/packages/messenger.php
+        namespace Symfony\Component\DependencyInjection\Loader\Configurator;
+
+        return App::config([
+            'framework' => [
+                'messenger' => [
+                    'transports' => [
+                        // the billing application consumes this transport
+                        'billing' => [
+                            'dsn' => env('BILLING_TRANSPORT_DSN'),
+                            'consumable' => false,
+                        ],
+                    ],
+                ],
+            ],
+        ]);
+
+The ``messenger:consume`` command leaves non-consumable transports out of the
+``--all`` option, out of regular expressions and out of the list of transports
+it asks you to choose from. To consume them anyway, pass their exact names to
+the command, alone or together with other transports:
+
+.. code-block:: terminal
+
+    # consumes "async" and the non-consumable "billing" transport
+    $ php bin/console messenger:consume async billing
+
+.. versionadded:: 8.3
+
+    The ``consumable`` transport option was introduced in Symfony 8.3.
+
 Messages that take a long time to process may be redelivered prematurely because
 some transports assume that an unacknowledged message is lost. To prevent this
 issue, use the ``--keepalive`` command option to specify an interval (in seconds;
