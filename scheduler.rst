@@ -636,7 +636,7 @@ In your handler, you can check a condition and, if it's met, access the
 
         public function removeCleanUpMessage()
         {
-            $this->getSchedule()->getSchedule()->remove($this->removeOldReports);
+            $this->getSchedule()->remove($this->removeOldReports);
         }
     }
 
@@ -727,7 +727,7 @@ being transferred and processed by its handler::
                     // can directly target the RecurringMessage being processed
                     $schedule->removeById($messageContext->id);
 
-                    // allows calling ShouldCancel() to avoid handling the message
+                    // allows calling shouldCancel() to avoid handling the message
                     $event->shouldCancel(true);
                 })
                 ->after(function(PostRunEvent $event) {
