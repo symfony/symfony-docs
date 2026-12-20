@@ -585,6 +585,14 @@ if you want to map a nested array of specific DTOs::
         ) {}
     }
 
+.. warning::
+
+    When using ``#[MapRequestPayload]`` or ``#[MapQueryString]``, Symfony can
+    instantiate any class used as a type in your DTO, including nested DTOs, with
+    constructor arguments that come from the request. Only use classes that hold
+    data, never classes that access server resources (e.g. classes that open
+    files or run commands).
+
 .. versionadded:: 6.3
 
     The :class:`Symfony\\Component\\HttpKernel\\Attribute\\MapRequestPayload` attribute
