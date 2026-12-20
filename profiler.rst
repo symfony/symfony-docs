@@ -40,6 +40,18 @@ Symfony Profiler, which will look like this:
     To limit the storage used by profiles on disk, they are probabilistically
     removed after 2 days.
 
+Filtering Profiles by HTTP Method
+---------------------------------
+
+To compare how the application handles different HTTP methods, open the web
+profiler at ``/_profiler`` and use the **Method** filter. For example, select
+``GET`` and ``POST`` to see profiles for either method in one search. Clear the
+selection to search without filtering by method.
+
+.. versionadded:: 8.3
+
+    Selecting multiple HTTP methods was introduced in Symfony 8.3.
+
 Accessing Profiling Data Programmatically
 -----------------------------------------
 
