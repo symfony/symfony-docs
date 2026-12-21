@@ -1,0 +1,5 @@
+---------------------------------------------------------------------------
+
+by andreyserdjuk at 2026-12-18T18:13:07Z
+
+The "Code Blocks" failure is unrelated to this PR: the job clones the `8.3` branch of [symfony-tools/symfony-application](https://github.com/symfony-tools/symfony-application), which doesn't exist yet (`fatal: Remote branch 8.3 not found in upstream origin`). The other open PRs against `8.3` fail the same way (#23713, #23712, #23707). DOCtor-RST and the docs build pass.
