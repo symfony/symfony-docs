@@ -209,7 +209,7 @@ package:
                         # this package uses its own manifest (the default file is ignored)
                         json_manifest_path: "%kernel.project_dir%/public/build/a_different_manifest.json"
                         # Throws an exception when an asset is not found in the manifest
-                        strict_mode: %kernel.debug%
+                        strict_mode: '%kernel.debug%'
                     bar_package:
                         # this package uses the global manifest (the default file is used)
                         base_path: '/images'
@@ -259,7 +259,7 @@ package:
                 // this package uses its own manifest (the default file is ignored)
                 ->jsonManifestPath('%kernel.project_dir%/public/build/a_different_manifest.json')
                 // Throws an exception when an asset is not found in the manifest
-                ->setStrictMode('%kernel.debug%');
+                ->strictMode('%kernel.debug%');
 
             $framework->assets()->package('bar_package')
                 // this package uses the global manifest (the default file is used)
