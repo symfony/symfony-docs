@@ -4524,7 +4524,7 @@ Learn more
     /messenger/*
 
 .. _`blog posts about command buses`: https://matthiasnoback.nl/tags/command-bus/
-.. _`SimpleBus project`: https://docs.simplebus.io/en/latest/
+.. _`SimpleBus project`: https://github.com/SimpleBus/message-bus
 .. _`Enqueue's transport`: https://github.com/sroze/messenger-enqueue-transport
 .. _`streams`: https://redis.io/topics/streams-intro
 .. _`Supervisor docs`: http://supervisord.org/
