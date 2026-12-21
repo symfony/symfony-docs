@@ -1740,4 +1740,4 @@ When using the ``FrameworkBundle``, two more options are predefined:
 So your custom commands can use them too out-of-the-box.
 
 .. _`docopt standard`: http://docopt.org/
-.. _`property hooks`: https://php.net/language.oop5.property-hooks.php
+.. _`property hooks`: https://php.net/manual/language.oop5.property-hooks
