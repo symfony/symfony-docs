@@ -1214,48 +1214,45 @@ Prioritized Messages
 
 .. versionadded:: 8.1
 
-    Support for prioritizing messages was introduced in Symfony 8.1.
+    The ``AmqpPriorityStamp`` was introduced in Symfony 8.1.
 
 By default, Messenger uses first-in, first-out ordering, so messages are
 received in the same order they were sent, except for delayed messages.
 
 :ref:`Prioritized transports <messenger-prioritized-transports>` provide basic
-priority support, but only across different message types. When using
+priority support, but only across different message types. When using the
 :ref:`AMQP <messenger-amqp-transport>` or :ref:`Beanstalkd <messenger-beanstalkd-transport>`
-transports, you can prioritize messages of the same type using the :ref:`stamp <messenger-envelopes-stamps>`
-called ``PriorityStamp``::
+transports, you can prioritize messages of the same type using a
+:ref:`stamp <messenger-envelopes-stamps>` specific to each transport.
 
+When using the **AMQP** transport, add the
+:class:`Symfony\\Component\\Messenger\\Bridge\\Amqp\\Transport\\AmqpPriorityStamp`::
+
+    use Symfony\Component\Messenger\Bridge\Amqp\Transport\AmqpPriorityStamp;
     use Symfony\Component\Messenger\Envelope;
-    use Symfony\Component\Messenger\Stamp\PriorityStamp;
 
     $bus->dispatch(
-        (new Envelope($message))->with(new PriorityStamp(255))
+        // priorities range from 0 (lowest) to 255 (highest)
+        (new Envelope($message))->with(new AmqpPriorityStamp(255))
     );
 
-.. tip::
+``AmqpPriorityStamp`` can be combined with ``DelayStamp``. When the delay
+expires, the message is delivered before any lower-priority messages already in
+the queue::
 
-    Supported priorities range from ``0`` (lowest) to ``255`` (highest).
-
-``PriorityStamp`` can be combined with ``DelayStamp``. When the delay expires,
-the message is delivered before any lower-priority messages already in the queue::
-
+    use Symfony\Component\Messenger\Bridge\Amqp\Transport\AmqpPriorityStamp;
     use Symfony\Component\Messenger\Envelope;
     use Symfony\Component\Messenger\Stamp\DelayStamp;
-    use Symfony\Component\Messenger\Stamp\PriorityStamp;
 
     $bus->dispatch(
         (new Envelope($message))->with(
-            new PriorityStamp(255),
+            new AmqpPriorityStamp(255),
             new DelayStamp(5000)
         )
     );
 
-When using the **Beanstalkd** transport, no additional configuration is
-required. Beanstalkd uses a reversed priority scale internally (``0`` = highest,
-``2^32 - 1`` = lowest), but Messenger handles the conversion automatically.
-
-When using the **AMQP** transport, priority queues must be explicitly enabled in
-the configuration:
+Priority queues must be explicitly enabled in the configuration of the AMQP
+transport:
 
 .. configuration-block::
 
@@ -1302,6 +1299,10 @@ the configuration:
     RabbitMQ recommends using `no more than 10 priority levels`_. For example:
     ``255`` for high, ``127`` for medium, and ``0`` for low. More levels may
     impact performance.
+
+When using the **Beanstalkd** transport, no additional configuration is
+required. Add the ``BeanstalkdPriorityStamp`` as explained in the
+:ref:`Beanstalkd transport <messenger-beanstalkd-transport>` section.
 
 .. _messenger-limit-queues:
 
@@ -5988,9 +5989,9 @@ Here are some important envelope stamps that are shipped with the Symfony Messen
 
 * :class:`Symfony\\Component\\Messenger\\Stamp\\DelayStamp`,
   to delay handling of an asynchronous message.
-* :class:`Symfony\\Component\\Messenger\\Stamp\\PriorityStamp`,
-  to prioritize messages of the same type within a queue (only available for
-  AMQP and Beanstalkd transports).
+* :class:`Symfony\\Component\\Messenger\\Bridge\\Amqp\\Transport\\AmqpPriorityStamp` and
+  :class:`Symfony\\Component\\Messenger\\Bridge\\Beanstalkd\\Transport\\BeanstalkdPriorityStamp`,
+  to prioritize messages of the same type within a queue.
 * :class:`Symfony\\Component\\Messenger\\Stamp\\DispatchAfterCurrentBusStamp`,
   to make the message be handled after the current bus has executed. Read more
   at :ref:`messenger-transactional-messages`.
@@ -6016,7 +6017,7 @@ Here are some important envelope stamps that are shipped with the Symfony Messen
 
 .. versionadded:: 8.1
 
-    The ``PriorityStamp`` was introduced in Symfony 8.1.
+    The ``AmqpPriorityStamp`` was introduced in Symfony 8.1.
 
 .. note::
 
