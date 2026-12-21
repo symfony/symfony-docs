@@ -762,6 +762,19 @@ By default, the signature uses HMAC-SHA256 of the concatenated event name,
 event ID, and JSON body. Receiving endpoints should verify this signature
 using the shared secret to ensure webhook authenticity.
 
+.. warning::
+
+    The signature joins the event name and ID without a separator. For example,
+    the signature of the ``invoice.paid`` event with ID ``evt_123`` is also valid
+    for an ``invoice.paidevt`` event with ID ``_123`` and the same body. It
+    doesn't include a timestamp either, so anyone who gets a copy of a request
+    can send it again later.
+
+    Always send webhooks over HTTPS and include the event name, the event ID and
+    a timestamp in the payload. Receiving endpoints should use those values,
+    instead of the ones from the HTTP headers, to make sensitive decisions and
+    to reject old or duplicated requests.
+
 Custom Sending Logic
 ~~~~~~~~~~~~~~~~~~~~
 
