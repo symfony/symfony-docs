@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<guides default-code-language="php"
+    input="."
+    output="_build/output/"
+    output-format="html"
+    theme="rtd"
+>
+    <exclude>
+        <path>_build/</path>
+        <path>_images/sources</path>
+    </exclude>
+
+    <extension class="phpDocumentor\Guides\Code"/>
+
+    <extension class="SymfonyTools\DocsBuilder\GuidesExtension\DependencyInjection\SymfonyExtension"/>
+
+    <extension class="WouterJ\ReadTheDocs"/>
+</guides>
