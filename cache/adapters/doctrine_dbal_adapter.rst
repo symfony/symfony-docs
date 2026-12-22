@@ -76,6 +76,6 @@ about the benefits and limitations of this mode.
 
     The ``wal`` option of SQLite URLs was introduced in Symfony 8.3.
 
-.. _`Doctrine DBAL Connection`: https://github.com/doctrine/dbal/blob/master/src/Connection.php
+.. _`Doctrine DBAL Connection`: https://github.com/doctrine/dbal/blob/HEAD/src/Connection.php
 .. _`Doctrine DBAL URL`: https://www.doctrine-project.org/projects/doctrine-dbal/en/current/reference/configuration.html#connecting-using-a-url
 .. _`Doctrine DBAL Platforms`: https://www.doctrine-project.org/projects/doctrine-dbal/en/current/reference/platforms.html
