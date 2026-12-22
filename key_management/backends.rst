@@ -379,22 +379,30 @@ token would not fix it. Older versions only answer ``permission denied``,
 so the request is not retried.
 
 The bridge sends a non-empty AAD as Vault's `associated_data`_ parameter,
-which requires Vault 1.13 or later and an AES-GCM or ChaCha20-Poly1305 key. On
-another key type, such as RSA, and on Vault 1.11 and 1.12, the bridge throws an
+which requires Vault 1.13 or later and an AEAD key type, such as AES-GCM or
+ChaCha20-Poly1305. On another key type, such as RSA, and on Vault 1.11 and 1.12,
+the bridge throws an
 :class:`Symfony\\Component\\KeyManagement\\Exception\\UnsupportedOperationException`.
 
 .. warning::
 
     Vault 1.10 and older ignore ``associated_data`` without reporting it, so the
     bridge can't detect that the AAD is not enforced: the ciphertext decrypts
-    with any AAD. Upgrade Vault before relying on AAD.
+    with any AAD. Upgrade Vault before relying on AAD. After the upgrade, the
+    values already encrypted with an AAD only decrypt with an empty one, so
+    encrypt them again.
 
 Vault also ignores ``associated_data`` when it creates a data key. When you pass
-an AAD, ``generateDataKey()`` creates the key locally with ``random_bytes()`` and
-wraps it through the encryption endpoint.
+an AAD, ``generateDataKey()`` creates the key locally with ``random_bytes()``
+and wraps it through the encryption endpoint. This doesn't apply to the derived
+keys explained below: Vault always creates their data keys.
 
 Using Derived Keys
 ~~~~~~~~~~~~~~~~~~
+
+.. versionadded:: 8.3
+
+    The ``derived`` option was introduced in Symfony 8.3.
 
 Vault requires a ``context`` in every request that uses a key created with
 ``derived=true``. Add the ``derived`` option to the DSN to send it, or pass
@@ -408,10 +416,6 @@ The option applies to all the keys of the client. The bridge then sends the AAD
 in the ``context``, prefixed with a fixed label, instead of using
 ``associated_data``. The context is never empty, so these keys also work without
 an AAD.
-
-.. versionadded:: 8.3
-
-    The ``derived`` option was introduced in Symfony 8.3.
 
 .. note::
 
