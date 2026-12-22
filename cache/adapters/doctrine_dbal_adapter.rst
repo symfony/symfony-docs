@@ -66,6 +66,6 @@ connected to. The following database servers are known to be compatible:
     the manual page on `Doctrine DBAL Platforms`_ to see if your database server
     is compatible with the installed Doctrine DBAL version.
 
-.. _`Doctrine DBAL Connection`: https://github.com/doctrine/dbal/blob/master/src/Connection.php
+.. _`Doctrine DBAL Connection`: https://github.com/doctrine/dbal/blob/HEAD/src/Connection.php
 .. _`Doctrine DBAL URL`: https://www.doctrine-project.org/projects/doctrine-dbal/en/current/reference/configuration.html#connecting-using-a-url
 .. _`Doctrine DBAL Platforms`: https://www.doctrine-project.org/projects/doctrine-dbal/en/current/reference/platforms.html
