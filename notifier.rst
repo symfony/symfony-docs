@@ -107,6 +107,9 @@ Service
 `KazInfoTeh`_       **Install**: ``composer require symfony/kaz-info-teh-notifier`` \
                     **DSN**: ``kaz-info-teh://USERNAME:PASSWORD@default?sender=FROM`` \
                     **Webhook support**: No
+`Kudosity`_         **Install**: ``composer require symfony/kudosity-notifier`` \
+                    **DSN**: ``kudosity://API_KEY@default?from=FROM`` \
+                    **Webhook support**: No
 `LightSms`_         **Install**: ``composer require symfony/light-sms-notifier`` \
                     **DSN**: ``lightsms://LOGIN:TOKEN@default?from=PHONE`` \
                     **Webhook support**: No
@@ -222,6 +225,10 @@ Service
 .. versionadded:: 8.2
 
     The ``SMS Proxima`` integration was introduced in Symfony 8.2.
+
+.. versionadded:: 8.3
+
+    The ``Kudosity`` integration was introduced in Symfony 8.3.
 
 .. tip::
 
@@ -1358,6 +1365,7 @@ is dispatched. Listeners receive a
 .. _`Jira`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/Jira/README.md
 .. _`JoliNotif`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/JoliNotif/README.md
 .. _`KazInfoTeh`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/KazInfoTeh/README.md
+.. _`Kudosity`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/Kudosity/README.md
 .. _`LINE Bot`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/LineBot/README.md
 .. _`LINE Notify`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/LineNotify/README.md
 .. _`LightSms`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/LightSms/README.md
