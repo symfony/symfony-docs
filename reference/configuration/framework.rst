@@ -987,6 +987,24 @@ example, when warming caches offline).
     that any change made to this value after the container's compilation
     will have no effect.
 
+.. _reference-cache-signing-secret:
+
+signing_secret
+..............
+
+**type**: ``string`` | ``array`` **default**: ``[]``
+
+.. versionadded:: 8.3
+
+    The ``signing_secret`` option was introduced in Symfony 8.3.
+
+The secret used to :ref:`sign the cache values <cache-signing-values>` of the
+``cache.default_marshaller`` service. If it's empty, the ``kernel.secret``
+parameter is used. Pass a list of secrets to rotate the secret: the first one
+signs new values and all of them verify the existing ones. A ``null`` item
+means "no signature": it accepts unsigned values (and, when listed first, new
+values are not signed). Empty strings are not allowed.
+
 .. _reference-cache-system:
 
 system
@@ -4552,6 +4570,8 @@ signs new data and all of them verify the signatures:
 * :ref:`messenger.serializer.signing_secret
   <reference-messenger-serializer-signing-secret>` for signed Messenger
   messages
+* :ref:`cache.signing_secret <reference-cache-signing-secret>` for signed
+  cache values
 * the ``secret`` option of the
   :ref:`remember_me <reference-security-firewall-remember-me-secret>` and
   :ref:`login_link <reference-security-firewall-login-link-secret>`

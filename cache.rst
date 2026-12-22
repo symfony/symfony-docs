@@ -1757,6 +1757,93 @@ writing, and the additional key(s) will only be used for reading. Once all
 cache items encrypted with the old key have expired, you can completely remove
 ``OLD_CACHE_DECRYPTION_KEY``.
 
+.. _cache-signing-values:
+
+Signing Cache Values
+--------------------
+
+.. versionadded:: 8.3
+
+    Signing cache values was introduced in Symfony 8.3.
+
+Cache values are unserialized when they are read. If someone can write to the
+cache backend (e.g. a shared Redis server), they could store a crafted value
+that your application would then pass to ``unserialize()``. To prevent this,
+the ``cache.default_marshaller`` service signs the values it stores with
+HMAC-SHA256 when the ``kernel.secret`` parameter is not empty. The signing key
+is derived from that secret, so no configuration is needed.
+
+Each signature is bound to the key of its cache item. The signature is checked
+before anything else, so values that your application didn't write, values
+signed with another secret and values copied to another key or another pool
+are cache misses: they are never decrypted, decompressed or unserialized. This
+also applies when you decorate ``cache.default_marshaller`` to
+:ref:`compress <cache-compressing-values>` or encrypt values, because the
+signing always wraps the other decorators.
+
+Use the :ref:`signing_secret <reference-cache-signing-secret>` option to sign
+values with a secret other than ``kernel.secret``. To rotate it, list the new
+secret first: it signs new values, while all the listed secrets verify the
+existing ones:
+
+.. configuration-block::
+
+    .. code-block:: yaml
+
+        # config/packages/cache.yaml
+        framework:
+            cache:
+                signing_secret: ['%env(CACHE_SECRET)%', '%env(OLD_CACHE_SECRET)%']
+
+    .. code-block:: php
+
+        // config/packages/cache.php
+        namespace Symfony\Component\DependencyInjection\Loader\Configurator;
+
+        return App::config([
+            'framework' => [
+                'cache' => [
+                    'signing_secret' => [env('CACHE_SECRET'), env('OLD_CACHE_SECRET')],
+                ],
+            ],
+        ]);
+
+Once all the items signed with the old secret have expired, remove it from the
+list. If several applications share the same cache pools, they must all use
+the same signing secret.
+
+.. warning::
+
+    After upgrading to Symfony 8.3, the existing (unsigned) cache entries
+    become cache misses. To keep reading them until they expire, add ``null``
+    after the secret (e.g. ``['%kernel.secret%', null]``). ``null`` means "no
+    signature", so values are **not protected** while it's listed: remove it
+    once the old entries have expired.
+
+    During a rolling deploy, start with ``[null, '%kernel.secret%']``: the
+    application reads signed values but doesn't sign new values yet. Then,
+    swap both items once all servers run the new code.
+
+When using the Cache component outside a Symfony application, decorate any
+marshaller with the :class:`Symfony\\Component\\Cache\\Marshaller\\SigningMarshaller`.
+It requires a key of at least 32 bytes::
+
+    use Symfony\Component\Cache\Adapter\RedisAdapter;
+    use Symfony\Component\Cache\Marshaller\DefaultMarshaller;
+    use Symfony\Component\Cache\Marshaller\SigningMarshaller;
+
+    $marshaller = new SigningMarshaller($signingKey, new DefaultMarshaller());
+    // pass a list of keys to rotate them: the first one signs, all of them verify
+    // $marshaller = new SigningMarshaller([$newSigningKey, $oldSigningKey], new DefaultMarshaller());
+
+    $cache = new RedisAdapter(new \Redis(), 'namespace', 0, $marshaller);
+
+To verify the signatures, the adapters pass the key of each cache item to the
+new ``$key`` argument of the ``unmarshall()`` method of
+:class:`Symfony\\Component\\Cache\\Marshaller\\MarshallerInterface`. If you
+created your own marshaller that decorates another one, forward this argument
+to it; otherwise signed values are cache misses.
+
 .. _cache-component-psr6-caching:
 
 Using PSR-6 Cache Pools
