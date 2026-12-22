@@ -1941,12 +1941,17 @@ adapted to the format required by GitHub, but you can force that format too:
     $ php bin/console lint:yaml translations/ --format=github
     $ php bin/console lint:xliff translations/ --format=github
 
-    # the YAML linter also supports formatting the output for GitLab
+    # generates a GitLab Code Quality report (never enabled automatically)
     $ php bin/console lint:yaml translations/ --format=gitlab
+    $ php bin/console lint:xliff translations/ --format=gitlab
+
+.. versionadded:: 8.2
+
+    The ``gitlab`` output format of ``lint:yaml`` was introduced in Symfony 8.2.
 
 .. versionadded:: 8.3
 
-    The ``gitlab`` output format of ``lint:yaml`` was introduced in Symfony 8.2.
+    The ``gitlab`` output format of ``lint:xliff`` was introduced in Symfony 8.3.
 
 .. tip::
 
