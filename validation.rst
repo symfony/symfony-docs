@@ -1264,6 +1264,57 @@ configure the loaders and the cache (``add*Mapping()``, ``add*Mappings()``,
 ``enableAttributeMapping()`` and ``setMappingCache()``), so your factory must
 load and cache the metadata on its own.
 
+Generating JSON Schema from Validation Constraints
+--------------------------------------------------
+
+When you describe an API payload with the
+:doc:`JsonSchema component </components/json_schema>`, the generator reads the
+validation constraints on each property. For example, use ``All`` to apply the
+same rule to every country code in a shipping zone::
+
+    // src/Dto/ShippingZone.php
+    namespace App\Dto;
+
+    use Symfony\Component\Validator\Constraints as Assert;
+
+    class ShippingZone
+    {
+        /** @var list<string> */
+        #[Assert\All(new Assert\Country())]
+        public array $countries;
+    }
+
+The generator puts the ``Country`` pattern in the ``items`` schema of
+``countries``. For a map, ``All`` applies the constraint to
+``additionalProperties`` instead. Both ``DE`` and ``XX`` match the pattern, but
+only ``DE`` is a valid country code. Validate the payload on the server too.
+
+The generator considers only constraints in the selected validation groups.
+
+* ``Collection`` describes the fields of an object with ``properties`` and
+  ``required``. It sets ``additionalProperties`` to ``false`` unless you allow
+  extra fields.
+* ``AtLeastOneOf`` produces ``anyOf`` only when the generator can describe
+  every alternative. Omitting an alternative could exclude valid values.
+* ``Type`` can narrow the allowed types. Comparisons such as ``EqualTo`` and
+  ``IdenticalTo`` can produce ``const``, while ``NotEqualTo`` and
+  ``NotIdenticalTo`` can produce ``not``. Symfony skips ``EqualTo('5')`` on
+  a string because PHP also considers ``'05'`` equal to ``'5'``.
+* ``IsTrue``, ``IsFalse``, ``IsNull`` and ``Blank`` restrict the allowed values.
+  For example, ``IsTrue`` on a non-nullable ``bool`` property requires ``true``.
+* ``Country``, ``Language``, ``Currency``, ``Cidr`` and ``Week`` add a
+  ``pattern`` to describe the expected format.
+
+.. versionadded:: 8.3
+
+    Support for these constraints in generated schemas was introduced in
+    Symfony 8.3.
+
+For ``Ulid``, the schema depends on the configured format. For example, the
+RFC 4122 representation uses ``format: uuid``, while Base58 uses a pattern.
+``Time`` uses a pattern because the JSON Schema ``time`` format requires a
+time zone.
+
 Debugging the Constraints
 -------------------------
 
