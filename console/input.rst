@@ -1673,17 +1673,16 @@ parameter to the completion callable and call one of its methods::
 If you call both methods, ``suggestPaths()`` takes precedence.
 
 When a command only works with some types of files, pass their extensions
-(without the leading dot) to ``suggestPaths()``. The shell then suggests only the
-files with those extensions and all the directories::
+(without the leading dot) to ``suggestPaths()``. The shell then suggests only
+the files with those extensions and all the directories::
 
     // suggests "users.csv", "users.json" and "imports/", but not "notes.txt"
+    // (extensions can have several parts, e.g. "html.twig")
     $suggestions->suggestPaths('csv', 'json');
 
-    // extensions can have several parts
-    $suggestions->suggestPaths('html.twig');
-
-This only filters the suggestions (and Zsh suggests all the files when none of
-them match). Users can still type any other path, so validate it in your command.
+This only filters the suggestions (and Zsh suggests all the files when no file
+or directory matches). Users can still type any other path, so validate it in
+your command.
 
 .. versionadded:: 8.3
 
