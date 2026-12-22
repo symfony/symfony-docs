@@ -48,8 +48,8 @@ creates a ``security.yaml`` configuration file for you:
         # A simple way to control access for large sections of your site
         # Note: Only the *first* access control that matches will be used
         access_control:
-            # - { path: ^/admin, roles: ROLE_ADMIN }
-            # - { path: ^/profile, roles: ROLE_USER }
+            # - { path: ^/admin, is_granted: ROLE_ADMIN }
+            # - { path: ^/profile, is_granted: ROLE_USER }
 
 That's a lot of config! In the next sections, the three main elements are
 discussed:
@@ -2715,11 +2715,11 @@ start with ``/admin``, you can:
 
             access_control:
                 # require ROLE_ADMIN for /admin*
-                - { path: '^/admin', roles: ROLE_ADMIN }
+                - { path: '^/admin', is_granted: ROLE_ADMIN }
 
                 # the 'path' value can be any valid regular expression
                 # (this one will match URLs like /api/post/7298 and /api/comment/528491)
-                - { path: ^/api/(post|comment)/\d+$, roles: ROLE_USER }
+                - { path: ^/api/(post|comment)/\d+$, is_granted: ROLE_USER }
 
     .. code-block:: php
 
@@ -2735,11 +2735,11 @@ start with ``/admin``, you can:
                 ],
                 'access_control' => [
                     // require ROLE_ADMIN for /admin*
-                    ['path' => '^/admin', 'roles' => 'ROLE_ADMIN'],
+                    ['path' => '^/admin', 'is_granted' => 'ROLE_ADMIN'],
 
                     // the 'path' value can be any valid regular expression
                     // (this one will match URLs like /api/post/7298 and /api/comment/528491)
-                    ['path' => '^/api/(post|comment)/\d+$', 'roles' => 'ROLE_USER'],
+                    ['path' => '^/api/(post|comment)/\d+$', 'is_granted' => 'ROLE_USER'],
                 ],
             ],
         ]);
@@ -2758,10 +2758,10 @@ the list and stops when it finds the first match:
 
             access_control:
                 # matches /admin/users/*
-                - { path: '^/admin/users', roles: ROLE_SUPER_ADMIN }
+                - { path: '^/admin/users', is_granted: ROLE_SUPER_ADMIN }
 
                 # matches /admin/* except for anything matching the above rule
-                - { path: '^/admin', roles: ROLE_ADMIN }
+                - { path: '^/admin', is_granted: ROLE_ADMIN }
 
     .. code-block:: php
 
@@ -2774,10 +2774,10 @@ the list and stops when it finds the first match:
 
                 'access_control' => [
                     // matches /admin/users/*
-                    ['path' => '^/admin/users', 'roles' => 'ROLE_SUPER_ADMIN'],
+                    ['path' => '^/admin/users', 'is_granted' => 'ROLE_SUPER_ADMIN'],
 
                     // matches /admin/* except for anything matching the above rule
-                    ['path' => '^/admin', 'roles' => 'ROLE_ADMIN'],
+                    ['path' => '^/admin', 'is_granted' => 'ROLE_ADMIN'],
                 ],
             ],
         ]);
@@ -3179,10 +3179,10 @@ the login page):
             # ...
             access_control:
                 # allow unauthenticated users to access the login form
-                - { path: ^/admin/login, roles: PUBLIC_ACCESS }
+                - { path: ^/admin/login, is_granted: PUBLIC_ACCESS }
 
                 # but require authentication for all other admin routes
-                - { path: ^/admin, roles: ROLE_ADMIN }
+                - { path: ^/admin, is_granted: ROLE_ADMIN }
 
     .. code-block:: php
 
@@ -3194,10 +3194,10 @@ the login page):
                 // ...
                 'access_control' => [
                     // allow unauthenticated users to access the login form
-                    ['path' => '^/admin/login', 'roles' => 'PUBLIC_ACCESS'],
+                    ['path' => '^/admin/login', 'is_granted' => 'PUBLIC_ACCESS'],
 
                     // but require authentication for all other admin routes
-                    ['path' => '^/admin', 'roles' => 'ROLE_ADMIN'],
+                    ['path' => '^/admin', 'is_granted' => 'ROLE_ADMIN'],
                 ],
             ],
         ]);
@@ -3436,8 +3436,8 @@ authentication. The built-in voter does it for ``IS_AUTHENTICATED_RECENTLY``
 and ``IS_AUTHENTICATED_VERY_RECENTLY`` (also when they are checked inside a
 security expression) and
 :ref:`your own voters <security-re-authentication-voters>` can do it too.
-When several attributes are checked at once (e.g. an ``access_control`` rule
-with several roles), users still get the 403 error. This option can't be used
+When several attributes are checked at once (e.g. a deprecated
+``access_control`` rule with several ``roles``), users still get the 403 error. This option can't be used
 in :ref:`stateless firewalls <reference-security-stateless>`.
 
 If the entry point of the firewall already implements this interface, you don't
