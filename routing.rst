@@ -2086,9 +2086,12 @@ redirect routes ``blog_show_redirect`` and ``blog_show_redirect_1``. Use the
 class-level ``#[Route]`` is also added to custom names.
 
 When the route :ref:`requires query parameters <routing-query-requirements>`,
-its ``#[RedirectFrom]`` attributes must set ``keepQueryParams`` to ``true``,
-because only the query string of the old URL can give these parameters to the
-new one. Otherwise, Symfony throws an exception when loading the routes.
+the old path can provide them with placeholders of the same name. For example,
+if ``/orders`` requires the ``format`` query parameter,
+``#[RedirectFrom('/old-orders/{format}')]`` redirects ``/old-orders/csv`` to
+``/orders?format=csv``. If the old path doesn't provide all the required
+parameters, set ``keepQueryParams`` to ``true`` to take the others from the query
+string. Otherwise, Symfony throws an exception when loading the routes.
 
 .. versionadded:: 8.3
 
