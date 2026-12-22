@@ -20,7 +20,8 @@ this could look if you want to make a route accessible to the "owner" only::
 
 For basic rules like this one, you can also pass
 :doc:`a security expression or a closure </security/expressions>` to the
-``#[IsGranted]`` attribute.
+``#[IsGranted]`` attribute, or
+:ref:`turn a method into a voter <security-voters-as-voter>`.
 
 In that sense, the following example used throughout this page is a minimal
 example for voters.
@@ -438,6 +439,132 @@ Then, override one or both of the following methods::
             return is_a($subjectType, Post::class, true);
         }
     }
+
+.. _security-voters-as-voter:
+
+Turning a Method into a Voter
+-----------------------------
+
+.. versionadded:: 8.3
+
+    The ``#[AsVoter]`` attribute was introduced in Symfony 8.3.
+
+A voter class is a lot of code for a rule that fits in a few lines. Add the
+``#[AsVoter]`` attribute to a public method of a service instead: the attribute
+lists the security attributes the method votes on, and the method signature
+tells the rest. Unlike a closure passed to ``#[IsGranted]``, which only protects
+one controller, the method then works as a voter everywhere you check
+permissions::
+
+    // src/Security/PostRules.php
+    namespace App\Security;
+
+    use App\Entity\Post;
+    use Symfony\Component\Security\Core\Attribute\AsVoter;
+    use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
+    use Symfony\Component\Security\Core\Authorization\Voter\Vote;
+
+    class PostRules
+    {
+        // grants access to the author of the post and abstains for other users
+        #[AsVoter(['view', 'edit'])]
+        public function isAuthor(Post $post, TokenInterface $token): ?true
+        {
+            return $post->getAuthor() === $token->getUser() ?: null;
+        }
+
+        // denies access to locked posts and abstains for the other ones
+        #[AsVoter(['edit', 'delete'])]
+        public function isLocked(string $attribute, Post $post, ?Vote $vote): ?false
+        {
+            if (!$post->isLocked()) {
+                return null;
+            }
+
+            $vote?->addReason(sprintf('You cannot %s a locked post.', $attribute));
+
+            return false;
+        }
+    }
+
+The method returns ``true`` to grant access, ``false`` to deny it and ``null``
+to abstain, or one of the ``VoterInterface::ACCESS_*`` constants. Most rules
+only grant or only deny access: declare ``?true`` or ``?false`` as their return
+type, and PHP rejects any other value. Return ``null`` rather than ``false``
+when the rule doesn't apply, because ``false`` denies access. With the
+``unanimous`` :ref:`strategy <security-voters-change-strategy>`, which denies
+access as soon as one voter denies it, an ``isAuthor(): bool`` rule would deny
+access to admins who aren't the author, even when another voter grants it to
+them. Declared ``?true``, the rule abstains for them instead.
+
+Every parameter of the method is optional and can be declared in any order:
+
+* a parameter typed ``TokenInterface`` receives the security token;
+* a parameter typed ``?Vote`` receives the vote, to explain it with
+  ``addReason()``;
+* a parameter named ``$attribute`` receives the security attribute. It's
+  matched by its name because a string can also be a subject, so type it as
+  ``string`` or leave it untyped;
+* the remaining parameter, if any, receives the subject. A parameter typed
+  with ``UserInterface`` or your user class is the subject too (e.g. the user
+  to edit), not the user whose access is checked: get that one with
+  ``$token->getUser()``.
+
+On a class, the attribute turns its ``__invoke()`` method into a voter::
+
+    // src/Security/CanDeletePost.php
+    namespace App\Security;
+
+    use Symfony\Component\Security\Core\Attribute\AsVoter;
+    use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
+    use Symfony\Component\Security\Core\Authorization\AccessDecisionManagerInterface;
+
+    #[AsVoter('delete', priority: 10)]
+    class CanDeletePost
+    {
+        public function __construct(
+            private AccessDecisionManagerInterface $accessDecisionManager,
+        ) {
+        }
+
+        // grants access to moderators and abstains for other users
+        public function __invoke(TokenInterface $token): ?true
+        {
+            return $this->accessDecisionManager->decide($token, ['ROLE_MODERATOR'])
+                ?: null;
+        }
+    }
+
+The ``priority`` argument sets the :ref:`priority <security-voter-priority>` of
+the voter. With the ``priority`` strategy, this voter is called before
+``isLocked()``, so moderators can delete locked posts.
+
+The type of the subject parameter tells which subjects the voter votes on: a
+class or an interface (subclasses included), a union or nullable type,
+``null``, ``bool``, ``int``, ``float``, ``string``, ``array`` or ``object``.
+Without a subject parameter (as in ``CanDeletePost``), or with an untyped or
+``mixed`` one, the voter votes on every subject. Scalar types are matched as
+PHP does with strict types: a ``float`` subject also accepts integers, but an
+``int`` subject doesn't accept numeric strings such as ``'42'``. The voter
+tells the access decision manager which attributes and subject types it
+supports, so you don't need to :ref:`optimize it <voter-improve-performance>`.
+
+A few more things to know about ``#[AsVoter]``:
+
+* it's only read on :ref:`autoconfigured <services-autoconfigure>` services,
+  which is the case with the default ``services.yaml`` configuration. There's
+  no service tag to declare these voters by hand;
+* PHP attributes aren't inherited: a child class that overrides a method marked
+  with ``#[AsVoter]`` must repeat the attribute for its method to be a voter;
+* to change what a rule does, :doc:`decorate </service_container/decoration>`
+  the service that declares it: the voter then calls the method of the
+  decorator, which must keep the same parameters in the same order. The
+  decorator doesn't need ``#[AsVoter]`` and shouldn't repeat it;
+* Symfony checks each declaration when building the container and tells you
+  what to change if it can't honor it (e.g. when the class of the subject
+  doesn't exist because of a missing ``use`` statement);
+* the profiler lists each of these voters under the name of its method (e.g.
+  ``PostRules::isAuthor``).
 
 .. _security-voters-change-message-and-status-code:
 
