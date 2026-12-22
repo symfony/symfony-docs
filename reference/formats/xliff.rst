@@ -6,6 +6,28 @@ format and are supported by Symfony by default. Besides supporting
 :doc:`all Symfony translation features </translation>`, the XLIFF format also
 has some specific features.
 
+.. _xliff-version:
+
+Selecting the XLIFF Version of Generated Files
+----------------------------------------------
+
+Symfony reads files in XLIFF 1.2, 2.0, 2.1 and 2.2, but the commands that write
+translation files generate XLIFF 1.2 by default. If your translation tools need
+another version, set it in the ``--format`` option of the ``translation:extract``,
+``translation:pull`` and ``translation:update-xliff-sources`` commands:
+
+.. code-block:: terminal
+
+    # the available formats are xlf12 (the default), xlf20, xlf21 and xlf22
+    $ php bin/console translation:extract --force --format=xlf22 fr
+
+Pass this option every time you run these commands. Otherwise, they convert the
+files that they update to XLIFF 1.2.
+
+.. versionadded:: 8.3
+
+    The ``xlf21`` and ``xlf22`` formats were introduced in Symfony 8.3.
+
 Keeping the Original Source Text
 --------------------------------
 
