@@ -32,7 +32,7 @@ The ``JsonEncoder``
 The ``JsonEncoder`` encodes to and decodes from JSON strings, based on the PHP
 :phpfunction:`json_encode` and :phpfunction:`json_decode` functions. To process
 large JSON data without loading all of it in memory, use
-:doc:`JsonStreamer </serializer/streaming_json>` instead.
+:doc:`JsonStreamer </json_streamer>` instead.
 
 It can be useful to modify how these functions operate in certain instances
 by providing options such as ``JSON_PRESERVE_ZERO_FRACTION``. You can use
