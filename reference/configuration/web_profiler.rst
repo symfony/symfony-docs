@@ -18,6 +18,50 @@ under the ``web_profiler`` key in your application configuration.
 
     The web debug toolbar is not available for responses of type ``StreamedResponse``.
 
+csp_unsafe_inline_fallback
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**type**: ``boolean`` **default**: ``true``
+
+When a response has a `Content Security Policy`_, the web debug toolbar adds
+its own nonces to the ``script-src``, ``script-src-elem``, ``style-src`` and
+``style-src-elem`` directives, so that its scripts and styles can run. Next to
+each nonce, it also adds ``'unsafe-inline'`` for the browsers that only support
+CSP Level 1.
+
+Browsers that support nonces ignore ``'unsafe-inline'`` when a nonce is present,
+so this keyword has no effect on them. Set this option to ``false`` to only add
+the nonces, so that the policy of your responses in the ``dev`` environment is
+the one browsers apply:
+
+.. configuration-block::
+
+    .. code-block:: yaml
+
+        # config/packages/web_profiler.yaml
+        when@dev:
+            web_profiler:
+                csp_unsafe_inline_fallback: false
+
+    .. code-block:: php
+
+        // config/packages/web_profiler.php
+        namespace Symfony\Component\DependencyInjection\Loader\Configurator;
+
+        return App::config([
+            'when@dev' => [
+                'web_profiler' => [
+                    'csp_unsafe_inline_fallback' => false,
+                ],
+            ],
+        ]);
+
+The ``'unsafe-inline'`` keyword of your own policy is never removed.
+
+.. versionadded:: 8.3
+
+    The ``csp_unsafe_inline_fallback`` option was introduced in Symfony 8.3.
+
 excluded_ajax_paths
 ~~~~~~~~~~~~~~~~~~~
 
@@ -61,3 +105,5 @@ ajax_replace
 
 If you set this option to ``true``, the toolbar is replaced on AJAX requests.
 This only works in combination with an enabled toolbar.
+
+.. _`Content Security Policy`: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP
