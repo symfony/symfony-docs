@@ -1313,7 +1313,7 @@ In GitLab CI, set the ``gitlab`` format explicitly to generate a
 
 .. code-block:: yaml
 
-    # .gitlab-ci.yml
+    # the GitLab CI configuration file of your project
     lint:
         script:
             - php bin/console lint:twig --format=gitlab > gl-codequality-twig.json
