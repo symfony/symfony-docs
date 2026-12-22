@@ -75,6 +75,56 @@ upload associated with a Doctrine entity. To validate the uploaded file, use
 the :doc:`File </reference/constraints/File>` or
 :doc:`Image </reference/constraints/Image>` constraints.
 
+.. _form-file-type-guessing:
+
+Guessing the Field from the Validation Constraints
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+When the :ref:`form type guessing <form-type-guessing>` is used, a property
+with a ``File`` or ``Image`` constraint is guessed as a ``FileType`` field.
+Its ``accept`` HTML attribute is filled with the ``extensions`` of the
+constraint (each prefixed with a dot) followed by its ``mimeTypes``, so the
+browser offers the matching files first. A property with an ``All``
+constraint that contains a ``File`` or ``Image`` constraint is guessed as a
+``FileType`` field with the `multiple`_ option enabled::
+
+    // src/Entity/Application.php
+    use Symfony\Component\Validator\Constraints as Assert;
+
+    class Application
+    {
+        #[Assert\File(extensions: ['pdf', 'docx'])]
+        public mixed $resume = null;
+
+        #[Assert\Count(max: 5)]
+        #[Assert\All([new Assert\Image(extensions: ['jpg', 'png'])])]
+        public array $photos = [];
+    }
+
+    // src/Form/Type/ApplicationType.php
+    $builder
+        ->add('resume') // <input type="file" accept=".pdf,.docx">
+        ->add('photos') // <input type="file" multiple accept=".jpg,.png">
+    ;
+
+The ``accept`` attribute only helps users pick a file: the browser doesn't
+enforce it, so the constraints still validate the uploaded files.
+
+.. warning::
+
+    Before Symfony 8.3, a property like ``$photos`` above was guessed as a
+    ``CollectionType`` because of its ``Count`` constraint. If you add such a
+    field with ``->add('photos', null, ['entry_type' => FileType::class])``,
+    the guessed ``FileType`` doesn't define the ``entry_type`` option and an
+    error is thrown. Pass ``CollectionType::class`` as the second argument
+    to keep a collection of file fields.
+
+.. versionadded:: 8.3
+
+    Guessing the ``accept`` attribute from the ``extensions`` option and
+    guessing a ``FileType`` field with the ``multiple`` option from the
+    ``All`` constraint were introduced in Symfony 8.3.
+
 Field Options
 -------------
 

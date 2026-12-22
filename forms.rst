@@ -1882,6 +1882,16 @@ the following options will be guessed too:
     is guessed from the validation constraints (if ``Length`` or ``Range`` is used)
     or from the :doc:`Doctrine </doctrine>` metadata (via the field's length).
 
+``accept``
+    If the field is a ``FileType``, the ``accept`` attribute is guessed from
+    the ``extensions`` and ``mimeTypes`` options of the ``File`` or ``Image``
+    constraint. Read :ref:`form-file-type-guessing` for more information.
+
+    .. versionadded:: 8.3
+
+        Guessing the ``accept`` attribute from the ``extensions`` option
+        was introduced in Symfony 8.3.
+
 ``empty_data``
     If the field is mapped to a property whose type doesn't allow ``null``,
     the :ref:`empty_data <reference-form-option-empty-data>` option is guessed
