@@ -1308,6 +1308,24 @@ adapted to the format required by GitHub, but you can force that format too:
 
     $ php bin/console lint:twig --format=github
 
+In GitLab CI, set the ``gitlab`` format explicitly to generate a
+`Code Quality report`_ and publish it as an artifact:
+
+.. code-block:: yaml
+
+    # .gitlab-ci.yml
+    lint:
+        script:
+            - php bin/console lint:twig --format=gitlab > gl-codequality-twig.json
+        artifacts:
+            when: always
+            reports:
+                codequality: gl-codequality-twig.json
+
+.. versionadded:: 8.3
+
+    The ``gitlab`` output format of ``lint:twig`` was introduced in Symfony 8.3.
+
 Inspecting Twig Information
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -1700,6 +1718,7 @@ work! Otherwise, :ref:`create a service <service-container-creating-service>`
 for this class and :doc:`tag your service </service_container/tags>` with ``twig.runtime``.
 
 .. _`access data attributes via JavaScript's dataset property`: https://developer.mozilla.org/en-US/docs/Web/HTML/How_to/Use_data_attributes
+.. _`Code Quality report`: https://docs.gitlab.com/ci/testing/code_quality/
 .. _`Cross-Site Scripting`: https://en.wikipedia.org/wiki/Cross-site_scripting
 .. _`default Twig filters and functions`: https://twig.symfony.com/doc/3.x/#reference
 .. _`filters`: https://twig.symfony.com/doc/3.x/filters/index.html
