@@ -115,9 +115,9 @@ Grants access when the user is logged in, unless they were logged in with a
 data (e.g. the order history or the saved addresses) from other people using
 the computer of a remembered user. When a remembered user is denied access,
 Symfony asks them to log in (e.g. redirects them to the login form) instead of
-returning a 403 error. Users keep this attribute for the whole session; for
-sensitive actions such as changing the password, require a recent login with
-`IS_AUTHENTICATED_RECENTLY`_::
+returning a 403 error. Users keep this attribute for the whole session. For
+sensitive actions (e.g. changing the password), use
+`IS_AUTHENTICATED_RECENTLY`_ to require a recent login::
 
     // src/Controller/AccountController.php
     // ...
@@ -141,12 +141,11 @@ sensitive actions such as changing the password, require a recent login with
 
 **Voter**: :class:`Symfony\\Component\\Security\\Core\\Authorization\\Voter\\AuthenticatedVoter`
 
-Grants access when the user logged in less than two hours ago, unless they
-were logged in with a :doc:`remember me cookie </security/remember_me>`. The
-``recent_authentication_lifetime`` option changes this duration. Use it for
-sensitive actions that users shouldn't perform long after they proved who they
-are (e.g. changing their password, deleting their account or paying). When it's
-denied, you can
+Grants access when the user logged in less than two hours ago (configurable
+with the ``recent_authentication_lifetime`` option), unless they were logged in
+with a :doc:`remember me cookie </security/remember_me>`. Use it to require a
+recent login before sensitive actions (e.g. changing the password, deleting the
+account or paying). When access is denied, you can
 :ref:`ask users to authenticate again <security-re-authentication>`::
 
     // src/Controller/AccountController.php
@@ -175,11 +174,11 @@ denied, you can
 
 **Voter**: :class:`Symfony\\Component\\Security\\Core\\Authorization\\Voter\\AuthenticatedVoter`
 
-Works like `IS_AUTHENTICATED_RECENTLY`_, but grants access only for five
-minutes after the user logged in. The ``very_recent_authentication_lifetime``
-option changes this duration. Use it for the most critical actions (e.g.
-changing the two-factor authentication settings): users usually have to
-authenticate again right before performing them::
+Works like `IS_AUTHENTICATED_RECENTLY`_, but the user must have logged in less
+than five minutes ago (configurable with the
+``very_recent_authentication_lifetime`` option). Use it for the most critical
+actions (e.g. changing the two-factor authentication settings), because users
+usually have to authenticate again right before performing them::
 
     // src/Controller/AccountController.php
     // ...
@@ -293,9 +292,9 @@ OAuth 2.0 Scopes
 Grants access when the :doc:`access token </security/access_token>` that
 authenticated the user was granted all the scopes listed between the
 parentheses, separated by spaces (e.g.
-``OAUTH2_SCOPE(profile:read profile:write)``). Use it in APIs to reject a valid
-token when it doesn't allow the requested action, even if the user behind it
-could perform that action::
+``OAUTH2_SCOPE(profile:read profile:write)``). Use it in APIs to reject valid
+tokens that don't allow the requested action, even when the user has permission
+to perform it::
 
     // src/Controller/OrderController.php
     // ...
@@ -308,10 +307,12 @@ could perform that action::
 
 To accept any of several scopes, check them in an
 :ref:`expression <reference-security-attributes-expression>` or a
-:ref:`closure <reference-security-attributes-closure>`. Scopes aren't roles:
-``getRoles()`` and the role hierarchy can't give them, and users who didn't
-authenticate with an access token never have them. When a missing scope denies
-access, Symfony responds with the ``insufficient_scope`` error of `RFC 6750`_.
+:ref:`closure <reference-security-attributes-closure>`.
+
+Scopes aren't roles, so ``getRoles()`` and the role hierarchy can't give them.
+Users who didn't authenticate with an access token never have them. When access
+is denied because of a missing scope, Symfony returns the
+``insufficient_scope`` error defined in `RFC 6750`_.
 
 .. seealso::
 
