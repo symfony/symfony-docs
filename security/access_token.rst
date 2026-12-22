@@ -1906,10 +1906,14 @@ The ``dpop`` option accepts these keys:
 
 DPoP has these requirements and limitations:
 
-* The ``htu`` claim of the proof is compared with the URL of the request. If
-  your application runs behind a reverse proxy, :doc:`configure the trusted
-  proxies and hosts </deployment/proxies>` so Symfony generates the same URL
-  that the client used.
+* You must configure the :ref:`trusted_hosts <configuration-framework-trusted-hosts>`
+  option. Symfony compares the ``htu`` claim of the proof with the URL of the
+  request, which depends on the ``Host`` header sent by the client. Without
+  trusted hosts, an attacker can take a proof created for another server and
+  replay it against your application by sending the host of that server.
+* If your application runs behind a reverse proxy, :doc:`configure the trusted
+  proxies </deployment/proxies>` so Symfony generates the same URL that the
+  client used.
 * The firewall must be ``stateless``. Otherwise, the session would
   authenticate the next requests without any proof.
 * The token handler must give access to the claims of the token. The
