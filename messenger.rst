@@ -968,9 +968,10 @@ When a worker stops gracefully, it releases the messages that it fetched but
 didn't start handling, so other workers can handle them right away. For example,
 if a worker fetches eight messages and stops after handling two, other workers
 can handle the remaining six messages without waiting for the
-``redeliver_timeout`` of the transport. Only the Doctrine and Redis transports
-support this feature. To support it in a custom transport, make its receiver
-implement :class:`Symfony\\Component\\Messenger\\Transport\\Receiver\\ReleasableReceiverInterface`.
+``redeliver_timeout`` of the transport. The Doctrine and Redis transports support
+this feature. With Redis, other workers handle the released messages after the
+next ``claim_interval`` check. To support it in a custom transport, make its
+receiver implement :class:`Symfony\\Component\\Messenger\\Transport\\Receiver\\ReleasableReceiverInterface`.
 
 .. versionadded:: 8.3
 
@@ -3653,8 +3654,8 @@ The Redis transport supports the ``--keepalive`` option by using Redis's ``XCLAI
 command to periodically reset the message's idle time to zero.
 
 If you restrict the commands of the Redis user with ACLs, allow the ``EVAL``
-command (``+eval``). The transport uses it to keep messages alive and to release
-the fetched messages when a worker stops.
+command (``+eval``). The transport uses it to handle delayed messages, to keep
+messages alive and to release the fetched messages when a worker stops.
 
 Adding Messages from External Producers
 .......................................
