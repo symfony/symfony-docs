@@ -968,8 +968,8 @@ When a worker stops gracefully, it releases the messages that it fetched but
 didn't start handling, so other workers can handle them right away. For example,
 if a worker fetches eight messages and stops after handling two, other workers
 can handle the remaining six messages without waiting for the
-``redeliver_timeout`` of the Doctrine transport. Only the Doctrine transport
-supports this feature. To support it in a custom transport, make its receiver
+``redeliver_timeout`` of the transport. Only the Doctrine and Redis transports
+support this feature. To support it in a custom transport, make its receiver
 implement :class:`Symfony\\Component\\Messenger\\Transport\\Receiver\\ReleasableReceiverInterface`.
 
 .. versionadded:: 8.3
@@ -3543,7 +3543,10 @@ the value from the DSN is used:
     (if a worker died for some reason, this will occur, eventually you should retry the message).
 
 ``claim_interval`` (default: ``60000``)
-    Interval on which pending/abandoned messages should be checked for to claim - in milliseconds
+    Interval on which pending/abandoned messages should be checked for to claim - in milliseconds.
+    Other workers also wait for this check to handle the messages released by a
+    worker that stops. The check only looks at the oldest pending message, so a
+    message that is still being handled can delay the released ones.
 
 ``persistent_id`` (default: ``null``)
     String, if null connection is non-persistent.
@@ -3648,6 +3651,10 @@ the value from the DSN is used:
 
 The Redis transport supports the ``--keepalive`` option by using Redis's ``XCLAIM``
 command to periodically reset the message's idle time to zero.
+
+If you restrict the commands of the Redis user with ACLs, allow the ``EVAL``
+command (``+eval``). The transport uses it to keep messages alive and to release
+the fetched messages when a worker stops.
 
 Adding Messages from External Producers
 .......................................
