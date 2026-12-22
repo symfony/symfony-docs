@@ -322,7 +322,7 @@ DSN scheme:
 
 .. code-block:: text
 
-    hashicorp-vault-transit://<token>@<host>[:<port>][/<path>][?mount=<mount>&namespace=<ns>&scheme=http&timeout=<seconds>&max_duration=<seconds>]
+    hashicorp-vault-transit://<token>@<host>[:<port>][/<path>][?mount=<mount>&namespace=<ns>&scheme=http&derived=1&timeout=<seconds>&max_duration=<seconds>]
 
 The path is the prefix of the Vault API, ``/v1/`` by default, and the mount
 point defaults to ``transit``. ``namespace`` maps to Vault's
@@ -378,36 +378,67 @@ such as a policy lacking a capability, is reported as it is, since a new
 token would not fix it. Older versions only answer ``permission denied``,
 so the request is not retried.
 
-Every request carries a ``context``, Vault's HKDF input. It is the AAD
-prefixed with a fixed label of the bridge, so that every AAD, an empty one
-included, gives a distinct and non-empty context, which is what a key
-created with ``derived=true`` requires. Such a key is therefore usable when
-no AAD is passed.
+The bridge sends a non-empty AAD as Vault's `associated_data`_ parameter,
+which requires Vault 1.13 or later and an AEAD key type, such as AES-GCM or
+ChaCha20-Poly1305. On another key type, such as RSA, and on Vault 1.11 and 1.12,
+the bridge throws an
+:class:`Symfony\\Component\\KeyManagement\\Exception\\UnsupportedOperationException`.
 
-A non-empty AAD is refused on a plain symmetric key, because Vault
-ignores a context on a non-derived key rather than rejecting it, which
-would let a ciphertext bound to one tenant decrypt under another. The
-bridge therefore reads the key configuration once per key whenever the
-AAD is non-empty, and throws
-:class:`Symfony\\Component\\KeyManagement\\Exception\\UnsupportedOperationException`
-when the key cannot enforce it. A key created with ``derived=true`` is also
-what a data key store needs to turn
-:ref:`bind_wrapping_context <key-management-store-binding>` on.
+.. warning::
 
-That read is a capability of its own, so a least-privilege token limited to
-the encryption endpoints stops working as soon as an AAD reaches the bridge.
-That happens with direct calls passing an AAD and with
-``bind_wrapping_context`` on, but not with an envelope encrypter alone:
+    Vault 1.10 and older ignore ``associated_data`` without reporting it, so the
+    bridge can't detect that the AAD is not enforced: the ciphertext decrypts
+    with any AAD. Upgrade Vault before relying on AAD. After the upgrade, the
+    values already encrypted with an AAD only decrypt with an empty one, so
+    encrypt them again.
+
+Vault also ignores ``associated_data`` when it creates a data key. When you pass
+an AAD, ``generateDataKey()`` creates the key locally with ``random_bytes()``
+and wraps it through the encryption endpoint. This doesn't apply to the derived
+keys explained below: Vault always creates their data keys.
+
+Using Derived Keys
+~~~~~~~~~~~~~~~~~~
+
+.. versionadded:: 8.3
+
+    The ``derived`` option was introduced in Symfony 8.3.
+
+Vault requires a ``context`` in every request that uses a key created with
+``derived=true``. Add the ``derived`` option to the DSN to send it, or pass
+``true`` as the fifth argument of ``TransitKms``:
+
+.. code-block:: text
+
+    hashicorp-vault-transit://<token>@vault.example.com:8200/v1/?derived=1
+
+The option applies to all the keys of the client. The bridge then sends the AAD
+in the ``context``, prefixed with a fixed label, instead of using
+``associated_data``. The context is never empty, so these keys also work without
+an AAD.
+
+.. note::
+
+    If your application already uses derived keys without this option, add it
+    when upgrading. Otherwise, encryption and decryption fail. This includes the
+    keys that Vault created by itself on the first encryption, because the
+    bridge used to send a ``context`` in every request.
+
+Vault ignores the ``context`` on a non-derived key instead of rejecting it. When
+the ``derived`` option is set and the AAD is not empty, the bridge reads the
+configuration of each key once and throws an ``UnsupportedOperationException``
+if the key is not derived. The Vault token needs an extra permission for that,
+also when :ref:`bind_wrapping_context <key-management-store-binding>` is on:
 
 .. code-block:: text
 
     path "transit/encrypt/*"           { capabilities = ["update"] }
     path "transit/decrypt/*"           { capabilities = ["update"] }
     path "transit/datakey/plaintext/*" { capabilities = ["update"] }
-    # only needed with AAD, to tell derived keys from non-derived ones
+    # only needed when using AAD with derived keys
     path "transit/keys/*"              { capabilities = ["read"] }
 
-On a key created with ``convergent_encryption=true``, equal plaintexts
+On a derived key created with ``convergent_encryption=true``, equal plaintexts
 encrypted with the same AAD give equal ciphertexts, so each AAD value is a
 convergence scope of its own.
 
@@ -619,6 +650,7 @@ keeps what it read.
 .. _Azure Key Vault REST API: https://learn.microsoft.com/rest/api/keyvault/
 .. _Google Cloud KMS REST API: https://cloud.google.com/kms/docs/reference/rest
 .. _Vault Transit secret engine: https://developer.hashicorp.com/vault/docs/secrets/transit
+.. _associated_data: https://developer.hashicorp.com/vault/api-docs/secret/transit#associated_data
 .. _Kubernetes auth method: https://developer.hashicorp.com/vault/docs/auth/kubernetes
 .. _Scaleway Key Manager: https://www.scaleway.com/en/docs/key-manager/
 .. _KMIP: https://www.oasis-open.org/committees/kmip/
