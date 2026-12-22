@@ -1285,6 +1285,98 @@ has to return an integer which will be used as the TTL.
             ],
         ]);
 
+.. _session-signing:
+
+Signing Session Data
+~~~~~~~~~~~~~~~~~~~~
+
+.. versionadded:: 8.3
+
+    Signing session data was introduced in Symfony 8.3.
+
+PHP decodes the session data with ``unserialize()``. If something other
+than your application can write to the session storage (e.g. a shared Redis
+or Memcached server, a database or a directory of files), it can inject
+arbitrary objects into your application. It can also copy the data of one
+session to another session ID and take over that session.
+
+To prevent this, define the ``signing_secret`` option. Symfony then appends
+an HMAC-SHA256 signature of the session ID and the session data to the stored
+data, and rejects any data that wasn't signed by your application for that
+same session ID before PHP decodes it. When the data is rejected, the session
+starts empty and PHP generates a new session ID:
+
+.. configuration-block::
+
+    .. code-block:: yaml
+
+        # config/packages/framework.yaml
+        framework:
+            session:
+                signing_secret: '%env(SESSION_SIGNING_SECRET)%'
+
+    .. code-block:: php
+
+        // config/packages/framework.php
+        namespace Symfony\Component\DependencyInjection\Loader\Configurator;
+
+        return App::config([
+            'framework' => [
+                'session' => [
+                    'signing_secret' => env('SESSION_SIGNING_SECRET'),
+                ],
+            ],
+        ]);
+
+Signing works with any session handler, including the native PHP ones, and it
+signs the data after it's been marshalled (and encrypted, if you
+:ref:`encrypt the session data <session-encryption>`). Signing doesn't encrypt
+the data: anyone with access to the storage can still read it.
+
+The option also accepts a list of secrets, so you can rotate them: the first
+secret signs the data and all of them are used to verify it. A ``null`` value
+in the list means "no signature", which allows reading the data that was
+stored before you enabled signing:
+
+.. configuration-block::
+
+    .. code-block:: yaml
+
+        # config/packages/framework.yaml
+        framework:
+            session:
+                signing_secret:
+                    - '%env(SESSION_SIGNING_SECRET)%'
+                    - '%env(OLD_SESSION_SIGNING_SECRET)%'
+                    # accept the sessions stored before enabling signing
+                    - ~
+
+    .. code-block:: php
+
+        // config/packages/framework.php
+        namespace Symfony\Component\DependencyInjection\Loader\Configurator;
+
+        return App::config([
+            'framework' => [
+                'session' => [
+                    'signing_secret' => [
+                        env('SESSION_SIGNING_SECRET'),
+                        env('OLD_SESSION_SIGNING_SECRET'),
+                        // accept the sessions stored before enabling signing
+                        null,
+                    ],
+                ],
+            ],
+        ]);
+
+.. warning::
+
+    Enabling this option without listing ``null`` invalidates all the existing
+    sessions, which logs out all your users. Listing ``null`` keeps them, and
+    they're signed the next time they're saved. However, unsigned data is
+    accepted as long as ``null`` is listed, so the sessions aren't protected
+    yet. Remove ``null`` once the existing sessions have expired.
+
 Clearing All Sessions
 ---------------------
 
@@ -1553,6 +1645,8 @@ Symfony to use your session handler instead of the default one:
 Keep reading the next sections to learn how to use the session handlers in
 practice to solve two common use cases: encrypting session information and
 defining read-only guest sessions.
+
+.. _session-encryption:
 
 Encryption of Session Data
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
