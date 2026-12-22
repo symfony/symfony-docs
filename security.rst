@@ -3659,6 +3659,10 @@ the firewall asks them to authenticate again instead of returning a 403 error::
         }
     }
 
+The firewall only reads this request on a vote that denies access, so it's
+ignored when the voter abstains (i.e. when ``voteOnAttribute()`` returns
+``null``).
+
 Always pass the denied attribute to this method. The checks made by the voter
 on other attributes (e.g. with ``isGranted()``) end up in the same access
 decision, so the firewall only asks for a new authentication when the attribute
