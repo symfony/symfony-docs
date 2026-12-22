@@ -350,9 +350,10 @@ to process response data in chunks for fully asynchronous applications.
 Authentication
 ~~~~~~~~~~~~~~
 
-The HTTP client supports different authentication mechanisms. They can be
-defined globally in the configuration (to apply them to all requests) and for
-each request (which overrides any global authentication):
+The HTTP client supports different authentication mechanisms. You can define them
+in a :ref:`scoped client <http-client-scoped-clients>` (to apply them to all the
+requests that match its scope) and for each request (which overrides the
+authentication of the client):
 
 .. configuration-block::
 
@@ -434,8 +435,54 @@ each request (which overrides any global authentication):
 .. note::
 
     The NTLM authentication mechanism requires using the cURL transport.
-    By using ``HttpClient::createForBaseUri()``, you ensure that the auth credentials
-    won't be sent to any hosts other than https://example.com/.
+
+.. _http-client-default-credentials:
+
+Restricting Credentials to a Base URI
+.....................................
+
+A client can make requests to any host, so credentials defined in its default
+options could be sent to unrelated hosts. This applies to the ``auth_basic``,
+``auth_bearer`` and ``auth_ntlm`` options and to the ``Authorization`` and
+``Cookie`` headers. To avoid this, create a client that only sends them to the
+given base URI::
+
+    use Symfony\Component\HttpClient\HttpClient;
+
+    // the token is only sent to https://api.example.com/
+    $client = HttpClient::createForBaseUri('https://api.example.com/', [
+        'auth_bearer' => $token,
+    ]);
+
+    // relative URLs are resolved against the base URI; this request includes the token
+    $response = $client->request('GET', 'articles');
+
+    // you can still make requests to other hosts; this request doesn't include the token
+    $response = $client->request('GET', 'https://example.org/');
+
+If the same credentials are valid for several base URIs, use the
+:method:`Symfony\\Component\\HttpClient\\ScopingHttpClient::forBaseUris` method::
+
+    use Symfony\Component\HttpClient\HttpClient;
+    use Symfony\Component\HttpClient\ScopingHttpClient;
+
+    // the token is sent to both base URIs; relative URLs use the first one
+    $client = ScopingHttpClient::forBaseUris(HttpClient::create(), [
+        'https://api.example.com/',
+        'https://backup.example.com/',
+    ], ['auth_bearer' => $token]);
+
+In clients created with ``HttpClient::create()``, default credentials belong to
+the origin (scheme, host and port) of the default ``base_uri`` option. Passing a
+different ``base_uri`` to the ``request()`` method doesn't change that origin. To
+authenticate a request to another origin, pass the credentials as options of
+that request.
+
+.. deprecated:: 8.3
+
+    Sending the credentials defined in the default options to an origin other
+    than the one of the default ``base_uri`` option, or without defining that
+    option, was deprecated in Symfony 8.3.
 
 .. _http-client-query-string:
 
@@ -535,6 +582,15 @@ Use the ``headers`` option to define the default headers added to all requests:
                 'User-Agent' => 'My Fancy App',
             ],
         ]);
+
+Don't define the ``Authorization`` and ``Cookie`` headers in ``default_options``,
+because they would be sent to every host. Define them in a
+:ref:`scoped client <http-client-scoped-clients>` instead.
+
+.. deprecated:: 8.3
+
+    Setting the ``Authorization`` and ``Cookie`` headers in the
+    ``default_options`` configuration was deprecated in Symfony 8.3.
 
 You can also set new headers or override the default ones for specific requests::
 
@@ -691,7 +747,8 @@ which integrates with the HttpClient component, or manually set
     use Symfony\Component\HttpClient\HttpClient;
     use Symfony\Component\HttpFoundation\Cookie;
 
-    $client = HttpClient::create([
+    // the cookies are only sent to https://example.com/
+    $client = HttpClient::createForBaseUri('https://example.com/', [
         'headers' => [
             // set one cookie as a name=value pair
             'Cookie' => 'flavor=chocolate',

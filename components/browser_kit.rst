@@ -424,7 +424,9 @@ dedicated web crawler or scraper such as `Goutte`_::
 
     You can also use HTTP client options like ``ciphers``, ``auth_basic`` and
     ``query``. They have to be passed as the default options argument to the
-    client which is used by the HTTP browser.
+    client which is used by the HTTP browser. If you pass credentials, create the
+    client with ``HttpClient::createForBaseUri()`` to
+    :ref:`restrict them to a base URI <http-client-default-credentials>`.
 
 Dealing with HTTP responses
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
