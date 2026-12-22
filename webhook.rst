@@ -406,6 +406,90 @@ attribute::
 The name passed to the ``AsRemoteEventConsumer`` attribute must match the
 routing name defined in your webhook configuration.
 
+.. _webhook-unhandled-remote-events:
+
+Reporting Unhandled Remote Events
+.................................
+
+Providers often send more event types than your consumer cares about (e.g.
+a new event type the provider started sending). To tell such events apart
+from the ones your consumer actually processed, throw an
+:class:`Symfony\\Component\\RemoteEvent\\Exception\\UnhandledRemoteEventException`::
+
+    // src/RemoteEvent/AcmeWebhookConsumer.php
+    namespace App\RemoteEvent;
+
+    use Symfony\Component\RemoteEvent\Attribute\AsRemoteEventConsumer;
+    use Symfony\Component\RemoteEvent\Consumer\ConsumerInterface;
+    use Symfony\Component\RemoteEvent\Exception\UnhandledRemoteEventException;
+    use Symfony\Component\RemoteEvent\RemoteEvent;
+
+    #[AsRemoteEventConsumer('acme_webhook')]
+    final class AcmeWebhookConsumer implements ConsumerInterface
+    {
+        public function consume(RemoteEvent $event): void
+        {
+            if (!\in_array($event->getName(), ['issues', 'pull_request'], true)) {
+                // the second argument is an optional custom message
+                throw new UnhandledRemoteEventException($event);
+            }
+
+            // ...
+        }
+    }
+
+This exception is caught by the handler of the
+:class:`Symfony\\Component\\RemoteEvent\\Messenger\\ConsumeRemoteEventMessage`,
+so the message is considered handled: it is not retried and it is not sent
+to the failure transport. Any other exception thrown by the consumer is
+rethrown as before.
+
+When an event dispatcher is available, the handler dispatches one of these
+events after calling the consumer:
+
+:class:`Symfony\\Component\\RemoteEvent\\Messenger\\RemoteEventConsumedEvent`
+    Dispatched when the consumer returned normally. It provides the consumer
+    name (``getType()``) and the remote event (``getEvent()``).
+
+:class:`Symfony\\Component\\RemoteEvent\\Messenger\\RemoteEventUnhandledEvent`
+    Dispatched when the consumer threw an ``UnhandledRemoteEventException``.
+    In addition to ``getType()`` and ``getEvent()``, it provides the thrown
+    exception (``getException()``).
+
+No event is dispatched when the consumer throws any other exception. Listen
+to these events, for example, to log the remote events your application
+ignores::
+
+    // src/EventListener/UnhandledRemoteEventListener.php
+    namespace App\EventListener;
+
+    use Psr\Log\LoggerInterface;
+    use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
+    use Symfony\Component\RemoteEvent\Messenger\RemoteEventUnhandledEvent;
+
+    #[AsEventListener]
+    final class UnhandledRemoteEventListener
+    {
+        public function __construct(
+            private LoggerInterface $logger,
+        ) {
+        }
+
+        public function __invoke(RemoteEventUnhandledEvent $event): void
+        {
+            $this->logger->info('Remote event "{name}" of "{type}" was not handled: {reason}', [
+                'name' => $event->getEvent()->getName(),
+                'type' => $event->getType(),
+                'reason' => $event->getException()->getMessage(),
+            ]);
+        }
+    }
+
+.. versionadded:: 8.3
+
+    The ``UnhandledRemoteEventException``, ``RemoteEventConsumedEvent`` and
+    ``RemoteEventUnhandledEvent`` classes were introduced in Symfony 8.3.
+
 Asynchronous Consuming
 ......................
 
