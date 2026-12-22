@@ -978,17 +978,19 @@ By default, the command updates the files of all the
     # update the files stored in other directories
     $ php bin/console translation:update-xliff-sources translations/ src/translations/
 
-    # write XLIFF 2.0 files instead of the default XLIFF 1.2 files
-    $ php bin/console translation:update-xliff-sources --format xlf20
+    # write XLIFF 2.2 files instead of the default XLIFF 1.2 files
+    # (you can also use xlf20 and xlf21)
+    $ php bin/console translation:update-xliff-sources --format xlf22
 
 .. warning::
 
     When any source of a locale changes, the command rewrites all the files of
     that locale in that directory as ``.xlf`` files, using the XLIFF version
-    set in the ``--format`` option. If your files use XLIFF 2.0, pass
-    ``--format xlf20`` or the command converts them to XLIFF 1.2. If the locale
-    also has files in other formats (e.g. YAML), the command creates ``.xlf``
-    files with the same messages next to them.
+    set in the ``--format`` option. If your files use another version than
+    XLIFF 1.2, pass the matching format or the command converts them (read more
+    about :ref:`selecting the XLIFF version <reference-xliff-version>`). If the
+    locale also has files in other formats (e.g. YAML), the command creates
+    ``.xlf`` files with the same messages next to them.
 
 .. versionadded:: 8.2
 
