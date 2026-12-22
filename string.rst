@@ -41,13 +41,22 @@ They need complex encoding standards such as `Unicode`_ and concepts like
 The following image displays the bytes, code points and grapheme clusters for
 the same word written in English (``hello``) and Hindi (``नमस्ते``):
 
-.. image:: /_images/components/string/bytes-points-graphemes.png
-    :alt: Each letter in "hello" is made up of one byte, one code point and one grapheme cluster. In the Hindi translation, the first two letters ("नम") take up three bytes, one code point and one grapheme cluster. The last letters ("स्ते") each take up six bytes, two code points and one grapheme cluster.
+.. raw:: html
+
+    <object data="_images/components/string/bytes-points-graphemes.svg" type="image/svg+xml"
+        alt="Each letter of &quot;hello&quot; is one grapheme cluster, one code point and one byte. The Hindi word has three grapheme clusters, six code points and eighteen bytes. This is described in detail below the image."
+    ></object>
+
+Each letter of ``hello`` is one grapheme cluster made of one code point stored
+in one byte. In the Hindi word, ``न`` and ``म`` are made of one code point and
+three bytes each, whereas ``स्ते`` is a single grapheme cluster made of four code
+points stored in twelve bytes.
 
 The rules to split a string into grapheme clusters can change between Unicode
-versions. For example, recent versions treat ``स्ते`` as a single grapheme cluster,
-so ``नमस्ते`` has three clusters instead of the four shown in the image. The result
-in your application depends on the Unicode version used by your PHP installation.
+versions. For example, older versions split ``स्ते`` into two grapheme clusters
+(``स्`` and ``ते``), so ``नमस्ते`` has four clusters instead of the three shown in the
+image. The result in your application depends on the Unicode version used by
+your PHP installation.
 
 Usage
 -----
