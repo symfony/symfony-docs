@@ -3217,7 +3217,8 @@ Other Events
     Dispatched after authentication was fully successful only when the authenticator
     implements :class:`Symfony\\Component\\Security\\Http\\Authenticator\\InteractiveAuthenticatorInterface`,
     which indicates login requires explicit user action (e.g. a login form).
-    Listeners to this event can modify the response sent back to the user.
+    Listeners to this event can't modify the response sent back to the user;
+    use ``LoginSuccessEvent`` for that.
 
 :class:`Symfony\\Component\\Security\\Http\\Event\\LogoutEvent`
     Dispatched just before a user logs out of your application. See
@@ -3228,8 +3229,8 @@ Other Events
     password was changed. See :ref:`user_session_refresh`.
 
 :class:`Symfony\\Component\\Security\\Http\\Event\\SwitchUserEvent`
-    Dispatched after impersonation is completed. See
-    :doc:`/security/impersonating_user`.
+    Dispatched just before impersonation is completed and just before it is
+    exited. See :doc:`/security/impersonating_user`.
 
 Frequently Asked Questions
 --------------------------
