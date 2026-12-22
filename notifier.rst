@@ -95,6 +95,9 @@ Service
 `GoIP`_             **Install**: ``composer require symfony/go-ip-notifier`` \
                     **DSN**: ``goip://USERNAME:PASSWORD@HOST:80?sim_slot=SIM_SLOT`` \
                     **Webhook support**: No
+`GoSMS`_            **Install**: ``composer require symfony/go-sms-notifier`` \
+                    **DSN**: ``gosms://CLIENT_ID:CLIENT_SECRET@default?channel=CHANNEL`` \
+                    **Webhook support**: No
 `Infobip`_          **Install**: ``composer require symfony/infobip-notifier`` \
                     **DSN**: ``infobip://AUTH_TOKEN@HOST?from=FROM`` \
                     **Webhook support**: No
@@ -222,6 +225,10 @@ Service
 .. versionadded:: 8.2
 
     The ``SMS Proxima`` integration was introduced in Symfony 8.2.
+
+.. versionadded:: 8.3
+
+    The ``GoSMS`` integration was introduced in Symfony 8.3.
 
 .. tip::
 
@@ -1351,6 +1358,7 @@ is dispatched. Listeners receive a
 .. _`GatewayApi`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/GatewayApi/README.md
 .. _`GoIP`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/GoIP/README.md
 .. _`GoogleChat`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/GoogleChat/README.md
+.. _`GoSMS`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/GoSms/README.md
 .. _`Infobip`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/Infobip/README.md
 .. _`Instagram`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/Instagram/README.md
 .. _`Iqsms`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/Iqsms/README.md
