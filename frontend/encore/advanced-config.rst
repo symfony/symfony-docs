@@ -192,7 +192,7 @@ To inject this service into your class, use the ``bind`` option:
 
     # config/services.yaml
     services:
-        _defaults
+        _defaults:
             bind:
                 Symfony\WebpackEncoreBundle\Asset\EntrypointLookupInterface $entryPointLookupEmail: '@webpack_encore.entrypoint_lookup[email]'
 
