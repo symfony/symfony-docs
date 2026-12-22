@@ -2517,6 +2517,8 @@ You can also use a lower-level
 service. It does the same thing as ``Security``, but allows you to type-hint a
 more-specific interface.
 
+.. _security-allow-unsecured-access:
+
 Allowing Unsecured Access (i.e. Anonymous Users)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -2641,6 +2643,9 @@ like this:
 * ``IS_IMPERSONATOR``: When the current user is
   :doc:`impersonating </security/impersonating_user>` another user in this
   session, this attribute will match.
+
+See :doc:`/reference/security_attributes` for all the attributes that
+Symfony provides.
 
 .. _user_session_refresh:
 
