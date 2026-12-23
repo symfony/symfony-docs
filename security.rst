@@ -3204,6 +3204,14 @@ the login page):
             ],
         ]);
 
+.. deprecated:: 8.3
+
+    Denying access to a request that matches an ``access_control`` rule requiring
+    only ``PUBLIC_ACCESS`` was deprecated in Symfony 8.3. Starting in Symfony 9.0,
+    such rules will always grant access. To block these requests, use a listener
+    for the :ref:`kernel.request event <component-http-kernel-kernel-request>`.
+    This change doesn't affect direct calls to ``isGranted('PUBLIC_ACCESS')``.
+
 Granting Anonymous Users Access in a Custom Voter
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
