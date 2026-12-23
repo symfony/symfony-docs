@@ -399,7 +399,7 @@ Service
 `Twitter`_                               **Install**: ``composer require symfony/twitter-notifier`` \
                                          **DSN**: ``twitter://API_KEY:API_SECRET:ACCESS_TOKEN:ACCESS_SECRET@default``
 `Zendesk`_                               **Install**: ``composer require symfony/zendesk-notifier`` \
-                                         **DSN**: ``zendesk://EMAIL:TOKEN@SUBDOMAIN``
+                                         **DSN**: ``zendesk://EMAIL:TOKEN@SUBDOMAIN.zendesk.com``
 `Zulip`_                                 **Install**: ``composer require symfony/zulip-notifier`` \
                                          **DSN**: ``zulip://EMAIL:TOKEN@HOST?channel=CHANNEL``
 ======================================   =====================================================================================
@@ -625,7 +625,7 @@ Service
 `OneSignal`_     **Install**: ``composer require symfony/one-signal-notifier`` \
                  **DSN**: ``onesignal://APP_ID:API_KEY@default?defaultRecipientId=DEFAULT_RECIPIENT_ID``
 `PagerDuty`_     **Install**: ``composer require symfony/pager-duty-notifier`` \
-                 **DSN**: ``pagerduty://TOKEN@SUBDOMAIN``
+                 **DSN**: ``pagerduty://TOKEN@SUBDOMAIN.pagerduty.com``
 `Pushover`_      **Install**: ``composer require symfony/pushover-notifier`` \
                  **DSN**: ``pushover://USER_KEY:APP_TOKEN@default``
 `Pushy`_         **Install**: ``composer require symfony/pushy-notifier`` \
