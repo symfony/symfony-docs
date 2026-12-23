@@ -1716,7 +1716,7 @@ the following options will be guessed too:
 
 ``maxlength``
     If the field is some sort of text field, then the ``maxlength`` option attribute
-    is guessed from the validation constraints (if ``Length`` or ``Range`` is used)
+    is guessed from the validation constraints (if ``Length`` is used)
     or from the :doc:`Doctrine </doctrine>` metadata (via the field's length).
 
 If you'd like to change one of the guessed values, override it in the options field array::
