@@ -44,6 +44,8 @@ you're creating a video platform and want to validate uploaded video files::
     This constraint requires the ``ffprobe`` binary to be installed and accessible
     on your system. The constraint uses ``ffprobe`` to extract video metadata.
     You can install it as part of the `FFmpeg package`_.
+    The constraint also requires the
+    :doc:`Process component </components/process>`.
 
 Options
 -------
