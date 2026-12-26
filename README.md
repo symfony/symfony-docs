@@ -27,8 +27,8 @@ We love contributors! For more information on how you can contribute, please rea
 the [Symfony Docs Contributing Guide](https://symfony.com/doc/current/contributing/documentation/overview.html).
 
 > [!IMPORTANT]
-> Use `6.4` branch as the base of your pull requests, unless you are documenting a
-> feature that was introduced *after* Symfony 6.4 (e.g. in Symfony 7.2).
+> Use `7.4` branch as the base of your pull requests, unless you are documenting a
+> feature that was introduced *after* Symfony 7.4 (e.g. in Symfony 8.2).
 
 Build Documentation Locally
 ---------------------------
