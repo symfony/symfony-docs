@@ -30,8 +30,23 @@ email for confirmation):
   ``Mock`` in their name or classes in the ``Test`` namespace);
 
 * Any fix that can be classified as **security hardening** like route
-  enumeration, login throttling bypasses, denial of service attacks, timing
-  attacks, or lack of ``SensitiveParameter`` attributes.
+  enumeration, login throttling bypasses, timing attacks, lack of
+  ``SensitiveParameter`` attributes, or denial of service attacks that PHP stops
+  by itself (see below).
+
+A denial of service is a security issue when untrusted input can reach the code
+in a default or documented configuration and, for example:
+
+* the PHP process crashes, or its memory runs out outside of ``memory_limit``;
+* a payload of a few kilobytes takes seconds to process, because the cost grows
+  faster than quadratically with the size of the payload;
+* the payload bypasses a limit that the code sets on purpose;
+* nothing stops the processing, like in a Messenger worker that sends emails.
+
+It is a security hardening when the cost grows quadratically at most,
+``max_execution_time`` stops the request and the memory stays within
+``memory_limit``. A PHP error that ends a single request is not a denial of
+service.
 
 In any case, the core team has the final decision on which issues are
 considered security vulnerabilities.
