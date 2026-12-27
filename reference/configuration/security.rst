@@ -1379,15 +1379,19 @@ Symfony choose the best available algorithm:
     .. code-block:: php
 
         // config/packages/security.php
-        use Symfony\Config\SecurityConfig;
+        namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
-        return static function (SecurityConfig $security): void {
-            $security->firewall('main');
-            // ...
+        use App\Entity\User;
 
-            $security->passwordHasher('App\Entity\User')
-                ->algorithm('auto');
-        };
+        return App::config([
+            'security' => [
+                // ...
+
+                'password_hashers' => [
+                    User::class => 'auto',
+                ],
+            ],
+        ]);
 
 Or use the expanded syntax to configure additional options:
 
@@ -1406,16 +1410,22 @@ Or use the expanded syntax to configure additional options:
     .. code-block:: php
 
         // config/packages/security.php
-        use Symfony\Config\SecurityConfig;
+        namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
-        return static function (SecurityConfig $security): void {
-            $security->firewall('main');
-            // ...
+        use App\Entity\User;
 
-            $security->passwordHasher('App\Entity\User')
-                ->algorithm('auto')
-                ->cost(15);
-        };
+        return App::config([
+            'security' => [
+                // ...
+
+                'password_hashers' => [
+                    User::class => [
+                        'algorithm' => 'auto',
+                        'cost' => 15,
+                    ],
+                ],
+            ],
+        ]);
 
 algorithm
 ~~~~~~~~~

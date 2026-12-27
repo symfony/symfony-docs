@@ -1439,18 +1439,22 @@ You can configure the cache pool or provide a
     .. code-block:: php
 
         // config/packages/security.php
-        use Symfony\Config\SecurityConfig;
+        namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
-        return static function (SecurityConfig $security): void {
-            $mainFirewall = $security->firewall('main');
-
-            $mainFirewall->loginThrottling()
-                // use a specific cache pool for storing limiter state
-                ->cachePool('cache.rate_limiter')
-                // or use a custom storage service (takes precedence over cache_pool)
-                // ->storageService('app.my_custom_storage')
-            ;
-        };
+        return App::config([
+            'security' => [
+                'firewalls' => [
+                    'main' => [
+                        'login_throttling' => [
+                            // use a specific cache pool for storing limiter state
+                            'cache_pool' => 'cache.rate_limiter',
+                            // or use a custom storage service (takes precedence over cache_pool)
+                            // 'storage_service' => 'app.my_custom_storage',
+                        ],
+                    ],
+                ],
+            ],
+        ]);
 
 Login attempts are limited to ``max_attempts`` (default: 5)
 failed requests for ``IP address + username`` and ``5 * max_attempts``
@@ -1539,22 +1543,20 @@ and set the ``limiter`` option to its service ID:
                     ],
                 ],
             ],
-            new ServicesConfig(
-                services: [
-                    // our custom login rate limiter
-                    'app.login_rate_limiter' => [
-                        'class' => DefaultLoginRateLimiter::class,
-                        'arguments' => [
-                            // globalFactory is the limiter for IP
-                            '$globalFactory' => service('limiter.ip_login'),
-                            // localFactory is the limiter for username+IP
-                            '$localFactory' => service('limiter.username_ip_login'),
-                            // secret is the app secret
-                            '$secret' => param('kernel.secret'),
-                        ],
+            'services' => [
+                // our custom login rate limiter
+                'app.login_rate_limiter' => [
+                    'class' => DefaultLoginRateLimiter::class,
+                    'arguments' => [
+                        // globalFactory is the limiter for IP
+                        '$globalFactory' => service('limiter.ip_login'),
+                        // localFactory is the limiter for username+IP
+                        '$localFactory' => service('limiter.username_ip_login'),
+                        // secret is the app secret
+                        '$secret' => param('kernel.secret'),
                     ],
                 ],
-            ),
+            ],
             'security' => [
                 'firewalls' => [
                     'main' => [

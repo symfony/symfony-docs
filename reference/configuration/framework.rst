@@ -507,13 +507,15 @@ Can be a simple array of paths or an associative array of
     .. code-block:: php
 
         // config/packages/asset_mapper.php
-        use Symfony\Config\FrameworkConfig;
+        namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
-        return static function (FrameworkConfig $framework): void {
-            $framework->assetMapper()
-                ->path('assets/', null)
-            ;
-        };
+        return App::config([
+            'framework' => [
+                'asset_mapper' => [
+                    'paths' => ['assets/'],
+                ],
+            ],
+        ]);
 
 excluded_patterns
 .................
@@ -2313,14 +2315,14 @@ specific list of methods, only those methods will be allowed as overrides:
     .. code-block:: php
 
         // config/packages/framework.php
-        use Symfony\Config\FrameworkConfig;
+        namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
-        return static function (FrameworkConfig $framework): void {
-            $framework
-                ->httpMethodOverride(true)
-                ->allowedHttpMethodOverride(['PUT', 'PATCH', 'DELETE'])
-            ;
-        };
+        return App::config([
+            'framework' => [
+                'http_method_override' => true,
+                'allowed_http_method_override' => ['PUT', 'PATCH', 'DELETE'],
+            ],
+        ]);
 
 This security feature is useful for making your application more secure by
 explicitly defining which methods can be tunneled through POST requests. For
@@ -2630,18 +2632,21 @@ will also be sent to the address(es) defined in ``recipients``.
     .. code-block:: php
 
         // config/packages/mailer.php
-        use Symfony\Config\FrameworkConfig;
+        namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
-        return static function (FrameworkConfig $framework): void {
-            $framework->mailer()
-                ->envelope()
-                    ->recipients(['youremail@example.com'])
-                    ->allowedRecipients([
-                        'internal@example.com',
-                        'internal-.*@example.(com|fr)',
-                    ])
-            ;
-        };
+        return App::config([
+            'framework' => [
+                'mailer' => [
+                    'envelope' => [
+                        'recipients' => ['youremail@example.com'],
+                        'allowed_recipients' => [
+                            'internal@example.com',
+                            'internal-.*@example.(com|fr)',
+                        ],
+                    ],
+                ],
+            ],
+        ]);
 
 .. _mailer-headers:
 
@@ -4295,19 +4300,22 @@ wrapping strings with brackets, etc.):
     .. code-block:: php
 
         // config/packages/translation.php
-        use Symfony\Config\FrameworkConfig;
+        namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
-        return static function (FrameworkConfig $framework): void {
-            $framework->translator()
-                ->pseudoLocalization()
-                    ->enabled(true)
-                    ->accents(true)
-                    ->brackets(true)
-                    ->expansionFactor(1.0)
-                    ->parseHtml(false)
-                    ->localizableHtmlAttributes([])
-            ;
-        };
+        return App::config([
+            'framework' => [
+                'translator' => [
+                    'pseudo_localization' => [
+                        'enabled' => true,
+                        'accents' => true,
+                        'brackets' => true,
+                        'expansion_factor' => 1.0,
+                        'parse_html' => false,
+                        'localizable_html_attributes' => [],
+                    ],
+                ],
+            ],
+        ]);
 
 enabled
 """""""
@@ -4586,11 +4594,13 @@ Defines the Doctrine entities that will be inspected to add
 
         return App::config([
             'framework' => [
-                'auto_mapping' => [
-                    // an empty array means that all entities that belong to that
-                    // namespace will add automatic validation
-                    'App\\Entity\\' => [],
-                    'Foo\\' => [SomeEntity::class, AnotherEntity::class],
+                'validation' => [
+                    'auto_mapping' => [
+                        // an empty array means that all entities that belong to that
+                        // namespace will add automatic validation
+                        'App\\Entity\\' => [],
+                        'Foo\\' => [SomeEntity::class, AnotherEntity::class],
+                    ],
                 ],
             ],
         ]);
@@ -4769,14 +4779,18 @@ The transport name is the key and the DSN is the value:
     .. code-block:: php
 
         // config/packages/notifier.php
-        use Symfony\Config\FrameworkConfig;
+        namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
-        return static function (FrameworkConfig $framework): void {
-            $framework->notifier()
-                ->chatterTransport('slack', '%env(SLACK_DSN)%')
-                ->chatterTransport('telegram', '%env(TELEGRAM_DSN)%')
-            ;
-        };
+        return App::config([
+            'framework' => [
+                'notifier' => [
+                    'chatter_transports' => [
+                        'slack' => env('SLACK_DSN'),
+                        'telegram' => env('TELEGRAM_DSN'),
+                    ],
+                ],
+            ],
+        ]);
 
 texter_transports
 .................
@@ -4799,13 +4813,17 @@ The transport name is the key and the DSN is the value:
     .. code-block:: php
 
         // config/packages/notifier.php
-        use Symfony\Config\FrameworkConfig;
+        namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
-        return static function (FrameworkConfig $framework): void {
-            $framework->notifier()
-                ->texterTransport('twilio', '%env(TWILIO_DSN)%')
-            ;
-        };
+        return App::config([
+            'framework' => [
+                'notifier' => [
+                    'texter_transports' => [
+                        'twilio' => env('TWILIO_DSN'),
+                    ],
+                ],
+            ],
+        ]);
 
 channel_policy
 ..............
@@ -4832,16 +4850,20 @@ and the value is an array of channel names:
     .. code-block:: php
 
         // config/packages/notifier.php
-        use Symfony\Config\FrameworkConfig;
+        namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
-        return static function (FrameworkConfig $framework): void {
-            $framework->notifier()
-                ->channelPolicy('urgent', ['sms', 'chat/slack', 'email'])
-                ->channelPolicy('high', ['chat/slack'])
-                ->channelPolicy('medium', ['browser'])
-                ->channelPolicy('low', ['browser'])
-            ;
-        };
+        return App::config([
+            'framework' => [
+                'notifier' => [
+                    'channel_policy' => [
+                        'urgent' => ['sms', 'chat/slack', 'email'],
+                        'high' => ['chat/slack'],
+                        'medium' => ['browser'],
+                        'low' => ['browser'],
+                    ],
+                ],
+            ],
+        ]);
 
 admin_recipients
 ................
@@ -4865,19 +4887,18 @@ can have an ``email`` and/or a ``phone`` number:
     .. code-block:: php
 
         // config/packages/notifier.php
-        use Symfony\Config\FrameworkConfig;
+        namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
-        return static function (FrameworkConfig $framework): void {
-            $framework->notifier()
-                ->adminRecipient()
-                    ->email('admin@example.com')
-            ;
-            $framework->notifier()
-                ->adminRecipient()
-                    ->email('lead@example.com')
-                    ->phone('+1555123456')
-            ;
-        };
+        return App::config([
+            'framework' => [
+                'notifier' => [
+                    'admin_recipients' => [
+                        ['email' => 'admin@example.com'],
+                        ['email' => 'lead@example.com', 'phone' => '+1555123456'],
+                    ],
+                ],
+            ],
+        ]);
 
 message_bus
 ...........
@@ -4900,13 +4921,15 @@ through the bus:
     .. code-block:: php
 
         // config/packages/notifier.php
-        use Symfony\Config\FrameworkConfig;
+        namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
-        return static function (FrameworkConfig $framework): void {
-            $framework->notifier()
-                ->messageBus(false)
-            ;
-        };
+        return App::config([
+            'framework' => [
+                'notifier' => [
+                    'message_bus' => false,
+                ],
+            ],
+        ]);
 
 .. seealso::
 

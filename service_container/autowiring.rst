@@ -846,6 +846,8 @@ PHP class. Passing ``true`` as the third argument switches the wrapper from a
 .. code-block:: php
 
     // config/services.php
+    namespace Symfony\Component\DependencyInjection\Loader\Configurator;
+
     use App\Service\MessageGenerator;
     use Symfony\Component\DependencyInjection\Argument\EnvClosureArgument;
 

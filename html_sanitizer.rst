@@ -437,17 +437,22 @@ children are kept and processed. You can still drop specific elements when neede
     .. code-block:: php
 
         // config/packages/framework.php
-        use Symfony\Config\FrameworkConfig;
+        namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
-        return static function (FrameworkConfig $framework): void {
-            $framework->htmlSanitizer()
-                ->sanitizer('app.post_sanitizer')
-                    // remove unconfigured elements, but process their children
-                    ->defaultAction('block')
-                    // remove <figure> and its children
-                    ->dropElement('figure')
-            ;
-        };
+        return App::config([
+            'framework' => [
+                'html_sanitizer' => [
+                    'sanitizers' => [
+                        'app.post_sanitizer' => [
+                            // remove unconfigured elements, but process their children
+                            'default_action' => 'block',
+                            // remove <figure> and its children
+                            'drop_elements' => ['figure'],
+                        ],
+                    ],
+                ],
+            ],
+        ]);
 
     .. code-block:: php-standalone
 

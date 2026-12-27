@@ -53,18 +53,20 @@ The following constraints ensure that:
             properties:
                 password:
                     - AtLeastOneOf:
-                        - Regex:
-                            pattern: '/#/'
-                        - Length:
-                            min: 10
+                        constraints:
+                            - Regex:
+                                pattern: '/#/'
+                            - Length:
+                                min: 10
                 grades:
                     - AtLeastOneOf:
-                        - Count:
-                            min: 3
-                        - All:
-                            constraints:
-                                - GreaterThanOrEqual:
-                                    value: 5
+                        constraints:
+                            - Count:
+                                min: 3
+                            - All:
+                                constraints:
+                                    - GreaterThanOrEqual:
+                                        value: 5
 
     .. code-block:: xml
 

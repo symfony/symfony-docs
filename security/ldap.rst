@@ -516,6 +516,8 @@ Register ``MemberOfRoles`` as a service with your role mapping, then point
     .. code-block:: php
 
         // config/services.php
+        namespace Symfony\Component\DependencyInjection\Loader\Configurator;
+
         use Symfony\Component\Ldap\Security\MemberOfRoles;
 
         return function (ContainerConfigurator $container): void {

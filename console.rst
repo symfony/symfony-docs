@@ -1470,16 +1470,20 @@ the console handler to only output logs when the console is interactive:
     .. code-block:: php
 
         // config/packages/dev/monolog.php
-        use Symfony\Config\MonologConfig;
+        namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
-        return static function (MonologConfig $monolog): void {
-            $monolog->handler('console')
-                ->type('console')
-                ->processPsr3Messages(false)
-                ->interactiveOnly(true)
-                ->channels()->elements(['!event', '!doctrine', '!console'])
-            ;
-        };
+        return App::config([
+            'monolog' => [
+                'handlers' => [
+                    'console' => [
+                        'type' => 'console',
+                        'process_psr_3_messages' => false,
+                        'channels' => ['!event', '!doctrine', '!console'],
+                        'interactive_only' => true,
+                    ],
+                ],
+            ],
+        ]);
 
 When ``interactive_only`` is set to ``true``, the console handler will only
 output logs and prevent propagation to other handlers when the command is

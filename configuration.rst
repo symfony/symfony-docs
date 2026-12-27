@@ -1086,9 +1086,10 @@ Then register the factory in the service configuration:
 
         return App::config([
             'services' => [
-                SomeClient::class => service()
-                    ->factory([ClientFactory::class, 'create'])
-                    ->args([env('DATABASE_DSN')]),
+                SomeClient::class => [
+                    'factory' => [ClientFactory::class, 'create'],
+                    'arguments' => [env('DATABASE_DSN')],
+                ],
             ],
         ]);
 
