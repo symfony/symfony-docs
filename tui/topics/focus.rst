@@ -87,6 +87,15 @@ changing the cursor shape::
         new Style(cursorShape: CursorShape::Bar),
     );
 
+The ``Block``, ``Underline`` and ``Bar`` shapes blink, which can distract some
+users or cause accessibility problems. Use ``SteadyBlock``,
+``SteadyUnderline`` or ``SteadyBar`` to display a cursor that doesn't blink.
+
+.. versionadded:: 8.3
+
+    The ``SteadyBlock``, ``SteadyUnderline`` and ``SteadyBar`` cursor shapes
+    were introduced in Symfony 8.3.
+
 **Combine FQCN and state selectors** when you want to target all
 instances of a widget type::
 
