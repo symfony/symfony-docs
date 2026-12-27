@@ -335,22 +335,22 @@ create your own encoder::
 
     class NeonEncoder implements EncoderInterface, DecoderInterface
     {
-        public function encode($data, string $format, array $context = [])
+        public function encode(mixed $data, string $format, array $context = []): string
         {
             return Neon::encode($data);
         }
 
-        public function supportsEncoding(string $format)
+        public function supportsEncoding(string $format): bool
         {
             return 'neon' === $format;
         }
 
-        public function decode(string $data, string $format, array $context = [])
+        public function decode(string $data, string $format, array $context = []): mixed
         {
             return Neon::decode($data);
         }
 
-        public function supportsDecoding(string $format)
+        public function supportsDecoding(string $format): bool
         {
             return 'neon' === $format;
         }

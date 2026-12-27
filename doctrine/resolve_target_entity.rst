@@ -44,7 +44,7 @@ A ``Customer`` entity::
     // src/Entity/Customer.php
     namespace App\Entity;
 
-    use App\Entity\CustomerInterface as BaseCustomer;
+    use App\Model\BaseCustomer;
     use App\Model\InvoiceSubjectInterface;
     use Doctrine\ORM\Mapping as ORM;
 

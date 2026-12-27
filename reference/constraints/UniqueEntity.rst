@@ -575,12 +575,12 @@ do not trigger a violation.
 
             public static function loadValidatorMetadata(ClassMetadata $metadata)
             {
-                $metadata->addConstraint(new UniqueEntity([
-                    'fields' => 'email',
-                    'entityClass' => User::class,
+                $metadata->addConstraint(new UniqueEntity(
+                    fields: 'email',
+                    entityClass: User::class,
                     // 'id' is the name of the Doctrine entity field used as the primary key
-                    'identifierFieldNames' => ['id']
-                ]));
+                    identifierFieldNames: ['id'],
+                ));
 
                 // ...
             }
@@ -682,11 +682,11 @@ You can configure the ``UniqueEntity`` constraint as follows:
 
             public static function loadValidatorMetadata(ClassMetadata $metadata)
             {
-                $metadata->addConstraint(new UniqueEntity([
-                    'fields' => ['name' => 'username'],
-                    'entityClass' => User::class,
-                    'identifierFieldNames' => ['uid' => 'id'],
-                ]));
+                $metadata->addConstraint(new UniqueEntity(
+                    fields: ['name' => 'username'],
+                    entityClass: User::class,
+                    identifierFieldNames: ['uid' => 'id'],
+                ));
             }
         }
 

@@ -220,7 +220,7 @@ dates. If you want to fix the timezone, append it to the date string:
 
             public static function loadValidatorMetadata(ClassMetadata $metadata): void
             {
-                $metadata->addPropertyConstraint('age', new Assert\LessThan('today UTC'));
+                $metadata->addPropertyConstraint('dateOfBirth', new Assert\LessThan('today UTC'));
             }
         }
 

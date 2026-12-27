@@ -499,12 +499,12 @@ Sometimes, adder and remover methods don't use the standard ``add`` or ``remove`
     use Symfony\Component\PropertyInfo\Extractor\ReflectionExtractor;
     use Symfony\Component\PropertyAccess\PropertyAccessor;
 
-    $list = new Team();
+    $team = new Team();
     $reflectionExtractor = new ReflectionExtractor(null, null, ['join', 'leave']);
     $propertyAccessor = new PropertyAccessor(PropertyAccessor::DISALLOW_MAGIC_METHODS, PropertyAccessor::THROW_ON_INVALID_PROPERTY_PATH, null, $reflectionExtractor, $reflectionExtractor);
-    $propertyAccessor->setValue($person, 'team', ['kevin', 'wouter']);
+    $propertyAccessor->setValue($team, 'team', ['kevin', 'wouter']);
 
-    var_dump($person->getTeam()); // ['kevin', 'wouter']
+    var_dump($team->getTeam()); // ['kevin', 'wouter']
 
 Instead of calling ``add<SingularOfThePropertyName>()`` and ``remove<SingularOfThePropertyName>()``, the PropertyAccess
 component will call the ``join<SingularOfThePropertyName>()`` and ``leave<SingularOfThePropertyName>()`` methods.

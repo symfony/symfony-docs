@@ -902,7 +902,7 @@ The ``potentiallySpamUser`` property will now never be serialized:
         // $json contains {"name":"Jane Doe","age":32,"sportsperson":false}
 
         $person1 = $serializer->deserialize(
-            '{"name":"Jane Doe","age":32,"sportsperson":false","potentiallySpamUser":false}',
+            '{"name":"Jane Doe","age":32,"sportsperson":false,"potentiallySpamUser":false}',
             Person::class,
             'json'
         );
@@ -931,7 +931,7 @@ The ``potentiallySpamUser`` property will now never be serialized:
         // $json contains {"name":"Jane Doe","age":32,"sportsperson":false}
 
         $person1 = $serializer->deserialize(
-            '{"name":"Jane Doe","age":32,"sportsperson":false","potentiallySpamUser":false}',
+            '{"name":"Jane Doe","age":32,"sportsperson":false,"potentiallySpamUser":false}',
             Person::class,
             'json'
         );
@@ -2487,7 +2487,7 @@ context (or the default context specified in ``framework.yaml``)::
     $mother = new Person('Sophie', $grandmother);
     $child = new Person('Joe', $mother);
 
-    $jsonContent = $serializer->serialize($child, null, [
+    $jsonContent = $serializer->serialize($child, 'json', [
         AbstractObjectNormalizer::ENABLE_MAX_DEPTH => true
     ]);
     // $jsonContent contains {"name":"Joe","mother":{"name":"Sophie"}}
@@ -2510,7 +2510,7 @@ identifier of the next nested object, instead of omitting the property::
         return $innerObject instanceof Person ? $innerObject->getName() : null;
     };
 
-    $jsonContent = $serializer->serialize($child, null, [
+    $jsonContent = $serializer->serialize($child, 'json', [
         AbstractObjectNormalizer::ENABLE_MAX_DEPTH => true,
         AbstractObjectNormalizer::MAX_DEPTH_HANDLER => $maxDepthHandler,
     ]);

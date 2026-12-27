@@ -704,7 +704,7 @@ different class, do it explicitly using ``ClockMock::register(MyClass::class)``:
 
     class MyClass
     {
-        public function getTimeInHours(): void
+        public function getTimeInHours(): float
         {
             return time() / 3600;
         }

@@ -72,7 +72,7 @@ write your own CSV receiver::
     use Symfony\Component\Messenger\Envelope;
     use Symfony\Component\Messenger\Exception\MessageDecodingFailedException;
     use Symfony\Component\Messenger\Transport\Receiver\ReceiverInterface;
-    use Symfony\Component\Serializer\SerializerInterface;
+    use Symfony\Component\Messenger\Transport\Serialization\SerializerInterface;
 
     class NewOrdersFromCsvFileReceiver implements ReceiverInterface
     {

@@ -589,16 +589,16 @@ relative_path
 ``path``
     **type**: ``string``
 
-Returns the relative path from the passed absolute URL. For example, assume
+Returns the relative path from the passed absolute path. For example, assume
 you're on the following page in your app:
 ``http://example.com/products/hover-board``.
 
 .. code-block:: twig
 
-    {{ relative_path('http://example.com/human.txt') }}
+    {{ relative_path('/human.txt') }}
     {# ../human.txt #}
 
-    {{ relative_path('http://example.com/products/products_icon.png') }}
+    {{ relative_path('/products/products_icon.png') }}
     {# products_icon.png #}
 
 .. _reference-twig-function-render:

@@ -192,7 +192,7 @@ Documentation Block
 Extractors that implement :class:`Symfony\\Component\\PropertyInfo\\PropertyDocBlockExtractorInterface`
 can provide the full documentation block for a property as a string::
 
-    $docBlock = $propertyInfo->getDocBlock($class, $property);
+    $docBlock = $phpDocExtractor->getDocBlock($class, $property);
     /*
         Example Result
         --------------

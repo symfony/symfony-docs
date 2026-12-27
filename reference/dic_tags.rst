@@ -1126,9 +1126,9 @@ required option: ``alias``, which defines the name of the extractor::
         protected string $prefix;
 
         /**
-         * Extracts translation messages from a template directory to the catalog.
+         * Extracts translation messages from files, a file or a directory to the catalog.
          */
-        public function extract(string $directory, MessageCatalogue $catalog): void
+        public function extract(string|iterable $resource, MessageCatalogue $catalog): void
         {
             // ...
         }

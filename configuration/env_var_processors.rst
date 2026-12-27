@@ -192,7 +192,9 @@ Symfony provides the following env var processors:
     Casts ``FOO`` to a float.
 
 ``env(const:FOO)``
-    Finds the const value named in ``FOO``:
+    Finds the const value named in ``FOO``. A constant can be of any type, so
+    combine it with another processor (e.g. ``string``) in the options that only
+    accept one type:
 
     .. configuration-block::
 
@@ -203,7 +205,7 @@ Symfony provides the following env var processors:
                 env(HEALTH_CHECK_METHOD): 'Symfony\Component\HttpFoundation\Request::METHOD_HEAD'
             security:
                 access_control:
-                    - { path: '^/health-check$', methods: '%env(const:HEALTH_CHECK_METHOD)%' }
+                    - { path: '^/health-check$', methods: '%env(string:const:HEALTH_CHECK_METHOD)%' }
 
         .. code-block:: xml
 
@@ -222,7 +224,7 @@ Symfony provides the following env var processors:
                 </parameters>
 
                 <security:config>
-                    <rule path="^/health-check$" methods="%env(const:HEALTH_CHECK_METHOD)%"/>
+                    <security:rule path="^/health-check$" methods="%env(string:const:HEALTH_CHECK_METHOD)%"/>
                 </security:config>
             </container>
 
@@ -231,12 +233,13 @@ Symfony provides the following env var processors:
             // config/packages/security.php
             use Symfony\Component\DependencyInjection\ContainerBuilder;
             use Symfony\Config\SecurityConfig;
+            use function Symfony\Component\DependencyInjection\Loader\Configurator\env;
 
             return static function (ContainerBuilder $container, SecurityConfig $security): void {
                 $container->setParameter('env(HEALTH_CHECK_METHOD)', 'Symfony\Component\HttpFoundation\Request::METHOD_HEAD');
                 $security->accessControl()
                     ->path('^/health-check$')
-                    ->methods([env('HEALTH_CHECK_METHOD')->const()]);
+                    ->methods([env('HEALTH_CHECK_METHOD')->const()->string()]);
             };
 
 ``env(base64:FOO)``

@@ -456,7 +456,7 @@ objects, they are automatically transformed into YAML tags::
 
     $data = new TaggedValue('my_tag', ['foo' => 'bar']);
     $dumped = Yaml::dump($data);
-    // $dumped = '!my_tag { foo: bar }'
+    // $dumped = "!my_tag\nfoo: bar\n"
 
 Dumping Null Values
 ~~~~~~~~~~~~~~~~~~~
