@@ -93,6 +93,9 @@ Class                       Pattern
 ``border-normal``           Standard box-drawing
 ``border-rounded``          Rounded corners
 ``border-double``           Double-line box
+``border-heavy``            Thick lines
+``border-dashed``           Dashed lines
+``border-dotted``           Dotted lines
 ``border-tall``             Block-style vertical
 ``border-wide``             Block-style horizontal
 ``border-tall-medium``      ~4px balanced (tall)
@@ -100,6 +103,11 @@ Class                       Pattern
 ``border-tall-large``       ~8px balanced (tall)
 ``border-wide-large``       ~8px balanced (wide)
 ==========================  ==========================================
+
+.. versionadded:: 8.3
+
+    The ``border-heavy``, ``border-dashed`` and ``border-dotted`` classes were
+    introduced in Symfony 8.3.
 
 Border color classes use the same color syntax as text and background
 (see below)::

@@ -200,7 +200,7 @@ Border Patterns
 ~~~~~~~~~~~~~~~
 
 The border pattern controls the characters used to draw the frame.
-Ten built-in patterns are available:
+The following built-in patterns are available:
 
 ==================  =======================================
 Pattern             Description
@@ -208,6 +208,9 @@ Pattern             Description
 ``normal``          Standard box-drawing (``┌─┐│└─┘``)
 ``rounded``         Rounded corners (``╭─╮│╰─╯``)
 ``double``          Double-line box (``╔═╗║╚═╝``)
+``heavy``           Thick lines (``┏━┓┃┗━┛``)
+``dashed``          Dashed lines (``┌╌┐╎└╌┘``)
+``dotted``          Dotted lines (``┌┈┐┊└┈┘``)
 ``tall``            Block-style vertical emphasis
 ``wide``            Block-style horizontal emphasis
 ``tall-medium``     ~4px balanced border (tall corners)
@@ -215,6 +218,11 @@ Pattern             Description
 ``tall-large``      ~8px balanced border (tall corners)
 ``wide-large``      ~8px balanced border (wide corners)
 ==================  =======================================
+
+.. versionadded:: 8.3
+
+    The ``heavy``, ``dashed`` and ``dotted`` patterns were introduced in
+    Symfony 8.3.
 
 Set a pattern when creating the border::
 
