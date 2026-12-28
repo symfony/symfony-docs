@@ -1723,7 +1723,7 @@ installed in your application::
     introduced in Symfony 7.1.
 
 Limiting Concurrent Requests Across Workers
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Use the :doc:`Semaphore component </components/semaphore>` to limit concurrent
 requests across workers. Give each worker's ``SemaphoreFactory`` the same
