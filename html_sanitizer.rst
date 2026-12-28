@@ -829,6 +829,114 @@ the HTML sanitizer: ``src``, ``href``, ``lowsrc``, ``background`` and ``ping``.
                 ->allowRelativeMedias()
         );
 
+.. _html-sanitizer-css-properties:
+
+Allow CSS Properties
+~~~~~~~~~~~~~~~~~~~~
+
+.. versionadded:: 8.3
+
+    The feature to filter CSS properties was introduced in Symfony 8.3.
+
+If you allow the ``style`` attribute, the sanitizer doesn't filter its value by
+default. Untrusted content can then use CSS to cover the whole page (e.g. with
+``position: fixed``) or to load images from any host. Use this option to keep
+only the CSS properties that you need:
+
+.. configuration-block::
+
+    .. code-block:: yaml
+
+        # config/packages/html_sanitizer.yaml
+        framework:
+            html_sanitizer:
+                sanitizers:
+                    app.post_sanitizer:
+                        allow_safe_elements: true
+
+                        # safe elements don't include the "style" attribute, so
+                        # you must allow it explicitly
+                        allow_attributes:
+                            style: '*'
+
+                        # list each property by its own name: "background"
+                        # does not allow "background-color"
+                        allowed_css_properties: ['color', 'background', 'font-weight']
+
+    .. code-block:: php
+
+        // config/packages/framework.php
+        namespace Symfony\Component\DependencyInjection\Loader\Configurator;
+
+        return App::config([
+            'framework' => [
+                'html_sanitizer' => [
+                    'sanitizers' => [
+                        'app.post_sanitizer' => [
+                            'allow_safe_elements' => true,
+
+                            // safe elements don't include the "style" attribute, so
+                            // you must allow it explicitly
+                            'allow_attributes' => [
+                                'style' => '*',
+                            ],
+
+                            // list each property by its own name: "background"
+                            // does not allow "background-color"
+                            'allowed_css_properties' => [
+                                'color',
+                                'background',
+                                'font-weight',
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ]);
+
+    .. code-block:: php-standalone
+
+        use Symfony\Component\HtmlSanitizer\HtmlSanitizer;
+        use Symfony\Component\HtmlSanitizer\HtmlSanitizerConfig;
+
+        $postSanitizer = new HtmlSanitizer(
+            new HtmlSanitizerConfig()
+                ->allowSafeElements()
+
+                // safe elements don't include the "style" attribute, so
+                // you must allow it explicitly
+                ->allowAttribute('style', '*')
+
+                // list each property by its own name: "background"
+                // does not allow "background-color"
+                ->allowCssProperties(['color', 'background', 'font-weight'])
+        );
+
+The sanitizer also restricts the values of the allowed properties. It keeps
+keywords, numbers, quoted names and some color functions like ``rgb()``. If a
+value contains anything else, such as ``url()``, ``var()`` or ``calc()``, the
+sanitizer drops the entire declaration::
+
+    // "position" is not in the list of allowed properties
+    $postSanitizer->sanitize('<p style="color: red; position: fixed">Hello</p>');
+    // <p style="color: red">Hello</p>
+
+    // "url()" is never allowed, even if its host is in "allowed_media_hosts"
+    $postSanitizer->sanitize(
+        '<p style="background: url(https://example.com/a.png)">Hello</p>'
+    );
+    // <p>Hello</p>
+
+    // "!important" is removed, so the "!important" rules of your stylesheets win
+    $postSanitizer->sanitize('<p style="color: red !important">Hello</p>');
+    // <p style="color: red">Hello</p>
+
+.. warning::
+
+    Don't allow properties such as ``position``, ``transform``, ``margin`` or
+    ``border`` for untrusted content. Their values can still make an element
+    cover other parts of the page.
+
 Max Input Length
 ~~~~~~~~~~~~~~~~
 
