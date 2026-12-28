@@ -127,10 +127,49 @@ returning a 403 error::
         // ...
     }
 
+Users keep this attribute for the whole session. For sensitive actions, such as
+changing the password, use `IS_AUTHENTICATED_RECENTLY`_ instead.
+
 .. seealso::
 
     Read more about
     :ref:`forcing remembered users to log in again <security-remember-me-authorization>`.
+
+.. _reference-security-attributes-is-authenticated-recently:
+
+``IS_AUTHENTICATED_RECENTLY``
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**Voter**: :class:`Symfony\\Component\\Security\\Core\\Authorization\\Voter\\AuthenticatedVoter`
+
+Grants access when the user entered their credentials less than two hours ago.
+Change this duration with the ``recent_authentication_lifetime`` option. Use
+this attribute for sensitive actions (e.g. changing the password, deleting the
+account or paying)::
+
+    // src/Controller/AccountController.php
+    // ...
+
+    // users must have logged in less than two hours ago
+    #[IsGranted('IS_AUTHENTICATED_RECENTLY')]
+    public function changePassword(): Response
+    {
+        // ...
+    }
+
+Users logged in with a :doc:`remember me cookie </security/remember_me>` or with
+a non-interactive authenticator (e.g. ``http_basic`` or ``access_token``) never
+have this attribute. When Symfony denies it, you can
+:ref:`ask users to authenticate again <security-re-authentication>`.
+
+.. seealso::
+
+    Read more about
+    :ref:`requiring a recent authentication <security-recent-authentication>`.
+
+.. versionadded:: 8.2
+
+    The ``IS_AUTHENTICATED_RECENTLY`` attribute was introduced in Symfony 8.2.
 
 .. _reference-security-attributes-is-authenticated-remembered:
 
@@ -143,7 +182,36 @@ Grants access when the user is logged in, including with a
 :doc:`remember me cookie </security/remember_me>`. It grants access to the
 same users as `IS_AUTHENTICATED`_, but its name states explicitly that
 remembered users are accepted, which is useful next to rules that use
-`IS_AUTHENTICATED_FULLY`_.
+`IS_AUTHENTICATED_FULLY`_. To check *only* for remembered users, use
+`IS_REMEMBERED`_.
+
+.. _reference-security-attributes-is-authenticated-very-recently:
+
+``IS_AUTHENTICATED_VERY_RECENTLY``
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**Voter**: :class:`Symfony\\Component\\Security\\Core\\Authorization\\Voter\\AuthenticatedVoter`
+
+Works like `IS_AUTHENTICATED_RECENTLY`_, but only grants access for five minutes
+after the user entered their credentials. Change this duration with the
+``very_recent_authentication_lifetime`` option. Use this attribute for the most
+critical actions, where users should usually authenticate again right before
+performing them::
+
+    // src/Controller/AccountController.php
+    // ...
+
+    // users must have logged in less than five minutes ago
+    #[IsGranted('IS_AUTHENTICATED_VERY_RECENTLY')]
+    public function twoFactorSettings(): Response
+    {
+        // ...
+    }
+
+.. versionadded:: 8.2
+
+    The ``IS_AUTHENTICATED_VERY_RECENTLY`` attribute was introduced in
+    Symfony 8.2.
 
 .. _reference-security-attributes-is-impersonator:
 
@@ -207,15 +275,62 @@ Symfony only applies the first rule that matches the request. With a
 :ref:`lazy firewall <reference-security-lazy>`, ``access_control`` rules that
 only require this attribute don't load the user from the session.
 
-The voter only grants access when ``PUBLIC_ACCESS`` is the only attribute
-checked. When it's combined with other attributes (e.g.
-``roles: [PUBLIC_ACCESS, ROLE_ADMIN]``), the voter ignores it and the other
-attributes decide access.
+.. warning::
+
+    Don't combine this attribute with others in the same ``access_control``
+    rule. The voter ignores it unless it's the only attribute of the rule.
 
 .. seealso::
 
     Read more about
     :ref:`allowing access to users who aren't logged in <security-allow-unsecured-access>`.
+
+OAuth 2.0 Scopes
+----------------
+
+.. _reference-security-attributes-oauth2-scope:
+
+``OAUTH2_SCOPE()``
+~~~~~~~~~~~~~~~~~~
+
+**Voter**: :class:`Symfony\\Component\\Security\\Http\\Authorization\\OAuth2ScopeVoter`
+
+Grants access when the :doc:`access token </security/access_token>` used to
+authenticate the user has all the given scopes. Use it in APIs to reject valid
+tokens that don't allow the requested action, even if the user could perform
+it::
+
+    // src/Controller/OrderController.php
+    // ...
+
+    #[IsGranted('OAUTH2_SCOPE(orders:read)')]
+    public function list(): Response
+    {
+        // ...
+    }
+
+    // separate scopes with spaces to require all of them
+    #[IsGranted('OAUTH2_SCOPE(orders:read orders:write)')]
+    public function edit(): Response
+    {
+        // ...
+    }
+
+To require at least one of several scopes, check them in a
+:ref:`closure <reference-security-attributes-closure>` or an
+:ref:`expression <reference-security-attributes-expression>`. Scopes aren't
+roles, so you can't give them to users with ``getRoles()`` or the role
+hierarchy. Users who didn't authenticate with an access token never have them.
+
+.. seealso::
+
+    Read more about
+    :ref:`requiring OAuth 2.0 scopes <security-access-token-scopes>`, including
+    the response that Symfony sends when a scope is missing.
+
+.. versionadded:: 8.2
+
+    The ``OAUTH2_SCOPE()`` attribute was introduced in Symfony 8.2.
 
 Expressions
 -----------
