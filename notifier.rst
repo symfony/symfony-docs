@@ -113,9 +113,15 @@ Service
 `LightSms`_         **Install**: ``composer require symfony/light-sms-notifier`` \
                     **DSN**: ``lightsms://LOGIN:TOKEN@default?from=PHONE`` \
                     **Webhook support**: No
+`Logger`_           **Install**: ``composer require symfony/logger-notifier`` \
+                    **DSN**: ``logger://default`` \
+                    **Webhook support**: No
 `LOX24`_            **Install**: ``composer require symfony/lox24-notifier`` \
                     **DSN**: ``lox24://USER:TOKEN@default?from=FROM`` \
                     **Webhook support**: Yes
+`Mailer`_           **Install**: ``composer require symfony/mailer-notifier`` \
+                    **DSN**: ``mailer://default?to=TO&from=FROM`` \
+                    **Webhook support**: No
 `Mailjet`_          **Install**: ``composer require symfony/mailjet-notifier`` \
                     **DSN**: ``mailjet://TOKEN@default?from=FROM`` \
                     **Webhook support**: No
@@ -228,7 +234,14 @@ Service
 
 .. versionadded:: 8.3
 
-    The ``Faraz SMS`` integration was introduced in Symfony 8.3.
+    The ``Faraz SMS``, ``Logger`` and ``Mailer`` integrations were introduced in Symfony 8.3.
+
+.. deprecated:: 8.3
+
+    The ``FakeSms`` integration was deprecated in Symfony 8.3.
+
+Use ``logger://default`` to log messages or ``mailer://default?to=TO&from=FROM``
+to send them by email.
 
 .. tip::
 
@@ -367,6 +380,10 @@ Service
                                          **DSN**: ``linenotify://TOKEN@default``
 `LinkedIn`_                              **Install**: ``composer require symfony/linked-in-notifier`` \
                                          **DSN**: ``linkedin://TOKEN:USER_ID@default?author=AUTHOR``
+`Logger`_                                **Install**: ``composer require symfony/logger-notifier`` \
+                                         **DSN**: ``logger://default``
+`Mailer`_                                **Install**: ``composer require symfony/mailer-notifier`` \
+                                         **DSN**: ``mailer://default?to=TO&from=FROM``
 `Mastodon`_                              **Install**: ``composer require symfony/mastodon-notifier`` \
                                          **DSN**: ``mastodon://ACCESS_TOKEN@HOST``
 `Matrix`_                                **Install**: ``composer require symfony/matrix-notifier`` \
@@ -413,9 +430,16 @@ Service
 
 .. versionadded:: 8.3
 
-    The ``GitHub``, ``GitLab``, ``Jira`` and ``Trello`` integrations and the
-    ``altText()`` method of the ``InstagramOptions`` and ``ThreadsOptions``
-    classes were introduced in Symfony 8.3.
+    The ``GitHub``, ``GitLab``, ``Jira``, ``Logger``, ``Mailer`` and ``Trello``
+    integrations and the ``altText()`` method of the ``InstagramOptions`` and
+    ``ThreadsOptions`` classes were introduced in Symfony 8.3.
+
+.. deprecated:: 8.3
+
+    The ``FakeChat`` integration was deprecated in Symfony 8.3.
+
+Use ``logger://default`` to log messages or ``mailer://default?to=TO&from=FROM``
+to send them by email.
 
 .. deprecated:: 8.2
 
@@ -1380,7 +1404,9 @@ is dispatched. Listeners receive a
 .. _`LINE Notify`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/LineNotify/README.md
 .. _`LightSms`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/LightSms/README.md
 .. _`LinkedIn`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/LinkedIn/README.md
+.. _`Logger`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/Logger/README.md
 .. _`LOX24`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/Lox24/README.md
+.. _`Mailer`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/Mailer/README.md
 .. _`Mailjet`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/Mailjet/README.md
 .. _`Mastodon`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/Mastodon/README.md
 .. _`Matrix`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/Matrix/README.md
