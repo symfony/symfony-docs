@@ -969,9 +969,9 @@ didn't start handling, so other workers can handle them right away. For example,
 if a worker fetches eight messages and stops after handling two, other workers
 can handle the remaining six messages without waiting for the
 ``redeliver_timeout`` (or the ``visibility_timeout`` in Amazon SQS) of the
-transport. The Doctrine and Amazon SQS (only with FIFO queues) transports support
-this feature. To support it in a custom transport, make its receiver implement
-:class:`Symfony\\Component\\Messenger\\Transport\\Receiver\\ReleasableReceiverInterface`.
+transport. The Doctrine and Amazon SQS (only with FIFO queues) transports
+support this feature. To support it in a custom transport, make its receiver
+implement :class:`Symfony\\Component\\Messenger\\Transport\\Receiver\\ReleasableReceiverInterface`.
 
 .. versionadded:: 8.3
 
@@ -4127,12 +4127,16 @@ The transport has a number of options:
     FIFO queues don't support setting a delay per message; a value of ``delay: 0``
     is required in the retry strategy settings.
 
-    When a worker stops, it releases the messages that it fetched from a FIFO
-    queue but didn't start handling. This requires the
-    ``sqs:ChangeMessageVisibility`` permission. The released messages keep their
-    receive count, so workers that restart often can reach the
-    ``maxReceiveCount`` of the queue sooner. The messages of standard queues
-    aren't released: they become visible again after the visibility timeout.
+.. note::
+
+    On FIFO queues, releasing the fetched messages when a worker stops requires
+    the ``sqs:ChangeMessageVisibility`` permission. The released messages keep
+    their receive count, so workers that restart often can reach the
+    ``maxReceiveCount`` of the queue sooner.
+
+    On standard queues, the messages already passed to the worker (see the
+    ``--fetch-size`` option) aren't released. They become visible again after the
+    visibility timeout.
 
 .. warning::
 
