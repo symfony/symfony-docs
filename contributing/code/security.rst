@@ -41,6 +41,7 @@ in a default or documented configuration and, for example:
 * a payload of a few kilobytes takes seconds to process, because the cost grows
   faster than quadratically with the size of the payload;
 * the payload bypasses a limit that the code sets on purpose;
+* a client can make a page fail for the other visitors;
 * nothing stops the processing, like in a Messenger worker that sends emails.
 
 It is a security hardening when the cost grows quadratically at most,
