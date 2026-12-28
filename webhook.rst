@@ -542,6 +542,7 @@ Mailgun         ``mailer.webhook.request_parser.mailgun``     :class:`Symfony\\C
 Mailjet         ``mailer.webhook.request_parser.mailjet``     :class:`Symfony\\Component\\Mailer\\Bridge\\Mailjet\\RemoteEvent\\MailjetPayloadConverter`
 Mailomat        ``mailer.webhook.request_parser.mailomat``    :class:`Symfony\\Component\\Mailer\\Bridge\\Mailomat\\RemoteEvent\\MailomatPayloadConverter`
 Mailtrap        ``mailer.webhook.request_parser.mailtrap``    :class:`Symfony\\Component\\Mailer\\Bridge\\Mailtrap\\RemoteEvent\\MailtrapPayloadConverter`
+Mailway         ``mailer.webhook.request_parser.mailway``     :class:`Symfony\\Component\\Mailer\\Bridge\\Mailway\\RemoteEvent\\MailwayPayloadConverter`
 Postmark        ``mailer.webhook.request_parser.postmark``    :class:`Symfony\\Component\\Mailer\\Bridge\\Postmark\\RemoteEvent\\PostmarkPayloadConverter`
 Resend          ``mailer.webhook.request_parser.resend``      :class:`Symfony\\Component\\Mailer\\Bridge\\Resend\\RemoteEvent\\ResendPayloadConverter`
 Scaleway        ``mailer.webhook.request_parser.scaleway``    :class:`Symfony\\Component\\Mailer\\Bridge\\Scaleway\\RemoteEvent\\ScalewayPayloadConverter`
@@ -552,6 +553,10 @@ Sweego          ``mailer.webhook.request_parser.sweego``      :class:`Symfony\\C
 .. versionadded:: 8.2
 
     The Scaleway webhook parser was introduced in Symfony 8.2.
+
+.. versionadded:: 8.3
+
+    The Mailway webhook parser was introduced in Symfony 8.3.
 
 .. note::
 
