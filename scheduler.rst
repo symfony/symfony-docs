@@ -1151,6 +1151,18 @@ recurring messages. You can narrow down the list to a specific schedule:
     The ``Next Run In`` column showing the time remaining until the next run
     was introduced in Symfony 8.2.
 
+To preview upcoming runs, pass the maximum number of runs **per recurring
+message** to ``--next``. For example, if a schedule has two recurring messages,
+the following command shows up to six runs in chronological order:
+
+.. code-block:: terminal
+
+    $ php bin/console debug:scheduler name_of_schedule --next=3
+
+.. versionadded:: 8.3
+
+    The ``--next`` option of ``debug:scheduler`` was introduced in Symfony 8.3.
+
 .. _scheduler-stateful-schedules:
 
 Efficient Management With Symfony Scheduler
