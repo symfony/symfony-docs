@@ -119,6 +119,11 @@ Additionally, you have access to a number of functions inside the expression:
     Inside these expressions, it's equivalent to the ``user`` variable, but you
     can also use it in :ref:`validation expressions <reference-constraint-expression-security-functions>`.
 
+.. tip::
+
+    The profiler shows the result of each ``is_granted()`` call made by an
+    expression. See :doc:`/security/voters`.
+
 .. versionadded:: 8.2
 
     The ``current_user()`` function was introduced in Symfony 8.2.
