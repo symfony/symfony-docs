@@ -2502,6 +2502,18 @@ The AMQP transport DSN may look like this:
     # or use the AMQPS protocol
     MESSENGER_TRANSPORT_DSN=amqps://guest:guest@localhost/%2f/messages
 
+To try other brokers if the first connection fails, add a ``host[...]`` query
+parameter for each additional host. For example, Messenger first tries
+``node1``, then ``node2`` on port ``5673`` and finally ``node3``:
+
+.. code-block:: env
+
+    MESSENGER_TRANSPORT_DSN="amqp://user:password@node1/%2f/messages?host[node2:5673]&host[node3]"
+
+.. versionadded:: 8.3
+
+    Support for multiple hosts in the AMQP DSN was introduced in Symfony 8.3.
+
 If you want to use TLS/SSL encrypted AMQP, you must also provide a CA certificate.
 Define the certificate path in the ``amqp.cacert`` PHP.ini setting
 (e.g. ``amqp.cacert = /etc/ssl/certs``) or in the ``cacert`` parameter of the
