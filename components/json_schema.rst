@@ -112,7 +112,8 @@ property is described by the type of the parameter, its default value, its
 :ref:`json-schema-constraint-attribute`). Parameters without a default value
 are required. The generator doesn't apply the constraints of the Validator
 component to parameters. Reading the ``@param`` descriptions requires
-``phpstan/phpdoc-parser`` 2.x.
+``phpstan/phpdoc-parser`` 2.x. To read your own attributes, create a parameter
+schema enricher (see :ref:`json-schema-extending-generator`).
 
 Configuring the Schema
 ----------------------
@@ -573,7 +574,7 @@ another type in the same document:
     Refines the schema of a parameter passed to ``generateForParameters()``, for
     example to read your own PHP attributes from the ``\ReflectionParameter``
     available in ``ParameterSchema::$parameter``. The property schema enrichers
-    don't run on parameters.
+    don't run on the parameters themselves.
 
     .. versionadded:: 8.3
 
@@ -713,6 +714,7 @@ The built-in class schema resolver runs last, so your own resolvers (default
 priority ``0``) can describe dates, UIDs and enums in a different way. The
 Validator enricher runs first and the ``#[JsonSchemaConstraint]`` enricher
 runs last, so your own property enrichers run in between. Your parameter
-enrichers run before the ``#[JsonSchemaConstraint]`` one.
+enrichers run before the ``#[JsonSchemaConstraint]`` one, whose keywords take
+precedence.
 
 .. _`JSON Schema`: https://json-schema.org/
