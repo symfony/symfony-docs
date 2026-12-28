@@ -130,6 +130,7 @@ Service
                     **Webhook support**: No
 `Octopush`_         **Install**: ``composer require symfony/octopush-notifier`` \
                     **DSN**: ``octopush://USERLOGIN:APIKEY@default?from=FROM&type=TYPE`` \
+                    **API v1**: ``octopush://USERLOGIN:APIKEY@default?from=FROM&type=sms_premium&purpose=alert`` \
                     **Webhook support**: No
 `OrangeSms`_        **Install**: ``composer require symfony/orange-sms-notifier`` \
                     **DSN**: ``orange-sms://CLIENT_ID:CLIENT_SECRET@default?from=FROM&sender_name=SENDER_NAME`` \
@@ -229,6 +230,9 @@ Service
 .. versionadded:: 8.3
 
     The ``Faraz SMS`` integration was introduced in Symfony 8.3.
+
+    Support for the Octopush API v1 and its ``purpose`` option was introduced
+    in Symfony 8.3.
 
 .. tip::
 
