@@ -2159,6 +2159,23 @@ to retry them:
     # (both bounds are inclusive and accept any date format supported by DateTimeImmutable)
     $ php bin/console messenger:failed:remove --failed-after='2026-05-01 08:00' --failed-before='2026-05-01 09:30'
 
+To investigate a failure affecting several message classes, group the
+statistics by exception. Use ``--exception-filter`` with ``messenger:failed:show``,
+``messenger:failed:retry`` or ``messenger:failed:remove`` to match the exact
+class of the last recorded exception:
+
+.. code-block:: terminal
+
+    $ php bin/console messenger:failed:show --stats --group-by=exception
+
+    # select at most 10 matching messages for retry
+    $ php bin/console messenger:failed:retry --exception-filter='App\Exception\ServiceUnavailableException' --max=10
+
+.. versionadded:: 8.3
+
+    The ``--group-by`` and ``--exception-filter`` options and the ``--max``
+    option of ``messenger:failed:retry`` were introduced in Symfony 8.3.
+
 .. note::
 
     The failure time of a message is read from the ``RedeliveryStamp`` added by
