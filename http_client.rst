@@ -822,6 +822,16 @@ The :class:`Symfony\\Component\\HttpClient\\RetryableHttpClient` uses a
 decide if the request should be retried, and to define the waiting time between
 each retry.
 
+If a retry was allowed but skipped, check
+``$response->getInfo('retry_skipped_reason')`` after consuming the response.
+The value is ``body_not_replayable`` if the client couldn't rewind the request
+body or ``budget_exhausted`` if the retry budget denied the retry. A ``null``
+value means that neither reason was recorded.
+
+.. versionadded:: 8.3
+
+    The ``retry_skipped_reason`` response information was introduced in Symfony 8.3.
+
 Retry Over Several Base URIs
 ............................
 
