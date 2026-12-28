@@ -116,6 +116,13 @@ This will show you all the mapped paths and the assets inside of each:
 The "Logical Path" is the path to use when referencing the asset, like
 from a template.
 
+To use the list of assets in a script, request JSON output. You can combine
+this with filters to export, for example, only CSS files:
+
+.. code-block:: terminal
+
+    $ php bin/console debug:asset-map --ext=css --format=json
+
 The ``debug:asset-map`` command provides several options to filter results:
 
 .. code-block:: terminal
