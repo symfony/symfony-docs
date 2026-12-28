@@ -1311,6 +1311,19 @@ You can also create this table explicitly by calling the
 :method:`Symfony\\Component\\Lock\\Store\\PdoStore::createTable` method in
 your code.
 
+When creating the lock table, both ``PdoStore`` and ``DoctrineDbalStore`` add an
+index on the expiration column. This helps the database find expired locks
+without scanning the entire table. If you already have a lock table, add the
+index in a migration. With the default table and column names, use:
+
+.. code-block:: sql
+
+    CREATE INDEX idx_lock_expiration ON lock_keys (key_expiration);
+
+.. versionadded:: 8.3
+
+    The index on the lock expiration column was introduced in Symfony 8.3.
+
 The PdoStore relies on the `ACID`_ properties of the SQL engine. In a cluster
 configured with multiple primaries, ensure writes are synchronously propagated
 to every node, or always use the same node. Some SQL engines like MySQL allow
