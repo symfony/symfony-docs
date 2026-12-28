@@ -420,7 +420,7 @@ Returns the HTML attributes rendered by the form theme as an array of names
 and values. For example, pass the attributes of an email field to a custom
 Twig template:
 
-.. code-block:: html+twig
+.. code-block:: twig
 
     {{ include('form/email.html.twig', {
         attributes: field_attributes(form.email),
