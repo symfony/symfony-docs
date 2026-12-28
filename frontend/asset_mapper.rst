@@ -677,6 +677,23 @@ resolving to the JSON content, and adds it to the importmap. The imported JSON f
 versioned like any other asset, so changes to the JSON content will produce a
 new filename and browsers will load the updated version.
 
+Resolving Asset URLs in JavaScript
+----------------------------------
+
+If you only need the URL of an asset, use ``import.meta.resolve()`` with a
+literal relative path. For example, to fetch a JSON file next to ``app.js``:
+
+.. code-block:: javascript
+
+    // assets/app.js
+    const response = await fetch(import.meta.resolve('./data.json'));
+    const data = await response.json();
+
+AssetMapper replaces the path to the JSON file with its versioned path.
+For JavaScript files, it leaves the relative path in place and adds a lazy
+entry to the import map. The browser can then resolve the URL without
+loading the module.
+
 .. _page-specific-assets:
 
 Page-Specific CSS & JavaScript
