@@ -82,6 +82,22 @@ closing bracket to ignore the case of the attribute value (ASCII letters only)::
 
     The ``i`` and ``s`` flags of attribute selectors were introduced in Symfony 8.3.
 
+In HTML documents, you can also use CSS pseudo-classes to select links and form
+fields::
+
+    // <a> and <area> elements that have an "href" attribute
+    $links = $crawler->filter(':any-link');
+
+    // form fields with and without the "required" attribute; fields that don't
+    // support it (e.g. hidden inputs and submit buttons) are never selected
+    $requiredFields = $crawler->filter('form :required');
+    $optionalFields = $crawler->filter('form :optional');
+
+.. versionadded:: 8.3
+
+    Support for ``:any-link``, ``:required`` and ``:optional`` was introduced in
+    Symfony 8.3.
+
 Extracting Information
 ----------------------
 
