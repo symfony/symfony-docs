@@ -7687,6 +7687,17 @@ The ``debug:messenger`` command lists available messages & handlers per bus,
 along with the transports each message is routed to. You can also restrict
 the list to a specific bus by providing its name as an argument.
 
+To inspect the handlers and routing information in a script, request JSON
+output for the bus you want to inspect:
+
+.. code-block:: terminal
+
+    $ php bin/console debug:messenger messenger.bus.default --format=json
+
+.. versionadded:: 8.3
+
+    JSON output for ``debug:messenger`` was introduced in Symfony 8.3.
+
 .. versionadded:: 8.2
 
     The routing information in the ``debug:messenger`` command was introduced

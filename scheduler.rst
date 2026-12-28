@@ -1143,8 +1143,15 @@ recurring messages. You can narrow down the list to a specific schedule:
     # you can also specify a date to use for the next run date for a schedule:
     $ php bin/console debug:scheduler name_of_schedule --date=2025-10-18
 
+    # export the schedules and their recurring messages for use in a script
+    $ php bin/console debug:scheduler --format=json
+
     # use the --all option to also display the terminated recurring messages
     $ php bin/console debug:scheduler --all
+
+.. versionadded:: 8.3
+
+    JSON output for ``debug:scheduler`` was introduced in Symfony 8.3.
 
 .. versionadded:: 8.2
 
