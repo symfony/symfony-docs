@@ -397,6 +397,31 @@ no extra configuration is needed. Symfony will automatically pass the
 ``security.access.decision_manager`` service when instantiating your voter
 (thanks to autowiring).
 
+.. _security-nested-access-decisions:
+
+Debugging Nested Access Decisions
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A single call to ``isGranted()`` can trigger other access decisions: a voter may
+ask for a role, as shown above, and so can an ``allow_if`` expression or the
+expression or closure of an ``#[IsGranted]`` attribute. When access is denied
+unexpectedly, the reason is often one of these nested decisions.
+
+The access decision log, in the **Security** panel of the
+:doc:`profiler </profiler>`, lists every decision followed by the ones it
+triggered, which are indented according to their depth. For example, checking
+the ``edit`` permission with the previous voter is displayed as follows:
+
+.. code-block:: text
+
+    edit
+      ↳ ROLE_SUPER_ADMIN
+
+.. versionadded:: 8.3
+
+    Grouping nested decisions under the decision that triggered them was
+    introduced in Symfony 8.3.
+
 .. _voter-improve-performance:
 
 Improving Voter Performance

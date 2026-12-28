@@ -128,6 +128,11 @@ Additionally, you have access to a number of functions inside the expression:
     The ``is_recently_authenticated()`` and ``is_very_recently_authenticated()``
     functions were introduced in Symfony 8.2.
 
+.. tip::
+
+    The profiler shows the result of each ``is_granted()`` call made by an
+    expression. See :ref:`security-nested-access-decisions`.
+
 .. sidebar:: ``is_remember_me()`` is different from checking ``IS_AUTHENTICATED_REMEMBERED``
 
     The ``is_remember_me()`` and ``is_fully_authenticated()`` functions are *similar*
