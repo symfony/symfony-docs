@@ -454,6 +454,13 @@ evaluates them:
     $ php bin/console debug:router --sort=path
     $ php bin/console debug:router --sort=name
 
+    # lists routes at /api or below it (e.g. /api/posts, but not /apiary)
+    $ php bin/console debug:router --path-prefix=/api
+
+.. versionadded:: 8.3
+
+    The ``--path-prefix`` option of ``debug:router`` was introduced in Symfony 8.3.
+
 .. versionadded:: 8.1
 
     The ``--sort`` option of ``debug:router`` was introduced in Symfony 8.1.
@@ -485,13 +492,17 @@ controller action that you expect:
 
       [OK] Route "app_lucky_number" matches
 
+    # if a route condition checks request headers, pass one --header per header
+    $ php bin/console router:match /blog --header="Accept: application/json"
+
     # the argument is the URL path without the query string; if some route
     # condition checks the query string, pass it with this option
     $ php bin/console router:match /blog --query="page=2"
 
 .. versionadded:: 8.3
 
-    The ``--query`` option of ``router:match`` was introduced in Symfony 8.3.
+    The ``--query`` and ``--header`` options of ``router:match`` were introduced
+    in Symfony 8.3.
 
 .. _routing-route-parameters:
 
