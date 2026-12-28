@@ -60,7 +60,7 @@ Events
       });
 
 * ``ChangeEvent``: Fired on every text modification (typing,
-  deleting, pasting)::
+  deleting, pasting, accepting a suggestion)::
 
       use Symfony\Component\Tui\Event\ChangeEvent;
 
@@ -70,6 +70,63 @@ Events
 
 You can check after the fact whether the input was submitted or
 cancelled with ``wasSubmitted()``.
+
+Suggestions
+-----------
+
+.. versionadded:: 8.3
+
+    The ``setSuggestions()``, ``getSuggestions()`` and ``getCompletion()``
+    methods were introduced in Symfony 8.3.
+
+When users are likely to type one of a set of known values (package names,
+commands, recent searches, etc.), use ``setSuggestions()`` to autocomplete
+the text while they type, like some shells do::
+
+    $input->setSuggestions(['symfony/console', 'symfony/tui']);
+
+    // after typing "sym", the input displays "symfony/console"
+    // and "fony/console" (the suggested text) is displayed in gray
+
+When the cursor is at the end of the value, press **Tab** or **Right** to
+accept the suggestion. This replaces the entire value with the suggestion
+and dispatches a ``ChangeEvent``.
+
+The input displays the first suggestion in the list that starts with the
+current value, ignoring case. It skips the suggestions that exceed the
+maximum length of the input and displays no suggestions when the input is
+empty, masked or read-only.
+
+You can change the list at any time, for example to load only the
+suggestions that match the current value::
+
+    use Symfony\Component\Tui\Event\ChangeEvent;
+
+    $input->onChange(function (ChangeEvent $event) use ($input, $packageRepository) {
+        // findNamesByPrefix() is a method of your application that returns
+        // an array of strings
+        $packageNames = $packageRepository->findNamesByPrefix($event->getValue());
+
+        $input->setSuggestions($packageNames);
+    });
+
+Use the ``getCompletion()`` method to get the suggested text that is not
+part of the value yet::
+
+    // after typing "sym"
+    $value = $input->getValue();           // "sym"
+    $completion = $input->getCompletion(); // "fony/console" (null if there's no suggestion)
+
+Use the ``suggestion`` sub-element (see :doc:`/tui/style/stylesheets`) to
+change the style of the suggested text::
+
+    use Symfony\Component\Tui\Style\Style;
+    use Symfony\Component\Tui\Widget\InputWidget;
+
+    $stylesheet->addRule(
+        InputWidget::class.'::suggestion',
+        new Style()->withColor('blue'),
+    );
 
 Default Keybindings
 -------------------
@@ -90,6 +147,7 @@ Delete, Ctrl+D, Shift+Delete  Delete character forward
 Ctrl+W, Alt+Backspace         Delete word backward
 Ctrl+U                        Delete to line start
 Ctrl+K                        Delete to line end
+Tab                           Accept the suggestion
 ============================  ==================================
 
 Custom Keybindings
@@ -102,4 +160,6 @@ of the default bindings::
 
     $input = new InputWidget(keybindings: new Keybindings([
         'submit' => ['ctrl+s'],
+        // replaces Tab; the Right key still accepts the suggestion
+        'accept_suggestion' => ['ctrl+y'],
     ]));

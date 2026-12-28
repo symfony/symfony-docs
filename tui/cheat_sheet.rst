@@ -52,6 +52,7 @@ Delete, Ctrl+D, Shift+Delete  Delete character forward
 Ctrl+W, Alt+Backspace         Delete word backward
 Ctrl+U                        Delete to start of line
 Ctrl+K                        Delete to end of line
+Tab                           Accept the suggestion
 ============================  ==============================
 
 **Paste:**
