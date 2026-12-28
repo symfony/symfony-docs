@@ -361,6 +361,74 @@ You can also create object shapes manually using the ``Type::objectShape()`` met
         'email' => Type::nullable(Type::string()),
     ]);
 
+Refined Types
+~~~~~~~~~~~~~
+
+.. versionadded:: 8.3
+
+    Support for refined types was introduced in Symfony 8.3.
+
+PHPDoc types such as ``int<0, 100>``, ``non-empty-string`` or ``'draft'|'live'``
+restrict the values of integers, floats and strings. By default, the resolver
+reduces them to their PHP type (e.g. ``int`` or ``string``). If you need the full
+details (e.g. to validate a value or to describe it in an API), pass ``true`` as
+the second argument of ``TypeResolver::create()``::
+
+    use Symfony\Component\TypeInfo\TypeIdentifier;
+    use Symfony\Component\TypeInfo\TypeResolver\TypeResolver;
+
+    class Coupon
+    {
+        /** @var int<0, 100> */
+        public int $discount;
+
+        /** @var 'draft'|'live' */
+        public string $status;
+    }
+
+    // the second argument tells the resolver to keep the refined types
+    $typeResolver = TypeResolver::create(null, true);
+
+    $type = $typeResolver->resolve(new \ReflectionProperty(Coupon::class, 'discount'));
+    // returns an IntRangeType
+    $type->getMin();     // 0
+    $type->getMax();     // 100
+    $type->accepts(150); // false
+
+    // refined types still match the identifier of their PHP type
+    $type->isIdentifiedBy(TypeIdentifier::INT); // true
+
+    $typeResolver->resolve(new \ReflectionProperty(Coupon::class, 'status'));
+    // returns a UnionType that contains two LiteralType objects
+
+    // you can also resolve refined types from strings
+    $typeResolver->resolve('positive-int');         // IntRangeType (same as int<1, max>)
+    $typeResolver->resolve('float<0.0, 1.0>');      // FloatRangeType
+    $typeResolver->resolve('non-empty-string');     // StringRefinementType
+    $typeResolver->resolve('class-string<Coupon>'); // ClassStringType
+
+PHP can't check the ``literal-string`` and ``html-escaped-string`` types at
+runtime, so the ``accepts()`` method of these types returns ``true`` for any string.
+
+You can also create refined types manually::
+
+    use Symfony\Component\TypeInfo\StringRefinement;
+    use Symfony\Component\TypeInfo\Type;
+
+    Type::intRange(0, 100);
+    Type::intRange(1); // no upper bound
+    Type::floatRange(0.0, 1.0);
+    Type::literal('draft');
+    Type::stringRefinement(StringRefinement::NonEmptyString);
+    // same as class-string<Coupon>
+    Type::classString(StringRefinement::ClassString, Type::object(Coupon::class));
+
+.. note::
+
+    In Symfony applications, the ``type_info.resolver`` service doesn't keep the
+    refined types. Create your own resolver to get them, but note that it ignores
+    the type aliases defined in the framework configuration.
+
 Advanced Usages
 ~~~~~~~~~~~~~~~
 
