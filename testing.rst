@@ -1557,7 +1557,7 @@ To use these assertions, your test class must extend
     Asserts that an attachment with the given filename is present or absent.
     Pass a content type to match both the filename and the MIME type::
 
-        self::assertEmailHasAttachment($email, 'invoice.pdf', 'application/pdf');
+        $this->assertEmailHasAttachment($email, 'invoice.pdf', 'application/pdf');
 
     .. versionadded:: 8.3
 
@@ -1640,7 +1640,7 @@ To use these assertions, your test class must extend
     Asserts the number of requests made by the given HTTP client. Filter by
     URL, HTTP method or both to count only matching requests::
 
-        self::assertHttpClientRequestCount(2, expectedUrl: 'https://example.com/orders', expectedMethod: 'GET');
+        $this->assertHttpClientRequestCount(2, expectedUrl: 'https://example.com/orders', expectedMethod: 'GET');
 
     .. versionadded:: 8.3
 
