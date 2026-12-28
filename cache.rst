@@ -1521,6 +1521,16 @@ silently ignored)::
 
         $ php bin/console cache:pool:prune
 
+    To prune only specific pools, pass their names as arguments:
+
+    .. code-block:: terminal
+
+        $ php bin/console cache:pool:prune cache.products cache.reports
+
+    .. versionadded:: 8.3
+
+        Selecting pools with ``cache:pool:prune`` was introduced in Symfony 8.3.
+
 .. _cache-clearing:
 
 Clearing the Cache
@@ -1533,7 +1543,7 @@ In Symfony applications, you can delete items from cache pools with the
 
     $ php bin/console cache:pool:list
 
-Delete one item from one pool:
+Delete one or more items from a pool:
 
 .. code-block:: terminal
 
@@ -1541,6 +1551,13 @@ Delete one item from one pool:
 
     # deletes the "cache_key" item from the "cache.app" pool
     $ php bin/console cache:pool:delete cache.app cache_key
+
+    # deletes both items from the same pool
+    $ php bin/console cache:pool:delete cache.app product_42 product_43
+
+.. versionadded:: 8.3
+
+    Deleting multiple keys with ``cache:pool:delete`` was introduced in Symfony 8.3.
 
 Clear one pool:
 
