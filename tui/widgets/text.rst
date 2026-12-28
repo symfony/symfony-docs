@@ -32,9 +32,9 @@ Word Wrapping and Truncation
 
 By default, text wraps to multiple lines when it exceeds the available
 width. Words longer than the available width are cut at any character. To
-choose where a word can break, add zero-width spaces (``U+200B``) or soft
-hyphens (``U+00AD``) to it. Soft hyphens display a hyphen when the line
-breaks there and are removed otherwise::
+choose where a word of any length can break, add zero-width spaces
+(``U+200B``) or soft hyphens (``U+00AD``) to it. Soft hyphens display a
+hyphen when the line breaks there and are removed otherwise::
 
     // in a 25-column widget, this displays "src/Controller/" and
     // "CheckoutController.php" on separate lines
@@ -43,9 +43,9 @@ breaks there and are removed otherwise::
     // in an 8-column widget, this displays "hyphen-" and "ation"
     $text = new TextWidget("hy\u{AD}phen\u{AD}ation");
 
-Other widgets that wrap text, such as :doc:`/tui/widgets/markdown`, support
-these characters too. :doc:`/tui/widgets/editor` doesn't use them to break
-lines, because it displays every character of the text.
+:doc:`/tui/widgets/markdown` supports these characters too, but
+:doc:`/tui/widgets/editor` doesn't use them to break lines, because it
+displays every character of the text.
 
 .. versionadded:: 8.3
 
