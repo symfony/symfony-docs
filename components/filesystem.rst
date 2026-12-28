@@ -301,6 +301,24 @@ exception on failure::
     // returns a path like: /tmp/prefix_wyjgtF.png
     $filesystem->tempnam('/tmp', 'prefix_', '.png');
 
+``tempDir``
+~~~~~~~~~~~
+
+:method:`Symfony\\Component\\Filesystem\\Filesystem::tempDir` creates a
+temporary directory with a unique name, and returns its path, or throws an
+exception on failure::
+
+    // returns a path like: /tmp/prefix_3f9a1c2e
+    $filesystem->tempDir('/tmp', 'prefix_');
+
+The directory is created with ``0700`` permissions, so only the current user
+can access it. Checking that the name is free and creating the directory happen
+in a single step, so no other process can take the name in between.
+
+.. versionadded:: 8.3
+
+    The ``tempDir()`` method was introduced in Symfony 8.3.
+
 .. _filesystem-dumpfile:
 
 ``dumpFile``
