@@ -1529,6 +1529,14 @@ If you install the `PCNTL`_ PHP extension in your project, workers will handle
 the ``SIGTERM`` or ``SIGINT`` POSIX signals to finish processing their current
 message before terminating.
 
+On Windows, press ``Ctrl+C`` or ``Ctrl+Break`` to let ``messenger:consume`` or
+``messenger:failed:retry`` finish the current message and then stop. Both
+commands handle these keys as ``SIGINT`` by default, without PCNTL.
+
+.. versionadded:: 8.3
+
+    Graceful worker shutdown on Windows was introduced in Symfony 8.3.
+
 Sending ``SIGINT`` a second time, by pressing ``Ctrl+C`` again, stops
 ``messenger:consume`` and ``messenger:failed:retry`` immediately instead of
 waiting for the current message. The command then exits with code ``130``,

@@ -2264,6 +2264,16 @@ subscribing to one or more signals::
 This registers a signal handler for that command only. To run the same handler
 for all commands, use :ref:`events <console-events_signal>` instead.
 
+On Windows, Symfony Console treats ``Ctrl+C`` and ``Ctrl+Break`` as signal ``2``
+(``SIGINT``). The PCNTL constants are unavailable on Windows. To handle these
+keys, subscribe to ``2`` in ``getSubscribedSignals()`` and compare ``$signal``
+with ``2`` in ``handleSignal()``.
+
+.. versionadded:: 8.3
+
+    Support for handling ``Ctrl+C`` and ``Ctrl+Break`` on Windows was introduced
+    in Symfony 8.3.
+
 .. tip::
 
     `systemd`_ considers a service failed when it exits with ``143`` after
