@@ -1366,6 +1366,16 @@ depending on your needs:
         </a>
     {% endfor %}
 
+In an HTML dump, hold ``Ctrl`` (``Cmd`` on macOS) and click an object property
+or array key to copy its path to the clipboard. The path is relative to the
+dumped value. For example, in the output of ``{{ dump(article) }}``, clicking
+the ``name`` property of the article's author while holding ``Ctrl`` copies
+``author.name``.
+
+.. versionadded:: 8.3
+
+    Copying property paths from HTML dumps was introduced in Symfony 8.3.
+
 To avoid leaking sensitive information, the ``dump()`` function/tag is only
 available in the ``dev`` and ``test`` :ref:`configuration environments <configuration-environments>`.
 If you try to use it in the ``prod`` environment, you will see a PHP error.
