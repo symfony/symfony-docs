@@ -319,10 +319,11 @@ valid but also relative URLs that contain no protocol (e.g. ``//example.com``).
 
 **type**: ``boolean`` **default**: ``true``
 
-By default, URLs like ``https://aaa`` or ``https://foobar`` are considered valid
-because they are technically correct according to the `URL spec`_. If you set this option
-to ``true``, the host part of the URL will have to include a TLD (top-level domain
-name): e.g. ``https://example.com`` will be valid but ``https://example`` won't.
+By default, the host must include a top-level domain (TLD). For example,
+``https://example.com`` is valid, but ``https://localhost`` is not.
+
+Set this option to ``false`` to accept hosts without a TLD, such as
+``localhost`` or ``127.0.0.1``, which the `URL spec`_ allows.
 
 .. note::
 
