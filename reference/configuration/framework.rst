@@ -2720,6 +2720,21 @@ Whether to enable the JSON Streamer support or not.
     For more details, see the :doc:`Streaming JSON </serializer/streaming_json>`
     documentation.
 
+.. _reference-json-streamer-name-converter:
+
+name_converter
+..............
+
+**type**: ``string`` **default**: ``null``
+
+The service ID of the name converter used when reading and writing JSON.
+Use ``json_streamer.name_converter.snake_case`` to convert camelCase property
+names to snake_case.
+
+.. versionadded:: 8.3
+
+    The ``name_converter`` option was introduced in Symfony 8.3.
+
 .. _reference-lock:
 
 lock
