@@ -872,6 +872,21 @@ Symfony provides the following recipients:
     recipient can be used for all channels (depending on whether they are
     actually set).
 
+Providers can reject chat, SMS and push messages when you send too many in a
+short time. If you send notifications with :doc:`Messenger </messenger>` and the
+provider returns a 429 response with a valid ``Retry-After`` header, the message
+is retried after the delay requested by the provider. These retries
+:ref:`ignore the max_retries setting <messenger-forcing-retrying>`, so messages
+aren't discarded while the provider is still rate limiting them.
+
+Otherwise, the :ref:`retry strategy <messenger-retries-failures>` of the
+Messenger transport applies. This is also the case for failover and round-robin
+transports, which don't use the ``Retry-After`` header.
+
+.. versionadded:: 8.3
+
+    The support for the ``Retry-After`` header was introduced in Symfony 8.3.
+
 Configuring Channel Policies
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
