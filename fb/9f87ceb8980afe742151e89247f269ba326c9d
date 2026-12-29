@@ -1,0 +1,5 @@
+---------------------------------------------------------------------------
+
+by phcorp at 2026-12-28T20:35:27Z
+
+Thank you @lacatoire! This looks good to me: it matches the behavior of symfony/symfony#70188, and accepting a suggestion with Tab or Right works as described on the current 8.3 branch.
