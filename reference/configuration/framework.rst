@@ -1631,6 +1631,21 @@ allow_relative_medias
 Allows relative URLs to be used in media source attributes (``img``,
 ``audio``, ``video``, ...).
 
+allowed_css_properties
+""""""""""""""""""""""
+
+**type**: ``array`` **default**: ``null``
+
+Allows only a given list of CSS properties to be used in ``style`` attributes.
+By default (``null``), the contents of ``style`` attributes are not filtered.
+This option doesn't allow the ``style`` attribute itself; use the
+`allow_attributes`_ option for that. Read more about
+:ref:`allowing CSS properties <html-sanitizer-css-properties>`.
+
+.. versionadded:: 8.3
+
+    The ``allowed_css_properties`` option was introduced in Symfony 8.3.
+
 with_attribute_sanitizers
 """""""""""""""""""""""""
 
