@@ -334,6 +334,34 @@ If you don't set a ``from`` parameter, the first frequency period starts from th
 moment the scheduler runs. For example, if you start it at 8:33 and the message
 is scheduled hourly, it will run at 9:33, 10:33, 11:33, etc.
 
+Skipping Specific Dates
+~~~~~~~~~~~~~~~~~~~~~~~
+
+To skip a few known dates, wrap the cron trigger in an ``ExcludeTimeTrigger`` for
+each date. For example, send the daily sales report at 8:00 AM Paris time except
+on January 1 and 2, 2027::
+
+    use App\Scheduler\Message\SendDailySalesReports;
+    use Symfony\Component\Scheduler\RecurringMessage;
+    use Symfony\Component\Scheduler\Trigger\CronExpressionTrigger;
+    use Symfony\Component\Scheduler\Trigger\ExcludeTimeTrigger;
+
+    $timezone = new \DateTimeZone('Europe/Paris');
+    $trigger = CronExpressionTrigger::fromSpec('0 8 * * *', null, $timezone);
+
+    foreach (['2027-01-01', '2027-01-02'] as $date) {
+        $trigger = new ExcludeTimeTrigger(
+            $trigger,
+            new \DateTimeImmutable($date, $timezone),
+            new \DateTimeImmutable($date.' 23:59:59.999999', $timezone),
+        );
+    }
+
+    RecurringMessage::trigger($trigger, new SendDailySalesReports(123));
+
+The excluded interval includes both endpoints. Use the end of the day so that
+a run at midnight on the following day can still take place.
+
 Custom Triggers
 ~~~~~~~~~~~~~~~
 
