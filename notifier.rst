@@ -385,6 +385,8 @@ Service
                                          **DSN**: ``telegram://TOKEN@default?channel=CHAT_ID``
 `Threads`_                               **Install**: ``composer require symfony/threads-notifier`` \
                                          **DSN**: ``threads://ACCESS_TOKEN@default?user_id=USER_ID&api_version=API_VERSION``
+`Trello`_                                **Install**: ``composer require symfony/trello-notifier`` \
+                                         **DSN**: ``trello://API_KEY:TOKEN@default?id_list=ID_LIST``
 `Twitter`_                               **Install**: ``composer require symfony/twitter-notifier`` \
                                          **DSN**: ``twitter://API_KEY:API_SECRET:ACCESS_TOKEN:ACCESS_SECRET@default``
 `WhatsApp`_                              **Install**: ``composer require symfony/whats-app-notifier`` \
@@ -411,9 +413,9 @@ Service
 
 .. versionadded:: 8.3
 
-    The ``GitHub``, ``GitLab`` and ``Jira`` integrations and the ``altText()``
-    method of the ``InstagramOptions`` and ``ThreadsOptions`` classes were
-    introduced in Symfony 8.3.
+    The ``GitHub``, ``GitLab``, ``Jira`` and ``Trello`` integrations and the
+    ``altText()`` method of the ``InstagramOptions`` and ``ThreadsOptions``
+    classes were introduced in Symfony 8.3.
 
 .. deprecated:: 8.2
 
@@ -1423,6 +1425,7 @@ is dispatched. Listeners receive a
 .. _`Telegram`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/Telegram/README.md
 .. _`Telnyx`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/Telnyx/README.md
 .. _`Threads`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/Threads/README.md
+.. _`Trello`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/Trello/README.md
 .. _`TurboSms`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/TurboSms/README.md
 .. _`Twilio`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/Twilio/README.md
 .. _`Twitter`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/Twitter/README.md
