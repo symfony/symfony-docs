@@ -1411,10 +1411,29 @@ of some or all transports:
     $ php bin/console messenger:stats --format=json
     $ php bin/console messenger:stats my_transport_name other_transport_name --format=json
 
+A small queue can still contain messages that have been waiting for hours.
+Transports such as Doctrine also report two figures to help you spot delays:
+
+* ``Oldest ready`` (``oldest_ready_age`` in JSON) is the time in seconds since
+  the oldest ready message became available for processing. If no message is
+  ready, the JSON value is ``null``.
+* ``Delayed`` (``delayed`` in JSON) counts messages scheduled for later. The
+  Doctrine transport excludes these messages from ``Count``.
+
+The table displays a dash (``-``) for unavailable values. The JSON output omits
+fields that the transport doesn't support.
+
 .. note::
 
-    In order for this command to work, the configured transport's receiver must implement
-    :class:`Symfony\\Component\\Messenger\\Transport\\Receiver\\MessageCountAwareInterface`.
+    The transport's receiver must implement
+    :class:`Symfony\\Component\\Messenger\\Transport\\Receiver\\MessageCountAwareInterface`
+    to report the message count. Implement
+    :class:`Symfony\\Component\\Messenger\\Transport\\Receiver\\QueueStatsAwareInterface`
+    to provide the additional statistics.
+
+.. versionadded:: 8.3
+
+    The ``Oldest ready`` and ``Delayed`` columns were introduced in Symfony 8.3.
 
 Inspecting Pending Messages
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
