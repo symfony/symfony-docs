@@ -57,4 +57,13 @@ For a Translation bridge:
 * Add the new bridge to the list of :ref:`translation providers <translation-providers>`;
 * Add its available DSN formats to the list of DSN formats of that same section.
 
+In-depth guides
+---------------
+
+.. toctree::
+    :maxdepth: 1
+    :glob:
+
+    notifier/*
+
 .. _`symfony/recipes`: https://github.com/symfony/recipes
