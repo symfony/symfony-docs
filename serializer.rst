@@ -3078,6 +3078,38 @@ Now it deserializes like this:
         $invoiceLine = $serializer->deserialize('{"invoiceItem":{...},...}', InvoiceLine::class, 'json');
         // $invoiceLine contains new InvoiceLine(new Product(...))
 
+Using a Sibling Discriminator Field
+...................................
+
+Some APIs put the discriminator next to the nested object, as in
+``{"type":"product","invoiceItem":{"name":"Book"}}``. To read and write this
+format, set the ``external_discriminator`` context option on the property that
+holds the nested object::
+
+    // src/Model/InvoiceLine.php
+    namespace App\Model;
+
+    use Symfony\Component\Serializer\Attribute\Context;
+    use Symfony\Component\Serializer\Normalizer\AbstractNormalizer;
+
+    class InvoiceLine
+    {
+        #[Context([AbstractNormalizer::EXTERNAL_DISCRIMINATOR => 'type'])]
+        public InvoiceItemInterface $invoiceItem;
+    }
+
+When deserializing, the Serializer uses ``type`` on the invoice line to select
+the class from the discriminator map on ``InvoiceItemInterface``. When
+serializing, it writes ``type`` alongside ``invoiceItem``. You don't need to
+declare a ``$type`` property on ``InvoiceLine``.
+
+Use the PHP property name for ``external_discriminator``. If you configured a
+name converter, the Serializer applies it to this name too.
+
+.. versionadded:: 8.3
+
+    The ``external_discriminator`` context option was introduced in Symfony 8.3.
+
 Preserving Discriminator Aliases When Serializing
 .................................................
 
