@@ -548,6 +548,43 @@ This maps the ``Duck::$id`` property to the ``@id`` JSON key::
     //   "@id": "/ducks/daffy"
     // }
 
+To apply a naming convention to all properties, set the
+``framework.json_streamer.name_converter`` option to the service ID of a name
+converter. For example, use the built-in snake case converter to read and
+write the ``firstName`` property as ``first_name`` in JSON:
+
+.. configuration-block::
+
+    .. code-block:: yaml
+
+        # config/packages/json_streamer.yaml
+        framework:
+            json_streamer:
+                name_converter: 'json_streamer.name_converter.snake_case'
+
+    .. code-block:: php
+
+        // config/packages/json_streamer.php
+        namespace Symfony\Component\DependencyInjection\Loader\Configurator;
+
+        return App::config([
+            'framework' => [
+                'json_streamer' => [
+                    'name_converter' => 'json_streamer.name_converter.snake_case',
+                ],
+            ],
+        ]);
+
+An explicit ``#[StreamedName]`` takes precedence over the name converter. For
+custom naming conventions, implement
+:class:`Symfony\\Component\\JsonStreamer\\NameConverter\\NameConverterInterface`
+or reuse a service that implements
+:class:`Symfony\\Component\\Serializer\\NameConverter\\NameConverterInterface`.
+
+.. versionadded:: 8.3
+
+    The ``name_converter`` option was introduced in Symfony 8.3.
+
 .. _json-streamer-configure-encoded-value:
 
 Configuring the Encoded Value
