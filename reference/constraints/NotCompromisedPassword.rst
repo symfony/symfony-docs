@@ -37,7 +37,7 @@ The following constraint ensures that the ``rawPassword`` property of the
         App\Entity\User:
             properties:
                 rawPassword:
-                    - NotCompromisedPassword
+                    - NotCompromisedPassword: ~
 
     .. code-block:: xml
 

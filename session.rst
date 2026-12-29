@@ -1709,7 +1709,7 @@ library, but you can adapt it to any other library that you may be using::
     class EncryptedSessionProxy extends SessionHandlerProxy
     {
         public function __construct(
-            private \SessionHandlerInterface $handler,
+            \SessionHandlerInterface $handler,
             private Key $key
         ) {
             parent::__construct($handler);
@@ -1722,7 +1722,7 @@ library, but you can adapt it to any other library that you may be using::
             return Crypto::decrypt($data, $this->key);
         }
 
-        public function write($id, $data): string
+        public function write($id, $data): bool
         {
             $data = Crypto::encrypt($data, $this->key);
 
@@ -1820,16 +1820,16 @@ intercept the session before it is written::
     class ReadOnlySessionProxy extends SessionHandlerProxy
     {
         public function __construct(
-            private \SessionHandlerInterface $handler,
+            \SessionHandlerInterface $handler,
             private Security $security
         ) {
             parent::__construct($handler);
         }
 
-        public function write($id, $data): string
+        public function write($id, $data): bool
         {
             if ($this->getUser() && $this->getUser()->isGuest()) {
-                return;
+                return true;
             }
 
             return parent::write($id, $data);

@@ -44,7 +44,7 @@ By default, the minimum required score is ``2``.
         App\Entity\User:
             properties:
                 rawPassword:
-                    - PasswordStrength
+                    - PasswordStrength: ~
 
     .. code-block:: xml
 

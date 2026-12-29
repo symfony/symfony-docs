@@ -199,7 +199,7 @@ Use the ``methods`` option to restrict the verbs each route should respond to:
         api_post_show:
             path:       /api/posts/{id}
             controller: App\Controller\BlogApiController::show
-            methods:    GET|HEAD
+            methods:    [GET, HEAD]
 
         api_post_edit:
             path:       /api/posts/{id}
@@ -2328,7 +2328,7 @@ avoids the need for duplicating routes, which also reduces potential bugs:
         {
             #[Route(path: [
                 'en' => '/about-us',
-                'nl' => '/over-ons'
+                'nl' => '/over-ons',
                 // optionally, you can define a path without a locale. It will be used
                 // for any locale that does not match the locales above
                 '/about-us',

@@ -93,7 +93,7 @@ The following constraints ensure that:
 
             public static function loadValidatorMetadata(ClassMetadata $metadata): void
             {
-                $metadata->addPropertyConstraint('age', new Assert\NotIdenticalTo('Mary'));
+                $metadata->addPropertyConstraint('firstName', new Assert\NotIdenticalTo('Mary'));
 
                 $metadata->addPropertyConstraint('age', new Assert\NotIdenticalTo(
                     value: 15,

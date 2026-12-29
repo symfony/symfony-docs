@@ -41,7 +41,7 @@ Update your framework so that it implements this interface::
             Request $request,
             int $type = HttpKernelInterface::MAIN_REQUEST,
             bool $catch = true
-        ) {
+        ): Response {
             // ...
         }
     }

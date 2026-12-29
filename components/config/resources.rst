@@ -43,7 +43,7 @@ which allows for recursively importing other resources::
 
     class YamlUserLoader extends FileLoader
     {
-        public function load($resource, $type = null): void
+        public function load(mixed $resource, ?string $type = null): mixed
         {
             $configValues = Yaml::parse(file_get_contents($resource));
 
@@ -52,9 +52,11 @@ which allows for recursively importing other resources::
             // maybe import some other resource:
 
             // $this->import('extra_users.yaml');
+
+            return $configValues;
         }
 
-        public function supports($resource, $type = null): bool
+        public function supports(mixed $resource, ?string $type = null): bool
         {
             return is_string($resource) && 'yaml' === pathinfo(
                 $resource,

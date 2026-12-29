@@ -146,7 +146,7 @@ that define your bundles, your services and your routes:
 
             // ...
 
-            public function registerBundles(): array
+            public function registerBundles(): iterable
             {
                 yield new FrameworkBundle();
                 yield new TwigBundle();

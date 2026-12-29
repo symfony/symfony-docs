@@ -86,13 +86,13 @@ the user's current password:
         {
             // ...
 
-            public static function loadValidatorData(ClassMetadata $metadata): void
+            public static function loadValidatorMetadata(ClassMetadata $metadata): void
             {
                 $metadata->addPropertyConstraint(
                     'oldPassword',
-                    new SecurityAssert\UserPassword([
-                        'message' => 'Wrong value for your current password',
-                    ])
+                    new SecurityAssert\UserPassword(
+                        message: 'Wrong value for your current password',
+                    )
                 );
             }
         }

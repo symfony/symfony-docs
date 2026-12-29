@@ -231,7 +231,7 @@ another case::
     u('foo ijssel')->title();               // 'Foo ijssel'
     u('foo ijssel')->title(allWords: true); // 'Foo Ijssel'
     // changes all graphemes/code points to "title case" according to locale-specific case mappings
-    u('foo ijssel')->localeTitle('en'); // 'Foo ijssel'
+    u('foo ijssel')->localeTitle('en'); // 'Foo Ijssel'
     u('foo ijssel')->localeTitle('nl'); // 'Foo IJssel'
 
     // changes all graphemes/code points to camelCase
