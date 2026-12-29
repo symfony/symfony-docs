@@ -86,6 +86,9 @@ Service
 `FakeSms`_          **Install**: ``composer require symfony/fake-sms-notifier`` \
                     **DSN**: ``fakesms+email://MAILER_SERVICE_ID?to=TO&from=FROM`` or ``fakesms+logger://default`` \
                     **Webhook support**: No
+`Faraz SMS`_        **Install**: ``composer require symfony/faraz-sms-notifier`` \
+                    **DSN**: ``farazsms://API_KEY@default?from=LINE_NUMBER`` \
+                    **Webhook support**: No
 `FreeMobile`_       **Install**: ``composer require symfony/free-mobile-notifier`` \
                     **DSN**: ``freemobile://LOGIN:API_KEY@default?phone=PHONE`` \
                     **Webhook support**: No
@@ -222,6 +225,10 @@ Service
 .. versionadded:: 8.2
 
     The ``SMS Proxima`` integration was introduced in Symfony 8.2.
+
+.. versionadded:: 8.3
+
+    The ``Faraz SMS`` integration was introduced in Symfony 8.3.
 
 .. tip::
 
@@ -1346,6 +1353,7 @@ is dispatched. Listeners receive a
 .. _`Facebook Page`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/FacebookPage/README.md
 .. _`FakeChat`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/FakeChat/README.md
 .. _`FakeSms`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/FakeSms/README.md
+.. _`Faraz SMS`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/FarazSms/README.md
 .. _`Firebase`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/Firebase/README.md
 .. _`FreeMobile`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/FreeMobile/README.md
 .. _`GatewayApi`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/GatewayApi/README.md
