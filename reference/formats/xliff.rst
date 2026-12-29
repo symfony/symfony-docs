@@ -6,6 +6,29 @@ format and are supported by Symfony by default. Besides supporting
 :doc:`all Symfony translation features </translation>`, the XLIFF format also
 has some specific features.
 
+.. _reference-xliff-version:
+
+Selecting the XLIFF Version of Generated Files
+----------------------------------------------
+
+Symfony reads files in XLIFF 1.2, 2.0, 2.1 and 2.2, but the commands that write
+translation files generate XLIFF 1.2 by default. If your translation tools need
+another version, set it in the ``--format`` option of the
+``translation:extract``, ``translation:pull`` and
+``translation:update-xliff-sources`` commands:
+
+.. code-block:: terminal
+
+    # the available XLIFF formats are xlf12 (the default), xlf20, xlf21 and xlf22
+    $ php bin/console translation:extract --force --format=xlf22 fr
+
+Pass this option every time you run these commands. Otherwise, they convert the
+files that they update to XLIFF 1.2.
+
+.. versionadded:: 8.3
+
+    The ``xlf21`` and ``xlf22`` formats were introduced in Symfony 8.3.
+
 Keeping the Original Source Text
 --------------------------------
 
@@ -17,7 +40,7 @@ Keeping the Original Source Text
 
 When using :ref:`keyword messages <translation-real-vs-keyword-messages>`, the
 translation key is stored in the ``resname`` attribute (XLIFF 1.2) or the ``name``
-attribute (XLIFF 2.0), so the ``<source>`` element can hold the text in the
+attribute (XLIFF 2), so the ``<source>`` element can hold the text in the
 original language:
 
 .. code-block:: xml
@@ -35,7 +58,7 @@ translation tools.
 
 .. note::
 
-    In XLIFF 2.0, keys longer than 80 characters can't be stored in the ``name``
+    In XLIFF 2, keys longer than 80 characters can't be stored in the ``name``
     attribute, so the ``<source>`` element keeps the key and the original text
     isn't preserved.
 
@@ -49,7 +72,7 @@ supports loading and dumping notes is XLIFF version 2.
 
 .. versionadded:: 8.1
 
-    Support for XLIFF versions 2.1 and 2.2 was introduced in Symfony 8.1.
+    Support for loading XLIFF 2.1 and 2.2 files was introduced in Symfony 8.1.
     Previously, only XLIFF 1.2 and 2.0 were supported.
 
 If the XLIFF 2 document contains ``<notes>`` nodes, they are automatically
@@ -85,7 +108,9 @@ Plural, Gender and Select (PGS)
 XLIFF 2.2 introduces the `PGS module`_ (Plural, Gender and Select) to handle
 plural, gender and select variations directly in the translation file. When the
 XLIFF loader encounters PGS attributes, it automatically converts them into
-ICU MessageFormat strings and registers them in the ``+intl-icu`` domain.
+ICU MessageFormat strings and registers them in the ``+intl-icu`` domain. When
+writing XLIFF files, Symfony keeps those ICU strings and doesn't generate PGS
+attributes.
 
 .. seealso::
 
