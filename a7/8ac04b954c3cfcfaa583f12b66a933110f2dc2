@@ -1,0 +1,5 @@
+---------------------------------------------------------------------------
+
+by nicolas-grekas at 2026-12-23T17:42:25Z
+
+The Events API of PagerDuty is on `events.pagerduty.com`, so the example should be `pagerduty://TOKEN@events.pagerduty.com`. I changed the README in the same way in symfony/symfony#69981.
