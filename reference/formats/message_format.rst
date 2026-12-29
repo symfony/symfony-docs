@@ -497,7 +497,7 @@ With ``en_US`` as the current locale::
     echo $translator->trans('progress', ['progress' => 1]);
 
     // prints "This artifact is worth $9,988,776.65"
-    // in the fr_FR locale, the amount is formatted as "9 988 776,65 €"
+    // in the fr_FR locale, the amount is formatted as "9 988 776,65 €"
     echo $translator->trans('value_of_object', ['value' => 9988776.65]);
 
 .. _`online editor`: https://format-message.github.io/icu-message-format-for-translators/
