@@ -61,6 +61,26 @@ narrow down your node selection by chaining the method calls::
         ->first()
     ;
 
+Use the ``:not()`` pseudo-class to exclude nodes that match any selector in a
+comma-separated list. Selectors with combinators and nested ``:not()``
+expressions are also supported::
+
+    // exclude links styled as buttons or marked as nofollow
+    $crawler->filter('a:not(.button, [rel="nofollow"])');
+
+    // exclude paragraphs inside blockquotes
+    $crawler->filter('p:not(blockquote p)');
+
+    // keep only active list items
+    $crawler->filter('li:not(:not(.active))');
+
+An invalid selector in the list makes the entire selector invalid.
+
+.. versionadded:: 8.3
+
+    Support for selector lists and combinators in ``:not()`` was introduced in
+    Symfony 8.3.
+
 .. tip::
 
     Use the ``count()`` function to get the number of nodes stored in a Crawler:
