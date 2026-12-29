@@ -129,6 +129,21 @@ Pass the stylesheet to the constructor, or add it later with
 ``addStyleSheet()``. See :doc:`/tui/style/index` for the full
 styling documentation.
 
+Setting the Terminal Title
+--------------------------
+
+Set a title to help users find your application among their open terminal
+windows and tabs::
+
+    $tui->getTerminal()->setTitle('Acme Deployer');
+
+When the Tui stops, it restores the previous title. Terminals that can't save
+and restore titles keep showing the title of your application.
+
+.. versionadded:: 8.3
+
+    Restoring the previous terminal title was introduced in Symfony 8.3.
+
 Stopping the Tui
 ----------------
 
