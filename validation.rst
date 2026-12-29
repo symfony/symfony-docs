@@ -894,6 +894,25 @@ when building it in a
             ->addViolation();
     }
 
+Custom Translation Locale
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Violation messages are translated using the current locale of the translator. To
+use another locale in a single validation, call the ``inLocale()`` method::
+
+    $violations = $validator->startContext()
+        ->inLocale('de')
+        ->validate($author)
+        ->getViolations();
+
+In forms, use the
+:ref:`error_translation_locale <reference-form-option-error-translation-locale>`
+option instead.
+
+.. versionadded:: 8.3
+
+    The ``inLocale()`` method was introduced in Symfony 8.3.
+
 Constraints in Form Classes
 ---------------------------
 
