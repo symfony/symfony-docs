@@ -4002,6 +4002,14 @@ The transport has a number of options:
 ``visibility_timeout`` (default: Queue's configuration)
     Number of seconds the message will not be visible (`Visibility Timeout`_)
 
+    .. warning::
+
+        The timeout starts at the same time for all prefetched messages (see
+        ``buffer_size``), including those still waiting to be handled. Set this
+        option even if the queue already defines the same value. Otherwise, the
+        worker can't skip the prefetched messages whose timeout has expired and
+        might handle messages that SQS has already delivered to another worker.
+
 ``wait_time`` (default: ``20``)
     `Long polling`_ duration in seconds
 
