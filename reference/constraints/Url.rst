@@ -333,7 +333,7 @@ name): e.g. ``https://example.com`` will be valid but ``https://example`` won't.
 ``tldMessage``
 ~~~~~~~~~~~~~~
 
-**type**: ``string`` **default**: ``This URL does not contain a TLD.``
+**type**: ``string`` **default**: ``This URL is missing a top-level domain.``
 
 This message is shown if the ``requireTld`` option is set to ``true`` and the URL
 does not contain at least one TLD.
