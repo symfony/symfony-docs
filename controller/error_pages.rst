@@ -254,7 +254,7 @@ configuration option to point to it:
 
         return App::config([
             'framework' => [
-                'error_controller' => [ErrorController::class, 'show'],
+                'error_controller' => ErrorController::class.'::show',
             ],
         ]);
 

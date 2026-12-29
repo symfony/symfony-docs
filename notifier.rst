@@ -968,7 +968,7 @@ typical alert levels, which you can implement immediately using:
 
         return App::config([
             'services' => [
-                'flash_message_importance_mapper' => [
+                'notifier.flash_message_importance_mapper' => [
                     'class' => BootstrapFlashMessageImportanceMapper::class,
                 ],
             ],

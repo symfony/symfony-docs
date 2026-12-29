@@ -292,7 +292,3 @@ object and the subject::
 The ``#[IsGranted]`` attribute also accepts closures when using PHP 8.5 or
 higher (see :doc:`/security/expressions`). Closures can't be used in
 ``access_control`` rules.
-
-.. versionadded:: 7.3
-
-    The ``ClosureVoter`` was introduced in Symfony 7.3.

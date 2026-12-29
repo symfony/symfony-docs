@@ -560,56 +560,60 @@ and track the process with a stopwatch. You can use weighted transitions to mode
     .. code-block:: php
 
         // config/packages/workflow.php
+        namespace Symfony\Component\DependencyInjection\Loader\Configurator;
+
         use App\Entity\TableProject;
-        use Symfony\Config\FrameworkConfig;
 
-        return static function (FrameworkConfig $framework): void {
-            $makeTable = $framework->workflows()->workflow('make_table');
-            $makeTable
-                ->type('workflow')
-                ->supports([TableProject::class])
-                ->initialMarking(['init']);
-
-            $makeTable->markingStore()
-                ->type('method')
-                ->property('marking');
-
-            $makeTable->place()->name('init');
-            $makeTable->place()->name('prepare_leg');
-            $makeTable->place()->name('prepare_top');
-            $makeTable->place()->name('stopwatch_running');
-            $makeTable->place()->name('leg_created');
-            $makeTable->place()->name('top_created');
-            $makeTable->place()->name('finished');
-
-            $makeTable->transition()
-                ->name('start')
-                    ->from(['init'])
-                    ->to([
-                        ['place' => 'prepare_leg', 'weight' => 4],
-                        ['place' => 'prepare_top', 'weight' => 1],
-                        ['place' => 'stopwatch_running', 'weight' => 1],
-                    ]);
-
-            $makeTable->transition()
-                ->name('build_leg')
-                    ->from(['prepare_leg'])
-                    ->to(['leg_created']);
-
-            $makeTable->transition()
-                ->name('build_top')
-                    ->from(['prepare_top'])
-                    ->to(['top_created']);
-
-            $makeTable->transition()
-                ->name('join')
-                    ->from([
-                        ['place' => 'leg_created', 'weight' => 4],
-                        'top_created',  // weight defaults to 1
-                        'stopwatch_running',
-                    ])
-                    ->to(['finished']);
-        };
+        return App::config([
+            'framework' => [
+                'workflows' => [
+                    'make_table' => [
+                        'type' => 'workflow',
+                        'marking_store' => [
+                            'type' => 'method',
+                            'property' => 'marking',
+                        ],
+                        'supports' => [TableProject::class],
+                        'initial_marking' => 'init',
+                        'places' => [
+                            'init',
+                            'prepare_leg',
+                            'prepare_top',
+                            'stopwatch_running',
+                            'leg_created',
+                            'top_created',
+                            'finished',
+                        ],
+                        'transitions' => [
+                            'start' => [
+                                'from' => 'init',
+                                'to' => [
+                                    ['place' => 'prepare_leg', 'weight' => 4],
+                                    ['place' => 'prepare_top', 'weight' => 1],
+                                    ['place' => 'stopwatch_running', 'weight' => 1],
+                                ],
+                            ],
+                            'build_leg' => [
+                                'from' => 'prepare_leg',
+                                'to' => 'leg_created',
+                            ],
+                            'build_top' => [
+                                'from' => 'prepare_top',
+                                'to' => 'top_created',
+                            ],
+                            'join' => [
+                                'from' => [
+                                    ['place' => 'leg_created', 'weight' => 4],
+                                    'top_created', // weight defaults to 1
+                                    'stopwatch_running',
+                                ],
+                                'to' => 'finished',
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ]);
 
 In this example, when the ``start`` transition is applied, it creates 4 tokens in
 the ``prepare_leg`` place, 1 token in ``prepare_top``, and 1 token in

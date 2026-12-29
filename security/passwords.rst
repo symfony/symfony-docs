@@ -342,6 +342,8 @@ on the new hasher to point to the old, legacy hasher(s):
         // config/packages/security.php
         namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
+        use App\Entity\User;
+
         return App::config([
             'security' => [
                 // ...

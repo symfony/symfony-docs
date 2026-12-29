@@ -733,9 +733,13 @@ argument of a service:
         // config/services.php
         namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
+        use App\Config\SomeEnum;
+        use App\Service\SomeService;
+        use Symfony\Component\HttpKernel\Kernel;
+
         return App::config([
             'services' => [
-                App\Service\SomeService::class => [
+                SomeService::class => [
                     'arguments' => [
                         // string, numeric and boolean arguments can be passed "as is"
                         'Foo',
@@ -746,8 +750,8 @@ argument of a service:
                         // constants can be built-in, user-defined, or Enums
                         E_ALL,
                         \PDO::FETCH_NUM,
-                        Symfony\Component\HttpKernel\Kernel::VERSION,
-                        App\Config\SomeEnum::SomeCase,
+                        Kernel::VERSION,
+                        SomeEnum::SomeCase,
 
                         // when not using autowiring, you can pass service arguments
                         // explicitly; this fails if the service doesn't exist
@@ -1605,10 +1609,10 @@ for example, to register a service only in the ``dev`` environment:
         return static function (ContainerConfigurator $container): void {
             $services = $container->services();
 
-            $services->set(App\Service\SomeClass::class);
+            $services->set(\App\Service\SomeClass::class);
 
             if ('dev' === $container->env()) {
-                $services->set(App\Service\AnotherClass::class);
+                $services->set(\App\Service\AnotherClass::class);
             }
         };
 

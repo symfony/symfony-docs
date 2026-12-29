@@ -290,6 +290,9 @@ you can configure it to be sent to a transport:
         return App::config([
             'framework' => [
                 'messenger' => [
+                    'transports' => [
+                        'async' => env('MESSENGER_TRANSPORT_DSN'),
+                    ],
                     'routing' => [
                         // async is whatever name you gave your transport above
                         SmsNotification::class => 'async',
@@ -907,20 +910,26 @@ transport:
     .. code-block:: php
 
         // config/packages/messenger.php
-        use Symfony\Config\FrameworkConfig;
+        namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
-        return static function (FrameworkConfig $framework): void {
-            $framework->messenger()
-                ->transport('async')
-                ->dsn('%env(MESSENGER_TRANSPORT_DSN)%')
-                ->options([
-                    'queues' => [
-                        'messenger' => [
-                            'arguments' => ['x-max-priority' => 255],
+        return App::config([
+            'framework' => [
+                'messenger' => [
+                    'transports' => [
+                        'async' => [
+                            'dsn' => env('MESSENGER_TRANSPORT_DSN'),
+                            'options' => [
+                                'queues' => [
+                                    'messenger' => [
+                                        'arguments' => ['x-max-priority' => 255],
+                                    ],
+                                ],
+                            ],
                         ],
                     ],
-                ]);
-        };
+                ],
+            ],
+        ]);
 
 .. warning::
 
@@ -1382,22 +1391,24 @@ this is configurable for each transport:
                     'transports' => [
                         'async_priority_high' => [
                             'dsn' => env('MESSENGER_TRANSPORT_DSN'),
-                        ],
-                        'retry_strategy' => [
-                            'max_retries' => 3,
-                            // time to wait before the first retry (in milliseconds)
-                            'delay' => 1000,
-                            // multiplier applied to the delay on each subsequent retry
-                            // (e.g. with a 1000 ms delay, a 2 multiplier means: 1s, 2s, 4s, ...)
-                            'multiplier' => 2,
-                            // maximum delay allowed regardless of the multiplier (0 means no limit)
-                            'max_delay' => 0,
-                            // randomness factor (between 0 and 1.0) added to each delay to
-                            // prevent multiple failed messages from being retried simultaneously
-                            'jitter' => 0.1,
-                            // override the entire retry strategy with a custom service that
-                            // implements Symfony\Component\Messenger\Retry\RetryStrategyInterface
-                            // 'service' => null,
+
+                            // retry strategy configuration
+                            'retry_strategy' => [
+                                'max_retries' => 3,
+                                // time to wait before the first retry (in milliseconds)
+                                'delay' => 1000,
+                                // multiplier applied to the delay on each subsequent retry
+                                // (e.g. with a 1000 ms delay, a 2 multiplier means: 1s, 2s, 4s, ...)
+                                'multiplier' => 2,
+                                // maximum delay allowed regardless of the multiplier (0 means no limit)
+                                'max_delay' => 10000,
+                                // randomness factor (between 0 and 1.0) added to each delay to
+                                // prevent multiple failed messages from being retried simultaneously
+                                'jitter' => 0.1,
+                                // override the entire retry strategy with a custom service that
+                                // implements Symfony\Component\Messenger\Retry\RetryStrategyInterface
+                                // 'service' => null,
+                            ],
                         ],
                     ],
                 ],
@@ -3790,7 +3801,7 @@ and a different instance will be created per bus.
                             'default_middleware' => false,
                             'middleware' => [
                                 // use and configure parts of the default middleware you want
-                                'add_bus_name_stamp_middleware' => ['messenger.bus.default'],
+                                ['add_bus_name_stamp_middleware' => ['messenger.bus.default']],
 
                                 // add your own services that implement Symfony\Component\Messenger\Middleware\MiddlewareInterface
                                 'App\Middleware\MyMiddleware',

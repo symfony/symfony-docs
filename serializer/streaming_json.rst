@@ -365,13 +365,17 @@ the ``framework.json_streamer.default_options`` configuration:
     .. code-block:: php
 
         // config/packages/framework.php
-        use Symfony\Config\FrameworkConfig;
+        namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
-        return static function (FrameworkConfig $framework): void {
-            $framework->jsonStreamer()
-                ->defaultOption('include_null_properties', true)
-            ;
-        };
+        return App::config([
+            'framework' => [
+                'json_streamer' => [
+                    'default_options' => [
+                        'include_null_properties' => true,
+                    ],
+                ],
+            ],
+        ]);
 
 The ``include_null_properties`` option controls whether properties with ``null``
 values are included in the encoded JSON output. When set to ``true``, properties

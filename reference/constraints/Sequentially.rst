@@ -67,13 +67,14 @@ You can validate each of these constraints sequentially to solve these issues:
             properties:
                 address:
                     - Sequentially:
-                        - NotNull: ~
-                        - Type:
-                            value: string
-                        - Length: { min: 10 }
-                        - Regex:
-                            pattern: !php/const App\Localization\Place::ADDRESS_REGEX
-                        - App\Validator\Constraints\Geolocalizable: ~
+                        constraints:
+                            - NotNull: ~
+                            - Type:
+                                type: string
+                            - Length: { min: 10 }
+                            - Regex:
+                                pattern: '/address-regex/'
+                            - App\Validator\Constraints\Geolocalizable: ~
 
     .. code-block:: xml
 
@@ -86,6 +87,7 @@ You can validate each of these constraints sequentially to solve these issues:
             <class name="App\Localization\Place">
                 <property name="address">
                     <constraint name="Sequentially">
+                        <option name="constraints">
                             <constraint name="NotNull"/>
                             <constraint name="Type">
                                 <option name="type">string</option>
@@ -97,6 +99,7 @@ You can validate each of these constraints sequentially to solve these issues:
                                 <option name="pattern">/address-regex/</option>
                             </constraint>
                             <constraint name="App\Validator\Constraints\Geolocalizable"/>
+                        </option>
                     </constraint>
                 </property>
             </class>

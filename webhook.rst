@@ -77,15 +77,23 @@ controller uses a routing mechanism to map incoming requests to the appropriate 
 
     .. code-block:: php
 
-        // config/packages/framework.php
-        use Symfony\Config\FrameworkConfig;
+        // config/packages/webhook.php
+        namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
-        return static function (FrameworkConfig $config): void {
-            $config->webhook()
-                ->routing('acme_webhook')
-                ->service('App\Webhook\AcmeWebhookRequestParser')
-                ->secret('%env(WEBHOOK_SECRET)%');
-        };
+        use App\Webhook\AcmeWebhookRequestParser;
+
+        return App::config([
+            'framework' => [
+                'webhook' => [
+                    'routing' => [
+                        'acme_webhook' => [ // routing name, maps to /webhook/acme_webhook
+                            'service' => AcmeWebhookRequestParser::class,
+                            'secret' => env('WEBHOOK_SECRET'),
+                        ],
+                    ],
+                ],
+            ],
+        ]);
 
 The routing name becomes part of the webhook URL (e.g.,
 ``https://example.com/webhook/acme_webhook``). Each routing name must be
@@ -140,15 +148,23 @@ request format:
 
     .. code-block:: php
 
-        // config/packages/framework.php
-        use Symfony\Config\FrameworkConfig;
+        // config/packages/webhook.php
+        namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
-        return static function (FrameworkConfig $config): void {
-            $config->webhook()
-                ->routing('acme_webhook')
-                ->service(Symfony\Component\Webhook\Client\RequestParser::class)
-                ->secret('%env(WEBHOOK_SECRET)%');
-        };
+        use Symfony\Component\Webhook\Client\RequestParser;
+
+        return App::config([
+            'framework' => [
+                'webhook' => [
+                    'routing' => [
+                        'acme_webhook' => [
+                            'service' => RequestParser::class,
+                            'secret' => env('WEBHOOK_SECRET'),
+                        ],
+                    ],
+                ],
+            ],
+        ]);
 
 The built-in parser automatically handles request validation and signature verification,
 allowing you to focus on consuming the RemoteEvent in your application logic.
@@ -417,14 +433,19 @@ is dispatched. To process webhooks asynchronously, configure
     .. code-block:: php
 
         // config/packages/messenger.php
-        use Symfony\Component\RemoteEvent\Messenger\ConsumeRemoteEventMessage;
-        use Symfony\Config\FrameworkConfig;
+        namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
-        return static function (FrameworkConfig $config): void {
-            $config->messenger()
-                ->routing(ConsumeRemoteEventMessage::class)
-                ->senders(['async']);
-        };
+        use Symfony\Component\RemoteEvent\Messenger\ConsumeRemoteEventMessage;
+
+        return App::config([
+            'framework' => [
+                'messenger' => [
+                    'routing' => [
+                        ConsumeRemoteEventMessage::class => 'async',
+                    ],
+                ],
+            ],
+        ]);
 
 With this configuration, consumers are invoked asynchronously via the
 message bus. Without it, consumers are processed synchronously during

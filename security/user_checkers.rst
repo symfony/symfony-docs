@@ -209,11 +209,11 @@ Once your checker services are tagged, next you will need to configure your fire
                         'user_checker' => 'security.user_checker.chain.api',
                         // ...
                     ],
-                ],
-                'main' => [
-                    'pattern' => '^/',
-                    'user_checker' => 'security.user_checker.chain.main',
-                    // ...
+                    'main' => [
+                        'pattern' => '^/',
+                        'user_checker' => 'security.user_checker.chain.main',
+                        // ...
+                    ],
                 ],
             ],
         ]);
