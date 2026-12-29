@@ -407,7 +407,9 @@ Service
 
 .. versionadded:: 8.3
 
-    The ``Jira`` integration was introduced in Symfony 8.3.
+    The ``Jira`` integration and the ``altText()`` method of the
+    ``InstagramOptions`` and ``ThreadsOptions`` classes were introduced in
+    Symfony 8.3.
 
 .. deprecated:: 8.2
 
