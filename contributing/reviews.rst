@@ -94,6 +94,12 @@ longer since you need to understand the change. **It's okay to do partial
 reviews!** If you do, comment on how far you got and leave the PR in the "Needs
 Review" state.
 
+.. tip::
+
+    If you review code with the help of a coding agent, ask it to follow the
+    ``pr-review-merge-prep`` skill, in the ``.agents/skills/`` directory of
+    ``symfony/symfony``.
+
 Pick a pull request from the `PRs in need of review`_ and follow these steps:
 
 #. **Is the PR complete?**

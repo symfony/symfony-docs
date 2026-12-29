@@ -264,6 +264,18 @@ Work on the code and commit as much as you want, keeping these rules in mind:
 * Don't edit files unrelated to your change (e.g. to fix coding standards)
   because it makes the review harder.
 
+.. tip::
+
+    If you work with a coding agent, ask it to follow the skills in the
+    ``.agents/skills/`` directory of the repository:
+
+    * ``pr-authoring`` before it writes the first line of code;
+    * ``pr-review-merge-prep`` to review your change before you open the pull
+      request.
+
+    Some agents don't look in this directory. In that case, ask yours to read
+    the ``SKILL.md`` file of the skill.
+
 .. _commit-messages:
 
 Write good commit messages. Start with a short subject line: the affected
