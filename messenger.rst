@@ -3888,6 +3888,23 @@ These are all the available helpers:
     instances of that class or interface are counted. The class must exist,
     so a renamed class can't make the assertion pass silently.
 
+``assertQueuedMessage(string $transport, string $messageClass, callable $predicate, string $message = '')``
+    Asserts that the transport has at least one queued message of the given
+    class or interface for which the predicate returns ``true``. Use it to check
+    the contents of a message instead of only counting messages::
+
+        // the predicate receives the message and, as its second argument, the
+        // envelope (e.g. to check the stamps of the message)
+        $this->assertQueuedMessage(
+            'async',
+            ScoreLoanApplication::class,
+            static fn (ScoreLoanApplication $message): bool => 25000 === $message->amount,
+        );
+
+    .. versionadded:: 8.3
+
+        The ``assertQueuedMessage()`` assertion was introduced in Symfony 8.3.
+
 ``getQueuedMessages(string $transport)``
     Returns the :class:`Symfony\\Component\\Messenger\\Envelope` objects (not
     the messages) queued on the transport, including the delayed ones.
