@@ -1818,9 +1818,9 @@ The transport has a number of options:
     extension limit
 
 ``confirm_timeout``
-    Timeout in seconds for confirmation; if none is specified, the transport will not
-    wait for message confirmation. Note: 0 or greater seconds. May be
-    fractional.
+    By default, the transport doesn't wait for publisher confirmations.
+    Set this option to ``0`` to wait indefinitely or to a positive number of
+    seconds (e.g. ``0.5``) to limit the wait.
 
 ``connect_timeout``
     Connection timeout. Note: 0 or greater seconds. May be fractional.
@@ -1867,9 +1867,12 @@ The transport has a number of options:
     (no description available)
 
 ``rpc_timeout``
-    Maximum time in seconds to wait for synchronous AMQP operations (e.g.
-    declaring a queue or closing a channel). It doesn't apply to publisher confirmations, which use
-    ``confirm_timeout``. Note: 0 or greater seconds. May be fractional.
+    Maximum time in seconds to wait for each synchronous AMQP operation
+    (e.g. declaring a queue or closing a channel). If you omit this option,
+    the AMQP extension uses the ``amqp.rpc_timeout`` PHP setting, which
+    defaults to ``0`` (no RPC timeout). To limit the wait, use a positive
+    number of seconds (e.g. ``0.5``). Publisher confirmations use
+    ``confirm_timeout``.
 
 ``sasl_method``
     The SASL mechanism used to authenticate with the AMQP service: ``0``
