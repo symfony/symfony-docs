@@ -546,12 +546,17 @@ Postmark        ``mailer.webhook.request_parser.postmark``    :class:`Symfony\\C
 Resend          ``mailer.webhook.request_parser.resend``      :class:`Symfony\\Component\\Mailer\\Bridge\\Resend\\RemoteEvent\\ResendPayloadConverter`
 Scaleway        ``mailer.webhook.request_parser.scaleway``    :class:`Symfony\\Component\\Mailer\\Bridge\\Scaleway\\RemoteEvent\\ScalewayPayloadConverter`
 Sendgrid        ``mailer.webhook.request_parser.sendgrid``    :class:`Symfony\\Component\\Mailer\\Bridge\\Sendgrid\\RemoteEvent\\SendgridPayloadConverter`
+Sendora         ``mailer.webhook.request_parser.sendora``     :class:`Symfony\\Component\\Mailer\\Bridge\\Sendora\\RemoteEvent\\SendoraPayloadConverter`
 Sweego          ``mailer.webhook.request_parser.sweego``      :class:`Symfony\\Component\\Mailer\\Bridge\\Sweego\\RemoteEvent\\SweegoPayloadConverter`
 ==============  ============================================  ================================================================================================
 
 .. versionadded:: 8.2
 
     The Scaleway webhook parser was introduced in Symfony 8.2.
+
+.. versionadded:: 8.3
+
+    The Sendora webhook parser was introduced in Symfony 8.3.
 
 .. note::
 
