@@ -121,6 +121,32 @@ PHP package required for string resolving. Then, follow these steps::
     $typeResolver->resolve(new \ReflectionProperty(Dummy::class, 'id')); // returns an "int" Type
     $typeResolver->resolve(new \ReflectionProperty(Dummy::class, 'tags')); // returns a collection with "int" as key and "string" as values Type
 
+The ``@phpstan-`` and ``@psalm-`` variants of the ``@param``, ``@var`` and
+``@return`` tags are also supported. When an element defines several of them,
+the ``@phpstan-`` variant is used first, then the ``@psalm-`` one and finally
+the tag without a prefix::
+
+    class Warehouse
+    {
+        /**
+         * @var array
+         * @phpstan-var array<string, int>
+         */
+        public array $stock;
+    }
+
+    $typeResolver->resolve(new \ReflectionProperty(Warehouse::class, 'stock'));
+    // returns a collection with "string" as key and "int" as values Type
+
+If a prefixed tag contains a type that TypeInfo can't resolve (e.g.
+``int-mask<1, 2>``), the tag is ignored and the next one is used, or the native
+PHP type if there are no other tags.
+
+.. versionadded:: 8.3
+
+    Support for the ``@phpstan-`` and ``@psalm-`` variants of the ``@param``,
+    ``@var`` and ``@return`` tags was introduced in Symfony 8.3.
+
 Generic Templates
 ~~~~~~~~~~~~~~~~~
 
