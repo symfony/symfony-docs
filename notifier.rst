@@ -351,6 +351,8 @@ Service
                                          **DSN**: ``fakechat+email://default?to=TO&from=FROM`` or ``fakechat+logger://default``
 `Firebase`_                              **Install**: ``composer require symfony/firebase-notifier`` \
                                          **DSN**: ``firebase://CLIENT_EMAIL@default?project_id=PROJECT_ID&private_key_id=PRIVATE_KEY_ID&private_key=PRIVATE_KEY``
+`GitHub`_                                **Install**: ``composer require symfony/github-notifier`` \
+                                         **DSN**: ``github://ACCESS_TOKEN@default?repository=OWNER/NAME`` or ``github+discussion://ACCESS_TOKEN@default?repository_id=REPOSITORY_ID&category_id=CATEGORY_ID``
 `GoogleChat`_                            **Install**: ``composer require symfony/google-chat-notifier`` \
                                          **DSN**: ``googlechat://ACCESS_KEY:ACCESS_TOKEN@default/SPACE?thread_key=THREAD_KEY``
 `Instagram`_                             **Install**: ``composer require symfony/instagram-notifier`` \
@@ -407,7 +409,7 @@ Service
 
 .. versionadded:: 8.3
 
-    The ``Jira`` integration and the ``altText()`` method of the
+    The ``GitHub`` and ``Jira`` integrations and the ``altText()`` method of the
     ``InstagramOptions`` and ``ThreadsOptions`` classes were introduced in
     Symfony 8.3.
 
@@ -1359,6 +1361,7 @@ is dispatched. Listeners receive a
 .. _`Firebase`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/Firebase/README.md
 .. _`FreeMobile`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/FreeMobile/README.md
 .. _`GatewayApi`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/GatewayApi/README.md
+.. _`GitHub`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/Github/README.md
 .. _`GoIP`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/GoIP/README.md
 .. _`GoogleChat`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/GoogleChat/README.md
 .. _`Infobip`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/Infobip/README.md
