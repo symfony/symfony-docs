@@ -213,6 +213,10 @@ Finally, its consequences must be added to the ``UPGRADE.md`` file of the next m
 
 All these tasks are mandatory and must be done in the same pull request.
 
+The :ref:`backward compatibility promise <code-changes-backward-compatible>`
+explains how to deprecate each kind of code, for example how to rename a class or
+add a method to an interface.
+
 Removing Deprecated Code
 ------------------------
 
