@@ -3104,6 +3104,13 @@ To replace the built-in masking logic entirely, define your own service and set
 it in the ``redactor`` option of the
 :ref:`recorder configuration <reference-http-client-recorder>`.
 
+.. warning::
+
+    The recorder only masks the bodies that are forms, JSON documents, JSON
+    lines or server-sent events with JSON data. In any other format, such as XML
+    or plain text, secrets are stored as is. Always review the HAR files before
+    committing them to your repository.
+
 By default, the file of each test is named after its test method and stored in
 a directory named after its test class, next to the test file. Tests that use a
 data provider get one file per data set
