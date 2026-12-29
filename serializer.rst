@@ -1931,6 +1931,24 @@ normalizers (in order of priority):
     :class:`Symfony\\Component\\Validator\\ConstraintViolationListInterface`
     into a list of errors according to the `RFC 9457`_ standard.
 
+    To omit fields from each entry in ``violations``, use the
+    ``ignored_attributes`` context option::
+
+        use Symfony\Component\Serializer\Normalizer\AbstractNormalizer;
+
+        $json = $serializer->serialize($violations, 'json', [
+            AbstractNormalizer::IGNORED_ATTRIBUTES => ['type', 'template'],
+        ]);
+
+    This keeps the top-level ``type`` of the problem details. The option only
+    filters direct fields of each violation, so nested keys in ``parameters``
+    and ``payload`` are preserved.
+
+    .. versionadded:: 8.3
+
+        Support for ``ignored_attributes`` in ``ConstraintViolationListNormalizer``
+        was introduced in Symfony 8.3.
+
 :class:`Symfony\\Component\\Serializer\\Normalizer\\DateTimeZoneNormalizer`
     This normalizer converts between :phpclass:`DateTimeZone` objects and strings that
     represent the name of the timezone according to the `list of PHP timezones`_.
