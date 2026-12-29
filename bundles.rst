@@ -88,6 +88,13 @@ Now that you've created the bundle, enable it::
 
 And while it doesn't do anything yet, AcmeBlogBundle is now ready to be used.
 
+.. warning::
+
+    The constructor of a bundle class must not have any parameters, because Symfony
+    creates the bundles listed in ``config/bundles.php`` by itself. Use the
+    :doc:`configuration of the bundle </bundles/configuration>` or container
+    parameters instead.
+
 .. _bundles-legacy-directory-structure:
 .. _bundles-directory-structure:
 
