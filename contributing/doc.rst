@@ -10,8 +10,8 @@ confusing paragraph or documenting a new feature are all valuable contributions.
 
     Small fix? Click **Edit this page** on any documentation page and propose the
     change directly on GitHub. Larger change? Fork
-    `symfony/symfony-docs`_, branch off ``6.4`` (the oldest maintained branch),
-    edit the ``.rst`` files, and open a pull request against ``6.4``.
+    `symfony/symfony-docs`_, branch off ``7.4`` (the oldest maintained branch),
+    edit the ``.rst`` files, and open a pull request against ``7.4``.
 
 Before you start, you need a free `GitHub`_ account and a basic familiarity with
 the `reStructuredText`_ format used by the docs (see the
@@ -65,7 +65,7 @@ Contributing on your Computer
 
        $ git remote add upstream https://github.com/symfony/symfony-docs.git
        $ git fetch upstream
-       $ git checkout -b improve_docs upstream/6.4
+       $ git checkout -b improve_docs upstream/7.4
 
 #. Make your changes following the
    :doc:`/contributing/documentation/standards`, then commit and push them to
@@ -76,7 +76,7 @@ Contributing on your Computer
        $ git commit -am "Describe your change"
        $ git push origin improve_docs
 
-#. Go to your fork on GitHub and open a **pull request** against the ``6.4``
+#. Go to your fork on GitHub and open a **pull request** against the ``7.4``
    branch of ``symfony/symfony-docs``. Add a short description of your changes
    and submit it.
 
@@ -106,11 +106,11 @@ you join the `Symfony Documentation Contributors`_ list.
 Frequently Asked Questions
 --------------------------
 
-Why Should I Use the ``6.4`` Branch Instead of the Latest One?
+Why Should I Use the ``7.4`` Branch Instead of the Latest One?
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Like the code, the documentation is split into branches matching the maintained
-Symfony versions. Basing fixes on the oldest maintained branch (``6.4``) lets the
+Symfony versions. Basing fixes on the oldest maintained branch (``7.4``) lets the
 documentation team apply them to all newer branches automatically. Only base your
 change on a newer branch when you're documenting a feature introduced there.
 

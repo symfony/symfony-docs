@@ -215,14 +215,14 @@ Proposing a Change
         $ cd symfony
         $ git remote add upstream https://github.com/symfony/symfony.git
         $ git fetch upstream
-        $ git checkout -b fix_XXX upstream/6.4   # bug fix: oldest maintained branch
+        $ git checkout -b fix_XXX upstream/7.4   # bug fix: oldest maintained branch
         # ... change + add tests ...
         $ composer update                        # install test dependencies
         $ php ./phpunit src/Symfony/...          # run the relevant tests
         $ git commit -m "[Component] Describe the change"
-        $ git push origin fix_XXX                # then open a PR against 6.4
+        $ git push origin fix_XXX                # then open a PR against 7.4
 
-    New features target the current development branch instead of ``6.4``.
+    New features target the current development branch instead of ``7.4``.
 
 A pull request (PR) is the way to send a bug fix or a new feature to Symfony.
 
@@ -245,7 +245,7 @@ fixes):
 .. code-block:: terminal
 
     $ git fetch upstream
-    $ git checkout -b fix_XXX upstream/6.4
+    $ git checkout -b fix_XXX upstream/7.4
 
 .. _work-on-your-patch:
 
@@ -288,12 +288,12 @@ Submit your Pull Request
 .. _rebase-your-patch:
 
 Update your branch with the latest changes from ``upstream`` and resolve any
-conflict (replace ``6.4`` with the branch you chose):
+conflict (replace ``7.4`` with the branch you chose):
 
 .. code-block:: terminal
 
     $ git fetch upstream
-    $ git rebase upstream/6.4
+    $ git rebase upstream/7.4
 
 Then push your branch to your fork:
 
@@ -304,7 +304,7 @@ Then push your branch to your fork:
 .. _contributing-code-pull-request:
 
 Now open a pull request on the ``symfony/symfony`` repository, targeting the
-branch you chose (e.g. ``6.4``). The PR description contains a table you must
+branch you chose (e.g. ``7.4``). The PR description contains a table you must
 fill in; some answers add requirements:
 
 * **Bug fix?** Reference the related issue(s), if any.
@@ -346,7 +346,7 @@ latest ``upstream`` branch (don't merge) and force-push:
 
 .. code-block:: terminal
 
-    $ git rebase upstream/6.4
+    $ git rebase upstream/7.4
     $ git push --force origin fix_XXX
 
 .. note::
