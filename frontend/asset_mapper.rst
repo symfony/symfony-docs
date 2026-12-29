@@ -400,12 +400,21 @@ You can update your third-party packages to their current versions by running:
 
     # lists outdated packages and shows their latest versions
     $ php bin/console importmap:outdated
-    # updates all the outdated packages
-    $ php bin/console importmap:update
+    # updates all packages to compatible versions
+    $ php bin/console importmap:update --target=compatible
 
     # you can also run the commands only for the given list of packages
-    $ php bin/console importmap:update bootstrap lodash
+    $ php bin/console importmap:update --target=patch bootstrap lodash
     $ php bin/console importmap:outdated bootstrap lodash
+
+Use ``--target`` to choose which updates to allow:
+
+* ``patch`` keeps the same major and minor versions (e.g. ``1.2.3`` to ``1.2.4``).
+* ``minor`` allows patch and minor updates within the same major version.
+* ``latest`` also allows major updates.
+* ``compatible`` follows Composer's caret (``^``) constraint for the installed
+  version. For example, ``1.2.3`` can update to any newer version below ``2.0.0``,
+  while ``0.2.3`` stays below ``0.3.0`` and ``0.0.3`` stays at ``0.0.3``.
 
 Run Security Audits on Your Dependencies
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
