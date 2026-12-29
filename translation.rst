@@ -1860,6 +1860,14 @@ unused or only the missing messages, by using the ``--only-unused`` or
     $ php bin/console debug:translation en --only-unused
     $ php bin/console debug:translation en --only-missing
 
+    # get the results as JSON to process them in scripts and CI tools
+    $ php bin/console debug:translation en --only-missing --format=json
+
+.. versionadded:: 8.3
+
+    The ``--format`` option of the ``debug:translation`` command was introduced
+    in Symfony 8.3.
+
 To inspect only the messages of a specific bundle, pass its name (or the path
 to a directory) after the locale. The command looks for messages in the same
 templates and PHP files as the
@@ -1926,6 +1934,14 @@ translation file using the ``lint:yaml`` and ``lint:xliff`` commands:
     $ php bin/console lint:yaml translations path/to/trans
     $ php bin/console lint:xliff translations/messages.en.xlf translations/messages.es.xlf
 
+    # lint a whole directory, except for some of its paths or subdirectories
+    $ php bin/console lint:xliff translations/ --exclude=archive --exclude=fixtures
+
+.. versionadded:: 8.3
+
+    The ``--exclude`` option of the ``lint:xliff`` command was introduced in
+    Symfony 8.3.
+
 The linter results can be exported to JSON using the ``--format`` option:
 
 .. code-block:: terminal
@@ -1968,6 +1984,17 @@ to check that the translation contents are also correct:
 
     # checks the contents of the translation catalogs for Italian (it) and Japanese (ja) locales
     $ php bin/console lint:translations --locale=it --locale=ja
+
+    # checks only the contents of the given translation domains (in all locales)
+    $ php bin/console lint:translations --domain=messages --domain=validators
+
+    # combine both options to check only some domains of some locales
+    $ php bin/console lint:translations --locale=it --domain=messages
+
+.. versionadded:: 8.3
+
+    The ``--domain`` option of the ``lint:translations`` command was introduced
+    in Symfony 8.3.
 
 Like the other linters, this command supports the ``--format`` option to
 process its results in scripts and CI tools:
