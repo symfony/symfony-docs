@@ -25,9 +25,15 @@ cycle::
 
     $tui->setFocus($editor1);
 
-The order you add widgets determines the cycling order. Pressing
-**F6** moves focus through the list, wrapping from the last widget
-back to the first.
+Pressing **F6** moves focus in the order of the widget tree, wrapping from
+the last widget back to the first. The order in which you register the widgets
+doesn't change it. A focusable widget that contains others, such as
+:doc:`/tui/widgets/tabs`, comes before its content.
+
+.. versionadded:: 8.3
+
+    Moving the focus in the order of the widget tree was introduced in
+    Symfony 8.3.
 
 Remove a widget from the cycle with ``remove()``::
 
