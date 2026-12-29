@@ -112,7 +112,8 @@ property is described by the type of the parameter, its default value, its
 :ref:`json-schema-constraint-attribute`). Parameters without a default value
 are required. The generator doesn't apply the constraints of the Validator
 component to parameters. Reading the ``@param`` descriptions requires
-``phpstan/phpdoc-parser`` 2.x.
+``phpstan/phpdoc-parser`` 2.x. To read your own attributes, create a parameter
+schema enricher (see :ref:`json-schema-extending-generator`).
 
 Configuring the Schema
 ----------------------
@@ -569,6 +570,16 @@ another type in the same document:
     Refines the schema of a property, for example to add keywords or to
     change whether the property is required.
 
+:class:`Symfony\\Component\\JsonSchema\\ParameterSchemaEnricher\\ParameterSchemaEnricherInterface`
+    Refines the schema of a parameter passed to ``generateForParameters()``, for
+    example to read your own PHP attributes from the ``\ReflectionParameter``
+    available in ``ParameterSchema::$parameter``. The property schema enrichers
+    don't run on the parameters themselves.
+
+    .. versionadded:: 8.3
+
+        The ``ParameterSchemaEnricherInterface`` was introduced in Symfony 8.3.
+
 :class:`Symfony\\Component\\JsonSchema\\DefinitionProcessor\\DefinitionProcessorInterface`
     Post-processes each object definition once its properties are built.
 
@@ -631,9 +642,11 @@ arguments.
 
 The class schema resolvers passed to ``create()`` run before the built-in one,
 and the property schema enrichers run after the built-in ones (Validator
-constraints and ``#[JsonSchemaConstraint]``). There are no built-in property
-schema providers or definition processors::
+constraints and ``#[JsonSchemaConstraint]``). The parameter schema enrichers
+also run after the built-in one (``#[JsonSchemaConstraint]``). There are no
+built-in property schema providers or definition processors::
 
+    use Acme\JsonSchema\ExamplesParameterSchemaEnricher;
     use Acme\JsonSchema\ExamplesPropertySchemaEnricher;
     use Acme\JsonSchema\MoneyClassSchemaResolver;
     use Acme\JsonSchema\TitleDefinitionProcessor;
@@ -649,6 +662,8 @@ schema providers or definition processors::
         [new ExamplesPropertySchemaEnricher()],
         // the definition processors
         [new TitleDefinitionProcessor()],
+        // the parameter schema enrichers
+        [new ExamplesParameterSchemaEnricher()],
     );
 
 Using the Generator in Symfony Applications
@@ -693,10 +708,13 @@ interfaces described in the previous section with the following tags:
 * ``json_schema.property_schema_provider``
 * ``json_schema.property_schema_enricher``
 * ``json_schema.definition_processor``
+* ``json_schema.parameter_schema_enricher``
 
 The built-in class schema resolver runs last, so your own resolvers (default
 priority ``0``) can describe dates, UIDs and enums in a different way. The
 Validator enricher runs first and the ``#[JsonSchemaConstraint]`` enricher
-runs last, so your own enrichers run in between.
+runs last, so your own property enrichers run in between. Your parameter
+enrichers run before the ``#[JsonSchemaConstraint]`` one, whose keywords take
+precedence.
 
 .. _`JSON Schema`: https://json-schema.org/
