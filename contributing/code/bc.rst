@@ -212,13 +212,13 @@ Symfony's interfaces:
 Type of Change                                  Change Allowed  Notes
 ==============================================  ==============  ===============
 Remove entirely                                 No
-Change name or namespace                        No
+:ref:`Change name or namespace <rename-class>`  No
 Add parent interface                            Yes             :ref:`[2] <note-2>`
 Remove parent interface                         No
 **Methods**
-Add method                                      No
-Remove method                                   No
-Change name                                     No
+:ref:`Add method <add-method-interface>`        No
+:ref:`Remove method <remove-method-interface>`  No
+:ref:`Change name <replace-method-interface>`   No
 Move to parent interface                        Yes
 Add argument without a default value            No
 Add argument with a default value               No
@@ -253,7 +253,7 @@ Type of Change                                                            Change
 Remove entirely                                                           No
 Make final                                                                No              :ref:`[6] <note-6>`
 Make abstract                                                             No
-Change name or namespace                                                  No
+:ref:`Change name or namespace <rename-class>`                            No
 Change parent class                                                       Yes             :ref:`[4] <note-4>`
 Add interface                                                             Yes
 Remove interface                                                          No
@@ -567,6 +567,8 @@ tag. Callers pass required arguments by position, but the position of optional
 arguments isn't covered, so those existing calls would no longer be covered by
 the promise.
 
+.. _code-changes-backward-compatible:
+
 Making Code Changes in a Backward Compatible Way
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -632,6 +634,219 @@ If that's the case, here is how to do it properly in a minor version:
    PHPDoc if there is no need for a description, and remove the
    ``func_get_arg`` code and the warning if any.
 
+Changing the Default Value of an Argument
+.........................................
+
+Calls that don't pass the argument would behave differently with the new default
+value. Ask users to pass a value first:
+
+#. In constructors and final methods, use ``null`` as the default value to know
+   that the argument wasn't passed, and keep using the old value::
+
+    public function __construct(?bool $strict = null)
+    {
+        if (null === $strict) {
+            trigger_deprecation('symfony/COMPONENT', 'X.Y', 'Not passing the "$strict" argument to "%s()" is deprecated, its default value will change from "false" to "true" in Z.0.', __METHOD__);
+        }
+
+        $this->strict = $strict ?? false;
+    }
+
+   In other methods, keep the signature as is, because changing the type of the
+   argument breaks the classes that override the method. Use ``func_num_args``
+   instead::
+
+    public function parse(string $input, bool $strict = false): array
+    {
+        if (\func_num_args() < 2) {
+            trigger_deprecation('symfony/COMPONENT', 'X.Y', 'Not passing the "$strict" argument to "%s()" is deprecated, its default value will change from "false" to "true" in Z.0.', __METHOD__);
+        }
+
+        // ...
+    }
+
+#. In the next major version (``Z.0``), set the new default value and remove the
+   deprecation.
+
+Narrowing the Type of an Argument
+.................................
+
+#. Keep accepting the old values, convert them and warn the user::
+
+    public function setTimeout(int|float|null $timeout): void
+    {
+        if (null === $timeout) {
+            trigger_deprecation('symfony/COMPONENT', 'X.Y', 'Passing null to "%s()" is deprecated, pass 0 instead.', __METHOD__);
+
+            $timeout = 0;
+        }
+
+        $this->timeout = $timeout;
+    }
+
+#. In the next major version, narrow the type and remove the conversion.
+
+Adding a Return Type
+....................
+
+#. Document the return type with ``@return`` in the PHPDoc of the method.
+   Symfony's ``DebugClassLoader`` then asks the authors of the classes that
+   override the method to add the return type.
+
+#. In the next major version, add the native return type.
+
+.. _add-method-interface:
+
+Adding a Method to an Interface
+...............................
+
+#. Announce the method with ``@method`` in the PHPDoc of the interface, and add
+   the method to all the Symfony classes that implement the interface::
+
+    /**
+     * @method string getCharset() Returns the charset of the document
+     */
+    interface DocumentInterface
+    {
+        // ...
+    }
+
+   Symfony's ``DebugClassLoader`` then triggers a deprecation for the other
+   classes that implement the interface.
+
+#. Check that the method exists before calling it::
+
+    $charset = method_exists($document, 'getCharset') ? $document->getCharset() : 'UTF-8';
+
+#. In the next major version, add the method to the interface and remove the
+   ``@method`` annotation and the checks.
+
+.. _replace-method-interface:
+
+Replacing a Method of an Interface
+..................................
+
+#. Announce the new method as explained in the previous section, and add
+   ``@deprecated`` to the old one.
+
+#. Call the new method when it exists. Otherwise, warn the user and call the old
+   method::
+
+    if (!method_exists($exporter, 'export')) {
+        trigger_deprecation('symfony/COMPONENT', 'X.Y', 'Implementing "%s::dump()" is deprecated, implement "export()" instead.', get_debug_type($exporter));
+
+        return $exporter->dump($document);
+    }
+
+    return $exporter->export($document);
+
+#. In the next major version, add the new method to the interface and remove the
+   old method and the code that calls it.
+
+.. _remove-method-interface:
+
+Removing a Method from an Interface
+...................................
+
+Users must implement the method until it's removed from the interface. They need
+a way to tell that their implementation is no longer needed:
+
+#. Add ``@deprecated`` to the method of the interface.
+
+#. Skip the implementations that have the ``#[\Deprecated]`` attribute, and warn
+   the user about the others::
+
+    $method = new \ReflectionMethod($storage, 'setup');
+
+    if (!$method->getAttributes(\Deprecated::class)) {
+        trigger_deprecation('symfony/COMPONENT', 'X.Y', 'Implementing "%s::setup()" is deprecated, add the "#[\Deprecated]" attribute to the method once you have moved its logic to the constructor.', get_debug_type($storage));
+
+        $storage->setup();
+    }
+
+#. In the next major version, remove the method from the interface and the code
+   that calls it.
+
+.. _rename-class:
+
+Renaming or Moving a Class
+..........................
+
+Make the old name an alias of the new class. Don't use a child class, because
+the objects created by Symfony wouldn't be instances of the old class. The
+``instanceof`` checks and the type declarations of users would then fail.
+
+#. Create the alias at the end of the file of the new class::
+
+    // PdfExporter.php
+    namespace Acme\Document;
+
+    class PdfExporter
+    {
+        // ...
+    }
+
+    if (!class_exists(PdfDumper::class, false)) {
+        class_alias(PdfExporter::class, PdfDumper::class);
+    }
+
+   The ``class_exists`` check avoids a PHP warning when the old class was in
+   another package and an older version of that package is installed. Use
+   ``interface_exists`` for interfaces.
+
+#. Replace the contents of the file of the old class::
+
+    // PdfDumper.php
+    namespace Acme\Document;
+
+    trigger_deprecation('acme/document', 'X.Y', 'The "%s" class is deprecated, use "%s" instead.', PdfDumper::class, PdfExporter::class);
+
+    class_exists(PdfExporter::class);
+
+    if (false) {
+        /**
+         * @deprecated since Acme X.Y, use PdfExporter instead.
+         */
+        class PdfDumper extends PdfExporter
+        {
+        }
+    }
+
+   PHP never declares the class inside ``if (false)``. This class tells IDEs,
+   static analyzers and Composer that the old name exists.
+
+#. In the next major version, remove the alias and the file of the old class.
+
+.. note::
+
+    The deprecation is only triggered when PHP loads the file of the old class.
+    This doesn't happen when the new class is loaded first.
+
+No Longer Calling a Method that Users Override
+..............................................
+
+#. Before you remove the call, check if a child class overrides the method. If
+   so, warn the user and keep calling the method::
+
+    if (self::class !== (new \ReflectionMethod($this, 'getAlias'))->class) {
+        trigger_deprecation('symfony/COMPONENT', 'X.Y', 'Overriding "%s::getAlias()" is deprecated, use the "#[AsExporter]" attribute instead.', static::class);
+
+        $alias = $this->getAlias();
+    }
+
+#. In the next major version, remove the check and the call.
+
+Deprecating Services, Options and Twig Features
+...............................................
+
+These features have their own way to trigger deprecations:
+
+* :ref:`services and service aliases <deprecating-service-definitions>`;
+* :doc:`container parameters </service_container/extensions>`;
+* :doc:`configuration options </components/config/definition>`;
+* :ref:`route aliases <routing-alias-deprecation>`;
+* `Twig filters, functions and tests`_.
+
 The ``final`` Keyword
 .....................
 
@@ -677,3 +892,4 @@ feature is experimental, the ``CHANGELOG`` must explain any backward incompatibl
 change and how to upgrade.
 
 .. _`Semantic Versioning`: https://semver.org/
+.. _`Twig filters, functions and tests`: https://twig.symfony.com/doc/3.x/advanced.html#deprecated-filters
