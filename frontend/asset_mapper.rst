@@ -494,12 +494,13 @@ Downloading WebAssembly Modules and Other Files
 
 Some packages need files that are neither JavaScript nor CSS, such as WebAssembly
 modules. When a package loads a module with
-``new URL('file.wasm', import.meta.url)``, the ``importmap:install`` command
-downloads it and makes the package use the local copy. If the module can't be
-downloaded, the original URL is kept.
+``new URL('file.wasm', import.meta.url)``, AssetMapper downloads it and makes the
+package use the local copy. If the module can't be downloaded, the command doesn't
+fail and keeps the original URL, so the package may not find the module.
 
-If the package doesn't reference the file that way, list it in the
-``extra_files`` option. The paths are relative to the root of the package::
+If the package doesn't reference the file that way, or if you required it with
+the ``--no-esm`` option, list the file in the ``extra_files`` option. The paths
+are relative to the root of the package::
 
     // importmap.php
     return [
