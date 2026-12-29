@@ -1722,6 +1722,43 @@ installed in your application::
     The :class:`Symfony\\Component\\HttpClient\\ThrottlingHttpClient` was
     introduced in Symfony 7.1.
 
+Limiting Concurrent Requests Across Workers
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Use the :doc:`Semaphore component </components/semaphore>` to limit concurrent
+requests across workers. Give each worker's ``SemaphoreFactory`` the same
+shared store and use the same resource name and limit. This example returns
+``null`` without sending the order if all five slots are busy::
+
+    use Symfony\Component\Semaphore\Exception\ExceptionInterface as SemaphoreError;
+
+    $semaphore = $factory->createSemaphore('orders', 5, 1, 45, autoRelease: false);
+    if (!$semaphore->acquire()) {
+        return null;
+    }
+
+    try {
+        return $client->request('POST', 'https://example.com/orders', [
+            'json' => $order,
+            'max_duration' => 30,
+        ])->toArray();
+    } finally {
+        try {
+            $semaphore->release();
+        } catch (SemaphoreError $e) {
+            $logger->warning('Could not release the slot.', ['exception' => $e]);
+        }
+    }
+
+Read the response inside the ``try`` block so the semaphore stays acquired
+until the request finishes. The 45-second lifetime gives the request time
+to complete and lets the slot expire if cleanup fails.
+
+Catching the release error preserves the response or the original HTTP
+exception. Retrying a successful POST because cleanup failed could create
+a duplicate order. Setting ``autoRelease`` to ``false`` prevents the destructor
+from trying to release the slot again.
+
 Consuming Server-Sent Events
 ----------------------------
 
