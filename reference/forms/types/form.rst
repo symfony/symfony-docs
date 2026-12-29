@@ -194,13 +194,14 @@ displayed in a different language than the rest of the page::
         'error_translation_locale' => $survey->getLocale(), // 'de'
     ]);
 
-This option only works in the root form, so all the errors of a form use the same
-language. It doesn't change the language of labels, help messages and placeholders.
+This option only works in the root form, so all the errors of a form use the
+same language. It doesn't change the language of labels, help messages and
+placeholders.
 
 .. note::
 
-    The dates and numbers included in error messages are still formatted using
-    the default locale of PHP.
+    The dates included in error messages are still formatted using the default
+    locale of PHP.
 
 .. versionadded:: 8.3
 
