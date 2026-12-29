@@ -1867,9 +1867,9 @@ the following options will be guessed too:
         property was introduced in Symfony 8.2.
 
 ``maxlength``
-    If the field is some sort of text field, then the ``maxlength`` option attribute
-    is guessed from the validation constraints (if ``Length`` or ``Range`` is used)
-    or from the :doc:`Doctrine </doctrine>` metadata (via the field's length).
+    If the field is some sort of text field, then the ``maxlength`` HTML attribute
+    is guessed from the ``Length`` validation constraint or from the
+    :doc:`Doctrine </doctrine>` metadata (via the field's length).
 
 ``empty_data``
     If the field is mapped to a property whose type doesn't allow ``null``,
