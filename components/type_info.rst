@@ -139,8 +139,9 @@ the tag without a prefix::
     // returns a collection with "string" as key and "int" as values Type
 
 If a prefixed tag contains a type that TypeInfo can't resolve (e.g.
-``int-mask<1, 2>``), the tag is ignored and the next one is used, or the native
-PHP type if there are no other tags.
+``int-mask<1, 2>``), the tag is ignored and the next one is used. If there are no
+other tags, TypeInfo uses the PHPDoc type inherited from the parent class or
+interfaces, if any, and finally the native PHP type.
 
 .. versionadded:: 8.3
 
