@@ -484,6 +484,42 @@ added to the import map, so they keep working. However, bare imports (e.g.
 ``import { h } from "preact"``) are not resolved; you must require those
 packages yourself.
 
+Downloading WebAssembly Modules and Other Files
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. versionadded:: 8.3
+
+    The ``extra_files`` option and the automatic download of WebAssembly modules
+    were introduced in Symfony 8.3.
+
+Some packages need files that are neither JavaScript nor CSS, such as WebAssembly
+modules. When a package loads a module with
+``new URL('file.wasm', import.meta.url)``, the ``importmap:install`` command
+downloads it and makes the package use the local copy. If the module can't be
+downloaded, the original URL is kept.
+
+If the package doesn't reference the file that way, list it in the
+``extra_files`` option. The paths are relative to the root of the package::
+
+    // importmap.php
+    return [
+        // ...
+        'occt-wasm' => [
+            'version' => '5.28.0',
+            'extra_files' => ['dist/occt-wasm.wasm'],
+        ],
+    ];
+
+Run ``importmap:install`` to download the files next to the package. Then, use
+them like any other asset:
+
+.. code-block:: twig
+
+    {{ asset('vendor/occt-wasm/dist/occt-wasm.wasm') }}
+
+The ``importmap:require`` and ``importmap:update`` commands preserve this option.
+You can't use it in entries that define the ``path`` option.
+
 Updating 3rd Party Packages
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
