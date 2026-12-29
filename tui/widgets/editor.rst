@@ -36,9 +36,17 @@ counts::
     $editor->setMinVisibleLines(5);
     $editor->setMaxVisibleLines(20);
 
+These values count terminal rows, excluding the borders. A line that wraps
+uses several rows. The editor scrolls row by row, so it can show only part of
+the first and last visible lines.
+
 To make the editor fill all remaining vertical space, call::
 
     $editor->expandVertically(true);
+
+.. versionadded:: 8.3
+
+    Scrolling by rows instead of whole lines was introduced in Symfony 8.3.
 
 Events
 ------
