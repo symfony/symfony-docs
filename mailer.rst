@@ -111,6 +111,7 @@ Service               Install with                                        Webhoo
 `Resend`_             ``composer require symfony/resend-mailer``          yes
 `Scaleway`_           ``composer require symfony/scaleway-mailer``        yes
 `SendGrid`_           ``composer require symfony/sendgrid-mailer``        yes
+`Sendora`_            ``composer require symfony/sendora-mailer``         yes
 `SendPulse`_          ``composer require symfony/sendpulse-mailer``
 `Sweego`_             ``composer require symfony/sweego-mailer``          yes
 `TurboSMTP`_          ``composer require symfony/turbo-smtp-mailer``      yes
@@ -125,7 +126,8 @@ Service               Install with                                        Webhoo
 
 .. versionadded:: 8.3
 
-    The ``SendPulse`` integration was introduced in Symfony 8.3.
+    The ``SendPulse`` and ``Sendora`` integrations were introduced in
+    Symfony 8.3.
 
 .. note::
 
@@ -264,6 +266,10 @@ third-party provider:
 | `Sendgrid`_            | - SMTP ``sendgrid+smtp://KEY@default``                                                    |
 |                        | - HTTP n/a                                                                                |
 |                        | - API ``sendgrid+api://KEY@default``                                                      |
++------------------------+-------------------------------------------------------------------------------------------+
+| `Sendora`_             | - SMTP ``sendora+smtp://KEY@default``                                                     |
+|                        | - HTTP n/a                                                                                |
+|                        | - API ``sendora+api://KEY@default``                                                       |
 +------------------------+-------------------------------------------------------------------------------------------+
 | `SendPulse`_           | - SMTP ``sendpulse+smtp://USERNAME:PASSWORD@default``                                     |
 |                        | - HTTP n/a                                                                                |
@@ -2562,6 +2568,7 @@ The following transports currently support tags and metadata:
 * Mandrill
 * Postmark
 * Sendgrid
+* Sendora
 
 The following transports only support tags:
 
@@ -2688,6 +2695,7 @@ Mailgun        yes  yes
 Mailjet        yes  yes
 Postmark       yes  yes
 Sendgrid       yes  yes
+Sendora        yes  yes
 Zoho CPaaS     yes  yes
 =============  ===  ====
 
@@ -3158,6 +3166,7 @@ sent by the previous requests of the test.
 .. _`PGP/MIME`: https://datatracker.ietf.org/doc/html/rfc3156
 .. _`Scaleway`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Mailer/Bridge/Scaleway/README.md
 .. _`SendGrid`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Mailer/Bridge/Sendgrid/README.md
+.. _`Sendora`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Mailer/Bridge/Sendora/README.md
 .. _`SendPulse`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Mailer/Bridge/SendPulse/README.md
 .. _`MJML`: https://github.com/mjmlio/mjml
 .. _`RFC 5546`: https://www.ietf.org/rfc/rfc5546.txt
