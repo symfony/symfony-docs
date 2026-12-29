@@ -178,6 +178,35 @@ This callable takes form data and returns whether the value is considered empty.
 
 .. include:: /reference/forms/types/options/error_mapping.rst.inc
 
+.. _reference-form-option-error-translation-locale:
+
+``error_translation_locale``
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**type**: ``string`` or ``null`` **default**: ``null``
+
+The locale used to translate the error messages of the form. By default, they
+use the current locale of the translator. Set this option when the form is
+displayed in a different language than the rest of the page::
+
+    // the current locale is 'en', but the survey is in German
+    $form = $this->createForm(SurveyAnswerType::class, $answer, [
+        'error_translation_locale' => $survey->getLocale(), // 'de'
+    ]);
+
+This option only works in the root form, so all the errors of a form use the
+same language. It doesn't change the language of labels, help messages and
+placeholders.
+
+.. note::
+
+    The dates included in error messages are still formatted using the default
+    locale of PHP.
+
+.. versionadded:: 8.3
+
+    The ``error_translation_locale`` option was introduced in Symfony 8.3.
+
 .. include:: /reference/forms/types/options/extra_fields_message.rst.inc
 
 .. _reference-form-option-form-attr:
