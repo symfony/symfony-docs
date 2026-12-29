@@ -89,6 +89,27 @@ The ``:root`` pseudo-class matches the root widget of the tree
 (the widget with no parent). This is the recommended way to style
 the root container created by the Tui.
 
+**Custom state selector**, matches when a widget is in a state defined by
+your application, such as an invalid field or a busy panel. Write it as
+``:state(name)`` anywhere you can use ``:focus``::
+
+    $stylesheet->addRule('.field:state(error)', new Style(color: 'red'));
+
+    $input->addStyleClass('field');
+
+    // apply the styles of the "error" state
+    $input->setState('error');
+
+    // go back to the previous styles
+    $input->setState('error', false);
+
+Call ``hasState()`` to check if a widget is in a custom state. When several
+custom states match, the rules of the last one set win.
+
+.. versionadded:: 8.3
+
+    Custom widget states were introduced in Symfony 8.3.
+
 Cascade Order
 -------------
 
