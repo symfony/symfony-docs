@@ -167,3 +167,38 @@ together with it.
 
     The ``attachChild()`` and ``detachChild()`` methods were introduced
     in Symfony 8.2.
+
+Locating Child Widgets on the Screen
+....................................
+
+``Tui::getWidgetRect()`` returns the position of a widget on the screen, for
+example to display a popup next to it. It returns ``null`` for the widgets
+rendered with ``renderWidget()``, because only their parent knows where it
+draws them.
+
+To make them available, implement
+:class:`Symfony\\Component\\Tui\\Widget\\ParentInterface` in the parent widget
+and render its children with ``renderWidgetAt()``. Pass the row and column of
+the child in the lines returned by the parent, both starting at ``0``::
+
+    public function all(): array
+    {
+        return [$this->content];
+    }
+
+    public function render(RenderContext $context): array
+    {
+        if (null === $widgetContext = $this->getContext()) {
+            return [];
+        }
+
+        // the content is drawn below the title: second row, first column
+        return [
+            'Details',
+            ...$widgetContext->renderWidgetAt($this->content, $context, 1, 0),
+        ];
+    }
+
+.. versionadded:: 8.3
+
+    The ``renderWidgetAt()`` method was introduced in Symfony 8.3.
