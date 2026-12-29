@@ -448,19 +448,22 @@ The "function statement" for the ``time`` and ``date`` functions can be one of
 Numbers
 ~~~~~~~
 
-The ``number`` formatter allows you to format numbers using Intl's :phpclass:`NumberFormatter`:
+The ``number`` formatter uses :phpclass:`NumberFormatter`. The ``currency`` style
+uses the currency of the translation's locale. Include a region in the locale
+(e.g. ``en_US`` for US dollars). A language alone (e.g. ``en``) can produce the
+generic currency sign (``¤``).
 
 .. configuration-block::
 
     .. code-block:: yaml
 
-        # translations/messages+intl-icu.en.yaml
+        # translations/messages+intl-icu.en_US.yaml
         progress: '{progress, number, percent} of the work is done'
         value_of_object: 'This artifact is worth {value, number, currency}'
 
     .. code-block:: xml
 
-        <!-- translations/messages+intl-icu.en.xlf -->
+        <!-- translations/messages+intl-icu.en_US.xlf -->
         <?xml version="1.0" encoding="UTF-8" ?>
         <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
             <file source-language="en" datatype="plaintext" original="file.ext">
@@ -480,13 +483,13 @@ The ``number`` formatter allows you to format numbers using Intl's :phpclass:`Nu
 
     .. code-block:: php
 
-        // translations/messages+intl-icu.en.php
+        // translations/messages+intl-icu.en_US.php
         return [
             'progress' => '{progress, number, percent} of the work is done',
             'value_of_object' => 'This artifact is worth {value, number, currency}',
         ];
 
-.. code-block:: php
+With ``en_US`` as the current locale::
 
     // prints "82% of the work is done"
     echo $translator->trans('progress', ['progress' => 0.82]);
@@ -494,8 +497,7 @@ The ``number`` formatter allows you to format numbers using Intl's :phpclass:`Nu
     echo $translator->trans('progress', ['progress' => 1]);
 
     // prints "This artifact is worth $9,988,776.65"
-    // if you translate this to e.g. French, the value would be shown as
-    // "9 988 776,65 €"
+    // in the fr_FR locale, the amount is formatted as "9 988 776,65 €"
     echo $translator->trans('value_of_object', ['value' => 9988776.65]);
 
 .. _`online editor`: https://format-message.github.io/icu-message-format-for-translators/
