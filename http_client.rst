@@ -1031,17 +1031,30 @@ them.
     The duration and transferred sizes of each request, and the total time of
     all requests, were introduced in the profiler in Symfony 8.2.
 
-When you are using the :class:`Symfony\\Component\\HttpClient\\TraceableHttpClient`,
-response contents will be kept in memory and may exhaust it.
+By default, :class:`Symfony\\Component\\HttpClient\\TraceableHttpClient` keeps
+the full response content in memory. When profiling large responses, set
+``extra.trace_content`` to a non-negative integer to limit how many bytes the
+profiler keeps per response. For example, to keep only the first 64 KiB::
 
-You can disable this behavior by setting the ``extra.trace_content`` option to ``false``
-in your requests::
-
-    $response = $client->request('GET', 'https://...', [
-        'extra' => ['trace_content' => false],
+    $response = $client->request('GET', 'https://example.com/export', [
+        'extra' => ['trace_content' => 65536],
     ]);
 
-This setting won't affect other clients.
+    // your application still gets the full response
+    $content = $response->getContent();
+
+The profiler indicates when it truncates the content. If you call ``toArray()``
+and the JSON exceeds the limit, the profiler keeps the beginning of the JSON
+instead of the decoded array. Your application still gets the full array.
+
+Set ``extra.trace_content`` to ``false`` to disable content tracing. Set it to
+``true`` to override a default limit and keep the full content for a single
+request. Other clients ignore this option.
+
+.. versionadded:: 8.3
+
+    Support for integer values of ``extra.trace_content`` was introduced in
+    Symfony 8.3.
 
 Using URI Templates
 ~~~~~~~~~~~~~~~~~~~
