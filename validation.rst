@@ -1294,11 +1294,24 @@ given class:
         |               |                                                  |         | ]                                                          |
         +---------------+--------------------------------------------------+---------+------------------------------------------------------------+
 
-You can also validate all the classes stored in a given directory:
+You can also list the constraints of all classes in a directory:
 
 .. code-block:: terminal
 
     $ php bin/console debug:validator src/Entity
+
+Use ``--group`` to see which constraints apply to a
+:doc:`validation group </validation/groups>`. Repeat the option to include
+constraints that belong to any of the selected groups:
+
+.. code-block:: terminal
+
+    $ php bin/console debug:validator 'App\Entity\SomeClass' --group=create
+    $ php bin/console debug:validator src/Entity --group=create --group=update
+
+.. versionadded:: 8.3
+
+    The ``--group`` option was introduced in Symfony 8.3.
 
 Learn more
 ----------
