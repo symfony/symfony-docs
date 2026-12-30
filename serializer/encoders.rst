@@ -77,6 +77,15 @@ are available to customize the behavior of the encoder:
     of the input order (``c,a,b``).
     When encoding, this option also accepts an associative array to
     :ref:`select and rename the columns <serializer-csv-headers-mapping>`.
+``csv_reject_duplicate_headers`` (default: ``false``)
+    When decoding, set this to ``true`` to throw a ``NotEncodableValueException``
+    if two columns have the same header. This prevents one value from
+    overwriting another.
+
+    .. versionadded:: 8.3
+
+        The ``csv_reject_duplicate_headers`` option was introduced in Symfony 8.3.
+
 ``csv_escape_formulas`` (default: ``false``)
     Escapes fields containing formulas by prepending them with a ``\t`` character.
 ``as_collection`` (default: ``true``)
@@ -224,6 +233,15 @@ These are the options available on the :ref:`serializer context <serializer-cont
     Adds the standalone attribute in the generated XML.
 ``xml_type_cast_attributes`` (default: ``true``)
     This provides the ability to skip the attribute type casting.
+``xml_bigint_as_string`` (default: ``false``)
+    When decoding XML attributes, keep integers outside PHP's integer range
+    as strings to avoid losing precision. Unlike disabling
+    ``xml_type_cast_attributes``, this still converts smaller integers to ``int``.
+
+    .. versionadded:: 8.3
+
+        The ``xml_bigint_as_string`` option was introduced in Symfony 8.3.
+
 ``xml_root_node_name`` (default: ``response``)
     Sets the root node name.
 ``as_collection`` (default: ``false``)
