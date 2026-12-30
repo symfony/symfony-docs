@@ -272,6 +272,34 @@ use the ``url()`` function, which takes the same arguments as ``path()``
 outside of an HTTP request (e.g. in console commands), read
 :ref:`how to set the host of absolute URLs <router-generate-urls-commands>`.
 
+.. _templates-link-to-current-page:
+
+Linking to the Current Page
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. versionadded:: 8.3
+
+    The ``current_path()`` function was introduced in Symfony 8.3.
+
+Pagination links, sortable columns and filters link to the page that the user is
+visiting, with some parameters changed. Use the ``current_path()`` Twig function
+to generate these links. It keeps the route parameters and the query string of
+the current page and changes only the parameters that you pass to it:
+
+.. code-block:: html+twig
+
+    {# if the user is visiting /shop/shoes?sort=price&page=2 #}
+
+    {# this links to /shop/shoes?sort=price&page=3 #}
+    <a href="{{ current_path({page: 3}) }}">Next</a>
+
+    {# this links to /shop/shoes?sort=name (null removes a parameter) #}
+    <a href="{{ current_path({sort: 'name', page: null}) }}">Sort by name</a>
+
+If you need an absolute URL, use ``absolute_url(current_path())``. Read the
+:ref:`current_path() reference <reference-twig-function-current-path>` to learn
+more about this function.
+
 .. _templates-link-to-assets:
 
 Linking to CSS, JavaScript and Image Assets
