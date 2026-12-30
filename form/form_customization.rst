@@ -411,6 +411,29 @@ that return raw values:
         {% endfor %}
     </select>
 
+.. _reference-forms-twig-field-attributes:
+
+field_attributes(form_view, block_name = 'widget_attributes')
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Returns the HTML attributes rendered by the form theme as an array of names
+and values. For example, pass the attributes of an email field to a custom
+Twig template:
+
+.. code-block:: twig
+
+    {{ include('form/email.html.twig', {
+        attributes: field_attributes(form.email),
+    }) }}
+
+By default, the function uses the ``widget_attributes`` block. Pass another
+block name as the second argument to get its attributes instead, e.g.
+``field_attributes(form.save, 'button_attributes')``.
+
+.. versionadded:: 8.3
+
+    The ``field_attributes()`` function was introduced in Symfony 8.3.
+
 .. _reference-forms-twig-field-choices:
 
 field_choices(form_view)
