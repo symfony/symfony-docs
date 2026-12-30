@@ -292,7 +292,7 @@ meant costs you credibility. *Do unto others as you would have them do unto you.
 .. _`GitHub CLI`: https://cli.github.com/
 .. _`Symfony issue tracker`: https://github.com/symfony/symfony/issues
 .. _`Symfony skeleton`: https://github.com/symfony/skeleton
-.. _`create a GitHub account`: https://help.github.com/github/getting-started-with-github/signing-up-for-a-new-github-account
+.. _`create a GitHub account`: https://docs.github.com/en/account-and-profile/how-tos/account-management/creating-an-account-on-github
 .. _`bug reports in need of review`: https://github.com/symfony/symfony/issues?utf8=%E2%9C%93&q=is%3Aopen+is%3Aissue+label%3A%22Bug%22+label%3A%22Status%3A+Needs+Review%22+
 .. _`PRs in need of review`: https://github.com/symfony/symfony/pulls?q=is%3Aopen+is%3Apr+label%3A%22Status%3A+Needs+Review%22
 .. _`Symfony Roadmap`: https://symfony.com/releases

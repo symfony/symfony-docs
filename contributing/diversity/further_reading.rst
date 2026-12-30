@@ -47,7 +47,7 @@ Websites
 `Better Allies <https://maleallies.com>`_
 `Geek Feminism WIKI <http://geekfeminism.wikia.com/wiki/Geek_Feminism_Wiki>`_
 `Open Source Diversity <https://opensourcediversity.org>`_
-`Open Demographics documentation <https://drnikki.github.io/open-demographics>`_
+`Open Demographics documentation <https://nikkostevens.com/open-demographics/>`_
 `CHAOSS Metrics <https://chaoss.community/metrics/>`_
 `Up for grabs <https://up-for-grabs.net/#/>`_
 `The developmental model of intercultural sensitivity (DMIS) <http://meldye.weebly.com/what-is-dmis.html>`_
