@@ -97,3 +97,52 @@ instances of a widget type::
         InputWidget::class.':focus',
         new Style(bold: true),
     );
+
+Disabling Widgets
+-----------------
+
+Disable a focusable widget when it can't be used for now, such as a field that
+depends on another one or a prompt while a request is running::
+
+    $input->setDisabled();
+
+    // enable the widget again
+    $input->setDisabled(false);
+
+    // check if the widget is disabled
+    $input->isDisabled();
+
+A disabled widget is skipped when moving the focus, receives no keyboard input
+and shows no cursor. If it had the focus, the next widget that can be focused
+gets it. Your application can still change the widget, for example to update its
+value.
+
+Disabling a widget doesn't disable the widgets it contains. For example, when you
+disable a :doc:`TabsWidget </tui/widgets/tabs>`, users can no longer switch tabs,
+but they can still use the fields of the active tab.
+
+By default, the built-in widgets are dimmed when they are disabled. Use the
+``:disabled`` pseudo-class to change their appearance::
+
+    use Symfony\Component\Tui\Style\Style;
+    use Symfony\Component\Tui\Widget\InputWidget;
+
+    $stylesheet->addRule(
+        InputWidget::class.':disabled',
+        new Style()->withColor('gray'),
+    );
+
+.. warning::
+
+    If there is no other widget to focus, ``getFocus()`` still returns the
+    disabled widget, but it receives no input, not even the keys to cancel. If
+    your application disables its only focusable widget, listen to
+    :doc:`InputEvent </tui/topics/events>` to let users quit.
+
+If you create a widget that implements ``FocusableInterface`` without using
+``FocusableTrait``, add the ``setDisabled()`` and ``isDisabled()`` methods to it.
+
+.. versionadded:: 8.3
+
+    The ``setDisabled()`` and ``isDisabled()`` methods and the ``:disabled``
+    pseudo-class were introduced in Symfony 8.3.

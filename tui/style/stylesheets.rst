@@ -62,7 +62,7 @@ class::
     ));
 
 **Pseudo-class selector**, matches when a widget is in a specific
-state (e.g. ``:root``, ``:focus``). Use it standalone or combined
+state (e.g. ``:root``, ``:focus``, ``:disabled``). Use it standalone or combined
 with FQCN or CSS class selectors::
 
     use Symfony\Component\Tui\Style\Border;
