@@ -121,10 +121,13 @@ Call ``finalize()`` on the last widget that has finished updating::
 Calling ``finalize()`` commits the widget and all rendered rows above it.
 The widgets stay in the tree. If you change or remove committed rows, call
 ``$tui->requestRender(true)`` before the next render to redraw the full frame.
+A full redraw clears the screen and the terminal's scrollback. This can erase
+shell output from before the application started.
 
 For temporary output, such as a list of suggestions, call ``transient()`` on
 the widget. Its rows can cover committed rows without pushing them into
-scrollback.
+scrollback. When you remove the temporary widget and render again, the covered
+rows reappear.
 
 Committed regions are disabled by default. Virtual terminals ignore this
 option.
