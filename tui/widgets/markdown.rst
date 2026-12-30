@@ -43,9 +43,19 @@ GitHub Flavored Markdown extensions:
 * **Indented code blocks**.
 * **Block quotes** (``> text``), rendered with a vertical border.
 * **Ordered and unordered lists**.
-* **Links** (``[text](url)``), the URL is displayed in parentheses.
+* **Links** (``[text](url)``), with the URL in parentheses unless the link
+  text already shows the URL.
 * **Tables**, rendered with Unicode box-drawing characters.
 * **Horizontal rules** (``---``).
+
+In terminals that support hyperlinks (OSC 8), you can click both the link
+text and the URL, even when the link wraps across lines. This works for
+web and email links. Relative paths and fragments such as ``#installation``
+remain plain text.
+
+.. versionadded:: 8.3
+
+    Support for clickable Markdown links was introduced in Symfony 8.3.
 
 Syntax Highlighting
 -------------------
