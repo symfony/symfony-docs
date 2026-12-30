@@ -1308,6 +1308,21 @@ adapted to the format required by GitHub, but you can force that format too:
 
     $ php bin/console lint:twig --format=github
 
+If your CI service accepts JUnit XML reports, use ``--format=junit`` and
+redirect the output to a file:
+
+.. code-block:: terminal
+
+    $ php bin/console lint:twig templates/ --format=junit > twig-results.xml
+
+The report contains one test case per template. Syntax errors count as
+failures. If you add ``--show-deprecations``, deprecated features also count
+as failures. The command exits with status ``1`` if any test case fails.
+
+.. versionadded:: 8.3
+
+    The ``junit`` format for ``lint:twig`` was introduced in Symfony 8.3.
+
 Inspecting Twig Information
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
