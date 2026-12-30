@@ -56,7 +56,8 @@ plain text area::
     $editor->setFramed(false);
 
 These borders also display how many lines are hidden above and below the visible
-text (e.g. ``↑ 3 more``), so removing them hides that information too.
+text (e.g. ``↑ 3 more``), so removing them hides that information too. If the
+editor is expanded vertically, its text uses the two rows of the borders.
 
 Sizing
 ------
