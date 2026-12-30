@@ -917,6 +917,36 @@ Use the ``debug:dotenv`` command to understand how Symfony parses the different
     # look for a specific variable passing its full or partial name as an argument
     $ php bin/console debug:dotenv foo
 
+Add the ``--sources`` option to see where each variable is defined without
+displaying its value. This is useful, for example, to share the output of the
+command in a bug report or a CI log:
+
+.. code-block:: terminal
+
+    $ php bin/console debug:dotenv --sources
+
+    # ...
+
+    Variables
+    ---------
+
+    ----------------------- ---------- ---------
+     Variable                .env.dev   .env
+    ----------------------- ---------- ---------
+     ALICE                   Active     Defined
+     FOO                     n/a        Active
+     MAILER_DSN (External)   n/a        Defined
+    ----------------------- ---------- ---------
+
+In this output, ``Active`` marks the file that supplied the current value and
+``Defined`` marks the other files that define the variable. ``(External)`` means
+that the value was set outside the ``.env`` files (e.g. as a real environment
+variable), even if a file defines the same value.
+
+.. versionadded:: 8.3
+
+    The ``--sources`` option was introduced in Symfony 8.3.
+
 Additionally, and regardless of how you set environment variables, you can see all
 environment variables, with their values, referenced in Symfony's container configuration:
 
