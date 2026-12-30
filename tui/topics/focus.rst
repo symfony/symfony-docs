@@ -145,7 +145,8 @@ itself also applies to its content.
     :doc:`InputEvent </tui/topics/events>` to let users quit.
 
 If you create a widget that implements ``FocusableInterface`` without using
-``FocusableTrait``, add the ``setDisabled()`` and ``isDisabled()`` methods to it.
+``FocusableTrait``, add the ``setDisabled()`` and ``isDisabled()`` methods to
+it.
 
 .. versionadded:: 8.3
 
