@@ -488,14 +488,19 @@ permissions::
     }
 
 The method returns ``true`` to grant access, ``false`` to deny it and ``null``
-to abstain, or one of the ``VoterInterface::ACCESS_*`` constants. Most rules
-only grant or only deny access: declare ``?true`` or ``?false`` as their return
-type, and PHP rejects any other value. Return ``null`` rather than ``false``
-when the rule doesn't apply, because ``false`` denies access. With the
-``unanimous`` :ref:`strategy <security-voters-change-strategy>`, which denies
-access as soon as one voter denies it, an ``isAuthor(): bool`` rule would deny
-access to admins who aren't the author, even when another voter grants it to
-them. Declared ``?true``, the rule abstains for them instead.
+to abstain. Most rules only grant or only deny access: declare ``?true`` or
+``?false`` as their return type, and PHP rejects any other value. Return
+``null`` rather than ``false`` when the rule doesn't apply, because ``false``
+denies access. With the ``unanimous`` :ref:`strategy
+<security-voters-change-strategy>`, which denies access as soon as one voter
+denies it, an ``isAuthor(): bool`` rule would deny access to admins who aren't
+the author, even when another voter grants it to them. Declared ``?true``, the
+rule abstains for them instead.
+
+By default, access is denied when all voters abstain. If you explicitly set
+``allow_if_all_abstain`` to ``true``, a ``?true`` rule that returns ``null`` no
+longer leads to a denial: when no other voter votes, ``isAuthor(): ?true``
+grants access to users who aren't the author. Return ``false`` to deny it.
 
 Every parameter of the method is optional and can be declared in any order:
 
@@ -563,6 +568,10 @@ A few more things to know about ``#[AsVoter]``:
   the container fails when the parameters, the subject types or the priority
   are different. Static methods can't be decorated: the voter always calls the
   method of the class that declares the rule;
+* decorate the service that declares the rule, not one of its aliases (e.g. an
+  interface): the voter calls the service itself, so it never calls the
+  decorator of an alias. Building the container fails if that decorator repeats
+  the ``#[AsVoter]`` attribute, but not if it only overrides the method;
 * Symfony checks each declaration when building the container and tells you
   what to change if it can't honor it (e.g. when the class of the subject
   doesn't exist because of a missing ``use`` statement);
