@@ -27,6 +27,38 @@ Set or read the editor content::
     $editor->setText("Line one\nLine two");
     $content = $editor->getText();
 
+Line Wrapping
+-------------
+
+.. versionadded:: 8.3
+
+    The ``setLineWrapping()`` method was introduced in Symfony 8.3.
+
+By default, lines that are too long for the editor wrap onto several rows.
+Disable wrapping to keep each line on a single row, for example to edit code or
+CSV files or to display logs::
+
+    $editor->setLineWrapping(false);
+
+All the lines then scroll sideways together to keep the cursor visible.
+
+Frame
+-----
+
+.. versionadded:: 8.3
+
+    The ``setFramed()`` method was introduced in Symfony 8.3.
+
+By default, the editor draws a border above and below the text. Remove them when
+the editor or its parent already has a border, or to make the editor look like a
+plain text area::
+
+    $editor->setFramed(false);
+
+These borders also display how many lines are hidden above and below the visible
+text (e.g. ``↑ 3 more``), so removing them hides that information too. If the
+editor is expanded vertically, its text uses the two rows of the borders.
+
 Sizing
 ------
 
