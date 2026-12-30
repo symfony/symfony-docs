@@ -206,6 +206,67 @@ in a regular HTML form not managed by the Symfony Form component.
     {# output: a random alphanumeric string like:
        a.YOosAd0fhT7BEuUCFbROzrvgkW8kpEmBDQ_DKRMUi2o.Va8ZQKt5_2qoa7dLW-02_PLYwDBx9nnWOluUHUFCwC5Zo0VuuVfQCqtngg #}
 
+.. _reference-twig-function-current-path:
+
+current_path
+~~~~~~~~~~~~
+
+.. versionadded:: 8.3
+
+    The ``current_path()`` function was introduced in Symfony 8.3.
+
+.. code-block:: twig
+
+    {{ current_path(parameters = {}) }}
+
+``parameters`` *(optional)*
+    **type**: ``array`` **default**: ``{}`` - the parameters to change. The names
+    of the parameters of the current route change the route parameters; any other
+    name changes the query string. Use ``null`` to remove a parameter.
+
+Returns the relative URL (without the scheme and host) of the current page,
+including its query string, after changing the given parameters.
+
+.. code-block:: twig
+
+    {# consider that the app defines an 'app_shop' route with the path '/shop/{category}'
+       and that the user is visiting '/shop/shoes?sort=price&page=2' #}
+
+    {{ current_path() }}
+    {# output: /shop/shoes?sort=price&amp;page=2 #}
+
+    {{ current_path({page: 3}) }}
+    {# output: /shop/shoes?sort=price&amp;page=3 #}
+
+    {{ current_path({page: null}) }}
+    {# output: /shop/shoes?sort=price #}
+
+    {{ current_path({category: 'hats', page: null}) }}
+    {# output: /shop/hats?sort=price #}
+
+If the query string has a parameter with the same name as a route parameter, use
+the ``_query`` key to change it (e.g. ``current_path({_query: {category: null}})``).
+
+The function always uses the main request, so it returns the same URL in the
+templates of :ref:`embedded controllers <templates-embed-controllers>`.
+
+.. warning::
+
+    This function throws an exception when the main request didn't match any route,
+    which is the case in the error page of a "404 Not Found" error. In templates
+    that are also used by error pages, such as the base layout, check that there is
+    a current route before calling it:
+
+    .. code-block:: html+twig
+
+        {% if app.current_route %}
+            <a href="{{ current_path({theme: 'dark'}) }}">Dark theme</a>
+        {% endif %}
+
+.. seealso::
+
+    Read more about :ref:`linking to the current page <templates-link-to-current-page>`.
+
 dns_prefetch
 ~~~~~~~~~~~~
 
