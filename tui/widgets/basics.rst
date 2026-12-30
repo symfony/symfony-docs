@@ -103,6 +103,39 @@ The following widgets support vertical expansion:
 This is useful for layouts where one section should grow to fill
 the terminal height while others stay at their natural size.
 
+Keeping Finished Output in Terminal Scrollback
+----------------------------------------------
+
+A long-running command can keep completed steps in the terminal's scrollback
+while updating a status line in place. To enable committed regions, set the
+``committedRegions`` constructor argument of ``Tui`` to ``true``.
+Call ``finalize()`` on the last widget that has finished updating::
+
+    use Symfony\Component\Tui\Tui;
+    use Symfony\Component\Tui\Widget\TextWidget;
+
+    $tui = new Tui(null, null, null, null, null, null, true);
+    $tui->add((new TextWidget('Dependencies installed'))->finalize());
+    $tui->add(new TextWidget('Running tests...'));
+
+Calling ``finalize()`` commits the widget and all rendered rows above it.
+The widgets stay in the tree. If you change or remove committed rows, call
+``$tui->requestRender(true)`` before the next render to redraw the full frame.
+A full redraw clears the screen and the terminal's scrollback. This can erase
+shell output from before the application started.
+
+For temporary output, such as a list of suggestions, call ``transient()`` on
+the widget. Its rows can cover committed rows without pushing them into
+scrollback. When you remove the temporary widget and render again, the covered
+rows reappear.
+
+Committed regions are disabled by default. Virtual terminals ignore this
+option.
+
+.. versionadded:: 8.3
+
+    Support for committed regions was introduced in Symfony 8.3.
+
 Labels
 ------
 
