@@ -939,9 +939,10 @@ command in a bug report or a CI log:
     ----------------------- ---------- ---------
 
 In this output, ``Active`` marks the file that supplied the current value and
-``Defined`` marks the other files that define the variable. ``(External)`` means
-that the value was set outside the ``.env`` files (e.g. as a real environment
-variable), even if a file defines the same value.
+``Defined`` marks the files that define the variable but don't supply that value.
+``(External)`` means that the value was set outside the ``.env`` files (e.g. as a
+real environment variable), so no file is marked as ``Active``, even if one of
+them defines the same value.
 
 .. versionadded:: 8.3
 
