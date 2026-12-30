@@ -682,8 +682,26 @@ defined with ``security: false``.
 
 Internally, this option is stored as the ``_firewall`` route default. That's
 why ``_firewall`` can't be used as a parameter in the route path or host
-(otherwise, the URL could select the firewall). Run the ``debug:router``
-command with the route name to see its firewall in the route defaults.
+(otherwise, the URL could select the firewall).
+
+Run the ``debug:router`` command to see which routes define their firewall. The
+``Firewall`` column is only displayed when at least one of the listed routes
+uses this option, and it's empty for the routes that don't use it:
+
+.. code-block:: terminal
+
+    $ php bin/console debug:router
+
+    ------------  -------  -------------  ----------
+    Name          Method   Path           Firewall
+    ------------  -------  -------------  ----------
+    homepage      ANY      /
+    api_orders    ANY      /api/orders    api_jwt
+    ------------  -------  -------------  ----------
+
+.. versionadded:: 8.3
+
+    The ``Firewall`` column of ``debug:router`` was introduced in Symfony 8.3.
 
 :ref:`Access control <security-access-control>` rules don't change: they
 still match requests by path, route, etc. and apply to the firewall that
