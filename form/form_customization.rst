@@ -520,4 +520,11 @@ give access to the state of the form flow (current step, total steps, etc.):
 They are explained in detail in the article about
 :ref:`multi-step forms <reference-forms-twig-form-flow>`.
 
+Use the ``form_flow_stepper()`` function to
+:ref:`render the list of steps <form-flow-stepper>`.
+
+.. versionadded:: 8.3
+
+    The ``form_flow_stepper()`` function was introduced in Symfony 8.3.
+
 .. _`is Twig operator`: https://twig.symfony.com/doc/3.x/templates.html#test-operator

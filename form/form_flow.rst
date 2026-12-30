@@ -353,6 +353,58 @@ When the ``finish`` button is clicked, the flow is marked as finished, the data
 storage is cleared (if ``auto_reset`` is enabled), and the cursor is reset to
 the first step. Use ``$form->isFinished()`` to check whether the flow has completed.
 
+.. _form-flow-stepper:
+
+Rendering the Steps
+~~~~~~~~~~~~~~~~~~~
+
+All the :doc:`built-in form themes </form/form_themes>` include blocks to render
+the navigator, its buttons and the list of steps. The navigator is rendered with
+the rest of the form, but the list of steps is not. Call the
+``form_flow_stepper()`` Twig function to display it:
+
+.. code-block:: twig
+
+    {{ form_start(form) }}
+        {{ form_flow_stepper(form) }}
+        {{ form_widget(form) }}
+    {{ form_end(form) }}
+
+This function renders the steps defined at the root of the flow, except the
+skipped ones, and highlights the current step. If the current step is a
+:ref:`nested step <form-flow-nested-steps>`, its root step is highlighted.
+
+By default, the label of each step is its humanized name (e.g. ``Personal info``
+for the ``personal_info`` step). Use the following variables to change the
+labels and to add HTML attributes to the list:
+
+.. code-block:: twig
+
+    {{ form_flow_stepper(form, {
+        step_labels: {
+            personal: 'signup.step.personal',
+            account: 'signup.step.account',
+        },
+        stepper_attr: {id: 'signup-steps'},
+    }) }}
+
+Labels are translated using the ``translation_domain`` option of the form.
+
+To customize the HTML code, override these blocks in your
+:ref:`own form theme <create-your-own-form-theme>`:
+
+* ``form_flow_stepper``, ``form_flow_stepper_item`` and
+  ``form_flow_stepper_label`` for the list of steps, each step and its label;
+* ``navigator_flow_widget`` for the container of the buttons;
+* ``button_flow_widget`` for all the buttons at once;
+* ``previous_flow_widget``, ``next_flow_widget``, ``finish_flow_widget`` and
+  ``reset_flow_widget`` for each button.
+
+.. versionadded:: 8.3
+
+    The ``form_flow_stepper()`` function and the form theme blocks for
+    multi-step forms were introduced in Symfony 8.3.
+
 .. _reference-forms-twig-form-flow:
 
 Rendering Navigation Information
@@ -360,7 +412,8 @@ Rendering Navigation Information
 
 Symfony provides a set of ``form_flow_*()`` Twig functions to read the state of
 the flow inside templates. They are useful to build progress indicators, step
-lists and navigation menus. All of them take a ``FormView`` as their only argument:
+lists and navigation menus. The following functions take a ``FormView`` as their
+only argument:
 
 * ``form_flow_current_step()``, ``form_flow_first_step()``,
   ``form_flow_last_step()``, ``form_flow_next_step()`` and
@@ -409,7 +462,7 @@ The following example displays the current progress and the list of steps:
 
 .. versionadded:: 8.1
 
-    The ``form_flow_*()`` Twig functions were introduced in Symfony 8.1.
+    These Twig functions were introduced in Symfony 8.1.
 
 .. warning::
 
