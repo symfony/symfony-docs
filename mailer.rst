@@ -473,22 +473,22 @@ the retry period by setting the ``retry_period`` option in the DSN:
 Preventing Duplicate Emails
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-When an SMTP server receives a whole message but the connection is lost before
-its final reply, Symfony can't know whether the server accepted the message. In
-that case, the SMTP transport throws an
+When Symfony sends a whole message to an SMTP server but the connection is lost
+or times out before the final reply, it can't know whether the server accepted
+the message. In that case, the transport throws an
 :class:`Symfony\\Component\\Mailer\\Exception\\UnconfirmedDeliveryException`.
 
 By default, the ``failover`` and ``roundrobin`` transports handle this exception
-like any other failure and try the next transport, so the recipient might get the
-same email twice. Set the ``retry_unconfirmed`` option to ``0`` to not try the
-next transport in this case:
+like any other transport failure and try the next transport, so the recipient
+might get the same email twice. Set the ``retry_unconfirmed`` option to ``0`` to
+not try the next transport in this case, at the risk of losing the email:
 
 .. code-block:: env
 
-    MAILER_DSN="failover(smtp://USERNAME:PASSWORD@smtp1.example.com smtp://USERNAME:PASSWORD@smtp2.example.com)?retry_unconfirmed=0"
+    MAILER_DSN="failover(smtp://smtp1.example.com smtp://smtp2.example.com)?retry_unconfirmed=0"
 
     # it can be combined with the retry_period option
-    MAILER_DSN="roundrobin(smtp://USERNAME:PASSWORD@smtp1.example.com smtp://USERNAME:PASSWORD@smtp2.example.com)?retry_unconfirmed=0&retry_period=15"
+    MAILER_DSN="roundrobin(smtp://smtp1.example.com smtp://smtp2.example.com)?retry_unconfirmed=0&retry_period=15"
 
 The exception is then thrown to the code that sends the email, which can decide
 whether to send it again::
@@ -502,22 +502,23 @@ whether to send it again::
         // can deliver it twice, not sending it again can lose it
     }
 
-Other failures, such as a refused connection or a reply that rejects the message,
-still make Symfony try the next transport.
+Other transport failures, such as a refused connection or a reply that rejects
+the message, still make Symfony try the next transport.
+
+If you send emails :ref:`asynchronously with Messenger <mailer-sending-messages-async>`,
+the exception is thrown in the worker instead of in your code. Messenger then
+applies its :ref:`retry strategy <messenger-retries-failures>`, so the email can
+still be sent twice.
+
+When nesting ``failover`` and ``roundrobin`` transports, set the option on each
+of them, because it only applies to the transport it's set on.
 
 .. note::
 
-    When transports are nested, the option only applies to the ``failover`` or
-    ``roundrobin`` transport it's set on. If you send emails
-    :ref:`asynchronously with Messenger <mailer-sending-messages-async>`, the
-    :ref:`retry strategy <messenger-retries-failures>` of Messenger still applies
-    to this exception.
-
-.. warning::
-
-    Only SMTP transports throw this exception. Transports that use the HTTP API
-    of a provider can also lose the response to a request, but they report it as
-    a regular failure, so the next transport is always tried.
+    This exception is thrown by the SMTP transports and by the ``sendmail``
+    transport in its default ``-bs`` mode. Transports that use the HTTP API of a
+    provider can also lose the response to a request, but they report it as a
+    regular failure, so ``retry_unconfirmed`` has no effect on them.
 
 .. versionadded:: 8.3
 
