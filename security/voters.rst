@@ -397,6 +397,18 @@ no extra configuration is needed. Symfony will automatically pass the
 ``security.access.decision_manager`` service when instantiating your voter
 (thanks to autowiring).
 
+To see which checks a voter made, open the **Security** panel of the
+:doc:`profiler </profiler>` and select **Access Decision**. In the example
+above, the profiler shows the ``ROLE_SUPER_ADMIN`` check indented under the
+decision that called ``PostVoter``. If that check triggers further checks, the
+profiler nests them under it. The checks made by ``allow_if`` expressions and by
+the expressions and closures of ``#[IsGranted]`` are displayed in the same way.
+
+.. versionadded:: 8.3
+
+    Displaying these checks under the decision that triggered them was
+    introduced in Symfony 8.3.
+
 .. _voter-improve-performance:
 
 Improving Voter Performance
