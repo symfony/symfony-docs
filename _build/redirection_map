@@ -718,3 +718,4 @@
 /bundles/prepend_extension /bundles/configuration#bundles-prepend-extension
 /frontend/server-data /templates#templates-passing-data-to-javascript
 /routing/routing_from_database /routing/custom_route_loader
+/serializer/streaming_json /json_streamer

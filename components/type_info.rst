@@ -13,7 +13,7 @@ This component provides:
 
 Other Symfony features use these types, such as the
 :doc:`PropertyInfo component </components/property_info>` and the
-:doc:`JsonStreamer component </serializer/streaming_json>`.
+:doc:`JsonStreamer component </json_streamer>`.
 
 Installation
 ------------
