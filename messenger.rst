@@ -2226,9 +2226,8 @@ console (e.g. in the administration area of your application)::
                 new \DateTimeImmutable('-1 day'),
             );
 
-            // null selects the global failure transport; the limit applies to
-            // the messages read from the transport, before filtering them
-            $envelopes = $this->failedMessages->all(null, $filter, 50);
+            // gets the first 50 matching messages from the global failure transport
+            $envelopes = $this->failedMessages->all(filter: $filter, limit: 50);
 
             return $this->render('admin/failed_messages.html.twig', [
                 // null when the transport can't count its messages
@@ -2265,6 +2264,17 @@ messages (check it with ``supportsListing()``). To get the id that ``find()``
 expects (e.g. to generate the URL of the ``retry()`` action above), call the
 static ``FailedMessageRepository::getMessageId()`` method with the envelope.
 Use ``remove()`` to delete a message without retrying it.
+
+To paginate the results of ``all()``, pass an offset and a limit. Both
+count only messages that match the filter. For example, to get the second
+page of 50 matching messages::
+
+    $envelopes = $this->failedMessages->all(filter: $filter, limit: 50, offset: 50);
+
+.. versionadded:: 8.3
+
+    The ``$offset`` argument of ``FailedMessageRepository::all()`` was
+    introduced in Symfony 8.3.
 
 ``FailedMessageFilter`` works like the ``--class-filter``, ``--failed-after``
 and ``--failed-before`` command options: it matches the exact message class and
