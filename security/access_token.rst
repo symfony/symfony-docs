@@ -2094,7 +2094,7 @@ scopes between parentheses, separated by spaces::
         }
     }
 
-The same attribute works in
+The same attribute works in the ``is_granted`` option of
 :ref:`access control rules <security-authorization-access-control>`. To
 require any of several scopes, check them in an
 :ref:`allow_if expression <security-allow-if>`:
@@ -2107,9 +2107,13 @@ require any of several scopes, check them in an
         security:
             # ...
             access_control:
-                # the token must have been granted either of these scopes
+                # the token must have been granted this scope
                 - path: ^/api/profile
-                  allow_if: "is_granted('OAUTH2_SCOPE(profile:read)') or is_granted('OAUTH2_SCOPE(admin)')"
+                  is_granted: 'OAUTH2_SCOPE(profile:read)'
+
+                # the token must have been granted either of these scopes
+                - path: ^/api/orders
+                  allow_if: "is_granted('OAUTH2_SCOPE(orders:read)') or is_granted('OAUTH2_SCOPE(admin)')"
 
     .. code-block:: php
 
@@ -2120,10 +2124,16 @@ require any of several scopes, check them in an
             'security' => [
                 // ...
                 'access_control' => [
-                    // the token must have been granted either of these scopes
+                    // the token must have been granted this scope
                     [
                         'path' => '^/api/profile',
-                        'allow_if' => "is_granted('OAUTH2_SCOPE(profile:read)') or is_granted('OAUTH2_SCOPE(admin)')",
+                        'is_granted' => 'OAUTH2_SCOPE(profile:read)',
+                    ],
+
+                    // the token must have been granted either of these scopes
+                    [
+                        'path' => '^/api/orders',
+                        'allow_if' => "is_granted('OAUTH2_SCOPE(orders:read)') or is_granted('OAUTH2_SCOPE(admin)')",
                     ],
                 ],
             ],
