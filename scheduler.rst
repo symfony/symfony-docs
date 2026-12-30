@@ -692,6 +692,26 @@ The ``#[AsPeriodicTask]`` attribute takes many parameters to customize the trigg
     #[AsCommand(name: 'app:my-command')]
     class MyCommand
 
+Running Commands in a Separate Process
+......................................
+
+By default, scheduled console commands run in the worker that handles the
+message. If a command changes global state, you can run it in a separate
+PHP process to keep those changes from affecting later tasks.
+
+Install the ``symfony/process`` package and set the ``isolated`` option to
+``true`` on the command's ``#[AsCronTask]`` or ``#[AsPeriodicTask]`` attribute.
+Symfony runs the command through your project's ``bin/console`` script.
+
+Isolated commands run without a time limit by default. To stop a command
+after a given number of seconds, set the ``timeout`` option to a positive
+value. For example, use ``300`` to limit an import to five minutes. This
+option is only available for isolated commands.
+
+.. versionadded:: 8.3
+
+    The ``isolated`` and ``timeout`` options were introduced in Symfony 8.3.
+
 Managing Scheduled Messages
 ---------------------------
 
@@ -1426,16 +1446,21 @@ Messages whose class has no sender configured are still handled in the
 scheduler worker. Messages that you wrap in a ``RedispatchMessage`` with some
 transport names are still sent to those transports.
 
-Tasks defined with the ``#[AsCronTask]`` and ``#[AsPeriodicTask]`` attributes
-are dispatched as a
-:class:`Symfony\\Component\\Scheduler\\Messenger\\ServiceCallMessage` (or as a
-:class:`Symfony\\Component\\Console\\Messenger\\RunCommandMessage` for
-commands), not as an instance of the class holding the attribute, so the
-routing of that class doesn't apply to them. Route ``ServiceCallMessage`` or
-``RunCommandMessage`` instead, or use the ``transports`` argument of the
-attributes, which takes precedence over the routing. Because the handlers of
-these messages :ref:`require a signature <messenger-message-signing>`, send
-them to a transport that :ref:`signs all its messages <messenger-transport-signing>`.
+For tasks defined with ``#[AsCronTask]`` or ``#[AsPeriodicTask]``, route the
+message that Symfony dispatches for the task:
+
+* :class:`Symfony\\Component\\Scheduler\\Messenger\\ServiceCallMessage` for
+  service calls
+* :class:`Symfony\\Component\\Console\\Messenger\\RunCommandMessage` for
+  commands that run in the worker
+* :class:`Symfony\\Component\\Process\\Messenger\\RunProcessMessage` for
+  isolated commands
+
+Routing the class that holds the attribute has no effect. The ``transports``
+argument of either attribute takes precedence over Messenger routing.
+The handlers of these messages
+:ref:`require a signature <messenger-message-signing>`, so use a transport
+that :ref:`signs all its messages <messenger-transport-signing>`.
 
 A routed message behaves like any other asynchronous message:
 
