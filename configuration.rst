@@ -1197,6 +1197,20 @@ all the parameters that exist in your application:
 
     $ php bin/console debug:container --parameters
 
+Use ``--parameter`` to inspect a single parameter. By default, the command
+shows placeholders for environment variables. Add ``--resolve-env`` to see
+the computed value, including any environment variable processors:
+
+.. code-block:: terminal
+
+    $ php bin/console debug:container --parameter=router.request_context.host --resolve-env
+
+Check the output for sensitive values before sharing it.
+
+.. versionadded:: 8.3
+
+    The ``--resolve-env`` option was introduced in Symfony 8.3.
+
 In controllers extending from the :ref:`AbstractController <the-base-controller-class-services>`,
 use the ``getParameter()`` helper::
 
