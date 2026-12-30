@@ -529,6 +529,23 @@ with the SMTP server.
 
     This setting only applies when using the ``smtp://`` protocol.
 
+Connecting via a Unix Socket
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+If your local SMTP server listens on a Unix socket, set ``unix_socket`` to
+the URL-encoded socket path. For example, for ``/run/smtp.sock``:
+
+.. code-block:: env
+
+    MAILER_DSN=smtp://localhost?unix_socket=%2Frun%2Fsmtp.sock
+
+Use the ``smtp://`` scheme without a port or ``source_ip``. This transport
+disables automatic TLS negotiation and cannot be used with ``require_tls=true``.
+
+.. versionadded:: 8.3
+
+    The ``unix_socket`` option was introduced in Symfony 8.3.
+
 Binding to IPv4 or IPv6
 ~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -2899,6 +2916,17 @@ to test if sending emails works correctly:
     # the only mandatory argument is the recipient address
     # (check the command help to learn about its options)
     $ php bin/console mailer:test someone@example.com
+
+Use ``--attach`` to send a file with the test email. Repeat the option to
+attach multiple files:
+
+.. code-block:: terminal
+
+    $ php bin/console mailer:test someone@example.com --attach=invoice.pdf --attach=terms.pdf
+
+.. versionadded:: 8.3
+
+    The ``--attach`` option of ``mailer:test`` was introduced in Symfony 8.3.
 
 This command bypasses the :doc:`Messenger bus </messenger>`, if configured, so
 you can test emails even when the Messenger consumer is not running.
