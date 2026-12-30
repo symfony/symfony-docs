@@ -114,12 +114,12 @@ depends on another one or a prompt while a request is running::
 
 A disabled widget is skipped when moving the focus, receives no keyboard input
 and shows no cursor. If it had the focus, the next widget that can be focused
-gets it. Your application can still change the widget, for example to update its
-value.
+gets it on the next render. Your application can still change the widget, for
+example to update its value.
 
-Disabling a widget doesn't disable the widgets it contains. For example, when you
-disable a :doc:`TabsWidget </tui/widgets/tabs>`, users can no longer switch tabs,
-but they can still use the fields of the active tab.
+Disabling a widget doesn't disable the widgets it contains. For example, when
+you disable a :doc:`TabsWidget </tui/widgets/tabs>`, users can no longer switch
+tabs, but they can still use the fields of the active tab.
 
 By default, the built-in widgets are dimmed when they are disabled. Use the
 ``:disabled`` pseudo-class to change their appearance::
@@ -131,6 +131,11 @@ By default, the built-in widgets are dimmed when they are disabled. Use the
         InputWidget::class.':disabled',
         new Style()->withColor('gray'),
     );
+
+For ``TabsWidget`` and ``CollapsibleWidget``, target their
+:doc:`sub-elements </tui/style/stylesheets>` instead (e.g.
+``TabsWidget::class.'::tab-active:disabled'``), because a rule on the widget
+itself also applies to its content.
 
 .. warning::
 
