@@ -2326,6 +2326,7 @@ defined with the following options:
 * :ref:`max_delay <reference-http-client-retry-max-delay>`
 * :ref:`max_retries <reference-http-client-retry-max-retries>`
 * :ref:`multiplier <reference-http-client-retry-multiplier>`
+* :ref:`rate_limiter <reference-http-client-retry-rate-limiter>`
 * :ref:`retry_strategy <reference-http-client-retry-retry-strategy>`
 
 .. code-block:: yaml
@@ -2458,6 +2459,20 @@ multiplier
 
 This value is multiplied by the delay each time a retry occurs, to distribute
 retries in time instead of making all of them sequentially.
+
+.. _reference-http-client-retry-rate-limiter:
+
+rate_limiter
+""""""""""""
+
+**type**: ``string`` **default**: ``null``
+
+The name of the :ref:`rate limiter <reference-rate-limiter-name>` that limits
+retries across requests. See :ref:`http-client-retry-budget` for an example.
+
+.. versionadded:: 8.3
+
+    The ``retry_failed.rate_limiter`` option was introduced in Symfony 8.3.
 
 .. _reference-http-client-retry-retry-strategy:
 

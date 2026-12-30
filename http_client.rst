@@ -917,6 +917,78 @@ a scoped client:
 
     The ``retry_failed.base_uris`` option was introduced in Symfony 8.2.
 
+.. _http-client-retry-budget:
+
+Sharing a Retry Budget
+......................
+
+If an API goes down, hundreds of requests can each trigger several retries.
+Use :ref:`retry_failed.rate_limiter <reference-http-client-retry-rate-limiter>`
+to share a retry budget across requests. In this example, the client can retry
+each request up to three times, with a total of 100 retries per minute across
+all requests to the supplier API.
+
+.. configuration-block::
+
+    .. code-block:: yaml
+
+        # config/packages/framework.yaml
+        framework:
+            rate_limiter:
+                supplier_retries:
+                    policy: 'fixed_window'
+                    limit: 100
+                    interval: '1 minute'
+
+            http_client:
+                scoped_clients:
+                    supplier.client:
+                        base_uri: 'https://supplier.example.com/'
+                        retry_failed:
+                            max_retries: 3
+                            rate_limiter: 'supplier_retries'
+
+    .. code-block:: php
+
+        // config/packages/framework.php
+        namespace Symfony\Component\DependencyInjection\Loader\Configurator;
+
+        return App::config([
+            'framework' => [
+                'rate_limiter' => [
+                    'supplier_retries' => [
+                        'policy' => 'fixed_window',
+                        'limit' => 100,
+                        'interval' => '1 minute',
+                    ],
+                ],
+                'http_client' => [
+                    'scoped_clients' => [
+                        'supplier.client' => [
+                            'base_uri' => 'https://supplier.example.com/',
+                            'retry_failed' => [
+                                'max_retries' => 3,
+                                'rate_limiter' => 'supplier_retries',
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ]);
+
+The first attempt of each request is free. Each retry consumes one token, even
+when it uses a different base URI. When the budget runs out, the client
+returns the last response or propagates the transport error without waiting
+for more tokens.
+
+Outside a Symfony application, pass the same :doc:`rate limiter </rate_limiter>`
+to the ``$retryBudget`` argument of each ``RetryableHttpClient`` that shares the
+budget.
+
+.. versionadded:: 8.3
+
+    The ``retry_failed.rate_limiter`` option was introduced in Symfony 8.3.
+
 HTTP Proxies
 ~~~~~~~~~~~~
 
