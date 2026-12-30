@@ -559,12 +559,21 @@ A few more things to know about ``#[AsVoter]``:
 * to change what a rule does, :doc:`decorate </service_container/decoration>`
   the service that declares it: the voter then calls the method of the
   decorator, which must keep the same parameters in the same order. The
-  decorator doesn't need ``#[AsVoter]`` and shouldn't repeat it;
+  decorator doesn't need ``#[AsVoter]``. If it repeats the attribute, building
+  the container fails when the parameters, the subject types or the priority
+  are different. Static methods can't be decorated: the voter always calls the
+  method of the class that declares the rule;
 * Symfony checks each declaration when building the container and tells you
   what to change if it can't honor it (e.g. when the class of the subject
   doesn't exist because of a missing ``use`` statement);
 * the profiler lists each of these voters under the name of its method (e.g.
-  ``PostRules::isAuthor``).
+  ``PostRules::isAuthor``);
+* these voters are hidden services, so add the ``--show-hidden`` option to list
+  them along with the other voters:
+
+  .. code-block:: terminal
+
+      $ php bin/console debug:container --tag=security.voter --show-hidden
 
 .. _security-voters-change-message-and-status-code:
 
