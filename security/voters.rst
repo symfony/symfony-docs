@@ -560,7 +560,9 @@ A few more things to know about ``#[AsVoter]``:
   which is the case with the default ``services.yaml`` configuration. There's
   no service tag to declare these voters by hand;
 * PHP attributes aren't inherited: a child class that overrides a method marked
-  with ``#[AsVoter]`` must repeat the attribute for its method to be a voter;
+  with ``#[AsVoter]``, or extends an invokable class marked with it, must repeat
+  the attribute. Otherwise, building the container fails, unless the child class
+  decorates the service that declares the rule;
 * to change what a rule does, :doc:`decorate </service_container/decoration>`
   the service that declares it: the voter then calls the method of the
   decorator, which must keep the same parameters in the same order. The
@@ -571,7 +573,8 @@ A few more things to know about ``#[AsVoter]``:
 * decorate the service that declares the rule, not one of its aliases (e.g. an
   interface): the voter calls the service itself, so it never calls the
   decorator of an alias. Building the container fails if that decorator repeats
-  the ``#[AsVoter]`` attribute, but not if it only overrides the method;
+  the ``#[AsVoter]`` attribute, but not if it only has a method with the same
+  name;
 * Symfony checks each declaration when building the container and tells you
   what to change if it can't honor it (e.g. when the class of the subject
   doesn't exist because of a missing ``use`` statement);
