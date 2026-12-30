@@ -188,7 +188,7 @@ the ``tests/`` directory. Tests should follow the following principles:
 .. note::
 
     A test suite must not contain ``AllTests.php`` scripts, but must rely on the
-    existence of a ``phpunit.dist.xml`` file.
+    existence of a ``phpunit.xml.dist`` file.
 
 Continuous Integration
 ----------------------
