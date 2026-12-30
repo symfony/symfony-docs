@@ -1553,6 +1553,17 @@ To use these assertions, your test class must extend
     Asserts that the given email has the expected number of attachments. Use
     ``getMailerMessage(int $index = 0, ?string $transport = null)`` to
     retrieve a specific email by index.
+``assertEmailHasAttachment(RawMessage $email, string $filename, ?string $contentType = null, string $message = '')``/``assertEmailNotHasAttachment(RawMessage $email, string $filename, ?string $contentType = null, string $message = '')``
+    Asserts that an attachment with the given filename is present or absent.
+    Pass a content type to match both the filename and the MIME type::
+
+        $this->assertEmailHasAttachment($email, 'invoice.pdf', 'application/pdf');
+
+    .. versionadded:: 8.3
+
+        The ``assertEmailHasAttachment()`` and ``assertEmailNotHasAttachment()``
+        assertions were introduced in Symfony 8.3.
+
 ``assertEmailTextBodyContains(RawMessage $email, string $text, string $message = '')``/``assertEmailTextBodyNotContains(RawMessage $email, string $text, string $message = '')``
     Asserts that the text body of the given email does (not) contain the
     expected text.
@@ -1625,10 +1636,16 @@ To use these assertions, your test class must extend
     Asserts that the given URL has not been called using GET or the specified method.
     By default it will check on the HttpClient, but an HttpClient ID can be specified.
 
-``assertHttpClientRequestCount(int $count, string $httpClientId = 'http_client')``
-    Asserts that the given number of requests has been made on the HttpClient.
-    By default it will check on the HttpClient, but you can also pass a specific
-    HttpClient ID.
+``assertHttpClientRequestCount(int $count, string $httpClientId = 'http_client', ?string $expectedUrl = null, ?string $expectedMethod = null)``
+    Asserts the number of requests made by the given HTTP client. Filter by
+    URL, HTTP method or both to count only matching requests::
+
+        $this->assertHttpClientRequestCount(2, expectedUrl: 'https://example.com/orders', expectedMethod: 'GET');
+
+    .. versionadded:: 8.3
+
+        The ``$expectedUrl`` and ``$expectedMethod`` arguments were introduced
+        in Symfony 8.3.
 
 .. _testing-webhook-assertions:
 
