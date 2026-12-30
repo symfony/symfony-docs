@@ -470,6 +470,60 @@ the retry period by setting the ``retry_period`` option in the DSN:
 
     MAILER_DSN="roundrobin(postmark+api://ID@default sendgrid+smtp://KEY@default)?retry_period=15"
 
+Preventing Duplicate Emails
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+When an SMTP server receives a whole message but the connection is lost before
+its final reply, Symfony can't know whether the server accepted the message. In
+that case, the SMTP transport throws an
+:class:`Symfony\\Component\\Mailer\\Exception\\UnconfirmedDeliveryException`.
+
+By default, the ``failover`` and ``roundrobin`` transports handle this exception
+like any other failure and try the next transport, so the recipient might get the
+same email twice. Set the ``retry_unconfirmed`` option to ``0`` to not try the
+next transport in this case:
+
+.. code-block:: env
+
+    MAILER_DSN="failover(smtp://USERNAME:PASSWORD@smtp1.example.com smtp://USERNAME:PASSWORD@smtp2.example.com)?retry_unconfirmed=0"
+
+    # it can be combined with the retry_period option
+    MAILER_DSN="roundrobin(smtp://USERNAME:PASSWORD@smtp1.example.com smtp://USERNAME:PASSWORD@smtp2.example.com)?retry_unconfirmed=0&retry_period=15"
+
+The exception is then thrown to the code that sends the email, which can decide
+whether to send it again::
+
+    use Symfony\Component\Mailer\Exception\UnconfirmedDeliveryException;
+
+    try {
+        $mailer->send($email);
+    } catch (UnconfirmedDeliveryException $e) {
+        // the server may have accepted the message: sending it again
+        // can deliver it twice, not sending it again can lose it
+    }
+
+Other failures, such as a refused connection or a reply that rejects the message,
+still make Symfony try the next transport.
+
+.. note::
+
+    When transports are nested, the option only applies to the ``failover`` or
+    ``roundrobin`` transport it's set on. If you send emails
+    :ref:`asynchronously with Messenger <mailer-sending-messages-async>`, the
+    :ref:`retry strategy <messenger-retries-failures>` of Messenger still applies
+    to this exception.
+
+.. warning::
+
+    Only SMTP transports throw this exception. Transports that use the HTTP API
+    of a provider can also lose the response to a request, but they report it as
+    a regular failure, so the next transport is always tried.
+
+.. versionadded:: 8.3
+
+    The ``retry_unconfirmed`` option and the ``UnconfirmedDeliveryException``
+    class were introduced in Symfony 8.3.
+
 TLS Peer Verification
 ~~~~~~~~~~~~~~~~~~~~~
 
