@@ -1743,6 +1743,41 @@ options, because they hide deprecations that require changes in your code.
     other deprecations silenced with the ``@`` operator. They are still
     filtered by the other options of the ``<source>`` element.
 
+Reporting Deprecations in Configuration Files
+---------------------------------------------
+
+When a configuration file uses a deprecated option, the code that triggers
+the deprecation often lives in a third-party package. If you enable
+``ignoreIndirectDeprecations``, PHPUnit may hide the warning even though you
+need to update your configuration.
+
+With PHPUnit 13.1 or higher, register the following resolver to attribute
+these deprecations to the file being loaded. Include your configuration files
+in PHPUnit's source list so it recognizes them as part of your application.
+For example, for YAML files:
+
+.. code-block:: xml
+
+    <!-- phpunit.dist.xml -->
+    <phpunit>
+        <!-- ... -->
+        <source ignoreIndirectDeprecations="true" ignoreSuppressionOfDeprecations="true">
+            <include>
+                <directory>src</directory>
+                <directory suffix=".yaml" includeInCodeCoverage="false">config</directory>
+            </include>
+            <issueTriggerResolvers>
+                <issueTriggerResolver
+                    className="Symfony\Bridge\PhpUnit\ConfigLoaderIssueTriggerResolver"
+                />
+            </issueTriggerResolvers>
+        </source>
+    </phpunit>
+
+.. versionadded:: 8.3
+
+    The ``ConfigLoaderIssueTriggerResolver`` class was introduced in Symfony 8.3.
+
 Learn more
 ----------
 
