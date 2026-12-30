@@ -31,8 +31,18 @@ Word Wrapping and Truncation
 ----------------------------
 
 By default, text wraps to multiple lines when it exceeds the available
-width. If you prefer to truncate long lines with an ellipsis instead,
-pass ``truncate: true`` to the constructor::
+width. When wrapping Chinese, Japanese or Korean (CJK) text, ``TextWidget``
+avoids starting a line with closing punctuation or ending one with an
+opening bracket whenever possible. For example, if the last character
+of ``です。`` would start a new line, the widget moves ``す`` to the next
+line with ``。``.
+
+.. versionadded:: 8.3
+
+    Support for CJK punctuation rules was introduced in Symfony 8.3.
+
+If you prefer to truncate long lines with an ellipsis instead, pass
+``truncate: true`` to the constructor::
 
     $text = new TextWidget('A very long line...', truncate: true);
 
