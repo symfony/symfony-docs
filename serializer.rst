@@ -2378,6 +2378,18 @@ given class:
         |          | ]                                                          |
         +----------+------------------------------------------------------------+
 
+Use ``--group`` to filter properties by serialization group. Repeat the option
+to include properties from any of the given groups. If the class uses a
+discriminator map, its type property is always shown:
+
+.. code-block:: terminal
+
+    $ php bin/console debug:serializer 'App\Entity\Book' --group=book:read
+
+.. versionadded:: 8.3
+
+    The ``--group`` option of ``debug:serializer`` was introduced in Symfony 8.3.
+
 Advanced Serialization
 ----------------------
 
