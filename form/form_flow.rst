@@ -358,12 +358,12 @@ the first step. Use ``$form->isFinished()`` to check whether the flow has comple
 Rendering the Steps
 ~~~~~~~~~~~~~~~~~~~
 
-All the :doc:`built-in form themes </form/form_themes>` include styles for the
-navigator, its buttons and the list of steps. The navigator is rendered with the
-rest of the form, but the list of steps is not. Call the ``form_flow_stepper()``
-Twig function to display it:
+All the :doc:`built-in form themes </form/form_themes>` include blocks to render
+the navigator, its buttons and the list of steps. The navigator is rendered with
+the rest of the form, but the list of steps is not. Call the
+``form_flow_stepper()`` Twig function to display it:
 
-.. code-block:: html+twig
+.. code-block:: twig
 
     {{ form_start(form) }}
         {{ form_flow_stepper(form) }}
@@ -378,7 +378,7 @@ By default, the label of each step is its humanized name (e.g. ``Personal info``
 for the ``personal_info`` step). Use the following variables to change the
 labels and to add HTML attributes to the list:
 
-.. code-block:: html+twig
+.. code-block:: twig
 
     {{ form_flow_stepper(form, {
         step_labels: {
@@ -396,6 +396,7 @@ To customize the HTML code, override these blocks in your
 * ``form_flow_stepper``, ``form_flow_stepper_item`` and
   ``form_flow_stepper_label`` for the list of steps, each step and its label;
 * ``navigator_flow_widget`` for the container of the buttons;
+* ``button_flow_widget`` for all the buttons at once;
 * ``previous_flow_widget``, ``next_flow_widget``, ``finish_flow_widget`` and
   ``reset_flow_widget`` for each button.
 
@@ -461,7 +462,7 @@ The following example displays the current progress and the list of steps:
 
 .. versionadded:: 8.1
 
-    The ``form_flow_*()`` Twig functions were introduced in Symfony 8.1.
+    These Twig functions were introduced in Symfony 8.1.
 
 .. warning::
 
