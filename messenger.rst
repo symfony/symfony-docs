@@ -1411,10 +1411,40 @@ of some or all transports:
     $ php bin/console messenger:stats --format=json
     $ php bin/console messenger:stats my_transport_name other_transport_name --format=json
 
+A small queue can still contain messages that have been waiting for hours.
+The Doctrine, AMPHP SQL and MongoDB transports report two more figures to
+help you spot delays:
+
+* ``Oldest ready`` (``oldest_ready_age`` in JSON) is the time in seconds since
+  the oldest ready message became available for processing. If no message is
+  ready, the JSON value is ``null``.
+* ``Delayed`` (``delayed`` in JSON) counts messages scheduled for later.
+  These messages are excluded from ``Count``.
+
+The Doctrine transport also reports ``In flight`` (``in_flight`` in JSON). This
+counts messages that workers have fetched but haven't yet acknowledged, rejected
+or released. Messages stop counting as in flight once they become eligible for
+redelivery. A queue can have a ``Count`` of zero while workers are still
+processing messages.
+
+Amazon SQS reports approximate counts for visible and delayed messages. It
+doesn't report the age of the oldest ready message.
+
+The table displays a dash (``-``) for unavailable values. The JSON output omits
+fields that the transport doesn't support.
+
 .. note::
 
-    In order for this command to work, the configured transport's receiver must implement
-    :class:`Symfony\\Component\\Messenger\\Transport\\Receiver\\MessageCountAwareInterface`.
+    The transport's receiver must implement
+    :class:`Symfony\\Component\\Messenger\\Transport\\Receiver\\MessageCountAwareInterface`
+    to report the message count. Implement
+    :class:`Symfony\\Component\\Messenger\\Transport\\Receiver\\QueueStatsAwareInterface`
+    to provide the additional statistics.
+
+.. versionadded:: 8.3
+
+    Symfony 8.3 introduced the ``Oldest ready``, ``Delayed`` and ``In flight``
+    columns.
 
 Inspecting Pending Messages
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
