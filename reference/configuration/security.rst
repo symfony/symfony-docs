@@ -946,8 +946,10 @@ token_handler
 
 **type**: ``string`` | ``array``
 
-The service id of the token handler or an array of options for a built-in
-handler (e.g. ``oidc``, ``oidc_user_info``). This option is required.
+The service id of the token handler, the name of a handler defined in
+:ref:`token_handlers <reference-security-token-handlers>` or an array of options
+for a built-in handler (e.g. ``oidc``, ``oidc_user_info``). This option is
+required.
 
 token_extractors
 ................
@@ -1721,6 +1723,22 @@ role_hierarchy
 Instead of associating many roles with users, this option allows you to define
 role inheritance rules by creating a role hierarchy, as explained in
 :ref:`security-role-hierarchy`.
+
+.. _reference-security-token-handlers:
+
+token_handlers
+--------------
+
+**type**: ``array`` **default**: ``[]``
+
+The access token handlers that several firewalls can share, indexed by name. Each
+one accepts the same configuration as the `token_handler`_ option, except for
+``audience``, which is set in the firewalls. Read more about it in
+:ref:`security-access-token-shared-handlers`.
+
+.. versionadded:: 8.3
+
+    The ``token_handlers`` option was introduced in Symfony 8.3.
 
 .. _`bcrypt`: https://en.wikipedia.org/wiki/Bcrypt
 .. _`libsodium`: https://pecl.php.net/package/libsodium
