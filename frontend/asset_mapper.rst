@@ -394,7 +394,11 @@ also shows how you can require multiple packages at once:
 Updating 3rd Party Packages
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-You can update your third-party packages to their current versions by running:
+Run ``importmap:outdated`` to compare the latest compatible version
+(``Wanted``) with the latest available release (``Latest``). For example, if
+you have ``1.2.3`` installed, ``Wanted`` might show ``1.5.0`` while ``Latest``
+shows ``2.0.0``. Running ``importmap:update --target=compatible`` installs
+``1.5.0``. If there's no compatible update, ``Wanted`` shows the current version.
 
 .. code-block:: terminal
 
