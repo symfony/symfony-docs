@@ -153,6 +153,8 @@ Action                      Meaning
 ``select_confirm``          Confirm selection
 ``select_page_up``          Page up in a list
 ``select_page_down``        Page down in a list
+``select_first``            Go to the first item of a list
+``select_last``             Go to the last item of a list
 ``choice_toggle``           Toggle the highlighted item in a list
 ==========================  ==========================================
 

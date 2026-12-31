@@ -122,6 +122,8 @@ Up                          Move selection up (wraps)
 Down                        Move selection down (wraps)
 Page Up, Left, Ctrl+B       Page up
 Page Down, Right, Ctrl+F    Page down
+Home                        Go to the first item
+End                         Go to the last item
 Space                       Toggle item (multiselect mode)
 Enter                       Confirm selection
 Escape, Ctrl+C              Cancel
@@ -141,6 +143,8 @@ Up                        Move selection up
 Down                      Move selection down
 Page Up                   Page up
 Page Down                 Page down
+Home                      Go to the first item
+End                       Go to the last item
 Enter, Space              Activate (cycle value or open submenu)
 Right, Ctrl+F             Cycle value forward
 Left, Ctrl+B              Cycle value backward
