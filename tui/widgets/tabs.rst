@@ -121,8 +121,8 @@ borders of the boxes).
 
 While the widget has the focus, the default stylesheet reverses the
 terminal colors on the label of the active tab, so it stays readable on
-light and dark terminals. This ``tab-active:focus`` rule overrides your
-``tab-active`` rule, so define both::
+light and dark terminals. The color of this ``tab-active:focus`` rule
+overrides the color of your ``tab-active`` rule, so define both::
 
     use Symfony\Component\Tui\Style\Style;
     use Symfony\Component\Tui\Widget\TabsWidget;
@@ -132,6 +132,7 @@ light and dark terminals. This ``tab-active:focus`` rule overrides your
         new Style()->withBold()->withColor('green'),
     );
 
+    // this replaces the default rule, so reverse the colors again
     $stylesheet->addRule(
         TabsWidget::class.'::tab-active:focus',
         new Style()->withBold()->withColor('green')->withReverse(),
