@@ -2055,6 +2055,111 @@ By default, the token handler will read the validation URL XML response with a
             ],
         ]);
 
+.. _security-access-token-shared-handlers:
+
+Sharing a Token Handler Between Firewalls
+-----------------------------------------
+
+.. versionadded:: 8.3
+
+    The ``token_handlers`` option was introduced in Symfony 8.3.
+
+When several firewalls accept tokens from the same authorization server (e.g. an
+API and an MCP server in the same application), define the token handler once
+under the ``token_handlers`` option and reference it by name in each firewall:
+
+.. configuration-block::
+
+    .. code-block:: yaml
+
+        # config/packages/security.yaml
+        security:
+            token_handlers:
+                # the name of the token handler can be any string
+                accounts:
+                    oidc:
+                        claim: email
+                        discovery:
+                            base_uri: 'https://accounts.example.com/'
+                            check_issuer: true
+
+            firewalls:
+                api:
+                    pattern: ^/api
+                    stateless: true
+                    access_token:
+                        token_handler:
+                            id: accounts
+                            audience: 'acme-api'
+                mcp:
+                    pattern: ^/mcp
+                    stateless: true
+                    access_token:
+                        # the audience is the URL set in the 'resource' option
+                        token_handler: accounts
+                        resource_metadata:
+                            resource: 'https://example.com/mcp'
+
+    .. code-block:: php
+
+        // config/packages/security.php
+        namespace Symfony\Component\DependencyInjection\Loader\Configurator;
+
+        return App::config([
+            'security' => [
+                'token_handlers' => [
+                    // the name of the token handler can be any string
+                    'accounts' => [
+                        'oidc' => [
+                            'claim' => 'email',
+                            'discovery' => [
+                                'base_uri' => 'https://accounts.example.com/',
+                                'check_issuer' => true,
+                            ],
+                        ],
+                    ],
+                ],
+                'firewalls' => [
+                    'api' => [
+                        'pattern' => '^/api',
+                        'stateless' => true,
+                        'access_token' => [
+                            'token_handler' => [
+                                'id' => 'accounts',
+                                'audience' => 'acme-api',
+                            ],
+                        ],
+                    ],
+                    'mcp' => [
+                        'pattern' => '^/mcp',
+                        'stateless' => true,
+                        'access_token' => [
+                            // the audience is the URL set in the 'resource' option
+                            'token_handler' => 'accounts',
+                            'resource_metadata' => [
+                                'resource' => 'https://example.com/mcp',
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ]);
+
+Each entry of ``token_handlers`` accepts the same configuration as the
+``token_handler`` option of a firewall, except for ``audience``. The audience
+identifies the application that a token is issued for, so you define it in each
+firewall. In the example above, the ``mcp`` firewall rejects the tokens issued
+for the ``api`` firewall and vice versa.
+
+The ``audience`` option of the firewall accepts a string or a list of strings
+and it's only available for the ``oidc`` and ``oauth2`` token handlers. If you
+don't set it, it defaults to the ``resource`` option of
+:ref:`resource_metadata <access-token-resource-metadata>` when that option is a
+URL.
+
+Firewalls that share a token handler also share the cached results of its
+discovery requests.
+
 .. _security-access-token-scopes:
 
 Requiring OAuth 2.0 Scopes
