@@ -117,10 +117,12 @@ Styling
 The tab headers define three sub-elements (see
 :doc:`/tui/style/stylesheets`): ``tab`` (the label of inactive tabs),
 ``tab-active`` (the label of the active tab) and ``separator`` (the
-borders of the boxes). The default
-stylesheet also defines ``:focus`` variants of ``tab`` and
-``tab-active``, which are applied while the widget has the focus. These
-variants override your rules without ``:focus``, so define both::
+borders of the boxes).
+
+While the widget has the focus, the default stylesheet reverses the
+terminal colors on the label of the active tab, so it stays readable on
+light and dark terminals. This ``tab-active:focus`` rule overrides your
+``tab-active`` rule, so define both::
 
     use Symfony\Component\Tui\Style\Style;
     use Symfony\Component\Tui\Widget\TabsWidget;
@@ -132,8 +134,12 @@ variants override your rules without ``:focus``, so define both::
 
     $stylesheet->addRule(
         TabsWidget::class.'::tab-active:focus',
-        new Style()->withBold()->withColor('green')->withBackground('#253041'),
+        new Style()->withBold()->withColor('green')->withReverse(),
     );
+
+.. versionadded:: 8.3
+
+    The reversed colors of the focused tab were introduced in Symfony 8.3.
 
 Default Keybindings
 -------------------
