@@ -232,7 +232,23 @@ The ``doParse()`` method receives the request and the secret. You should:
 * Parse and validate the payload
 * Throw a :class:`Symfony\\Component\\Webhook\\Exception\\RejectWebhookException`
   for invalid requests
-* Return a :class:`Symfony\\Component\\RemoteEvent\\RemoteEvent` on success
+* Return a :class:`Symfony\\Component\\RemoteEvent\\RemoteEvent` (or an array of
+  them) on success
+* Return ``null`` to ignore a valid webhook that your application doesn't need.
+  No consumer is called and the sender gets a successful response
+
+The exception defines the status code and the headers of the response sent when
+rejecting a webhook::
+
+    // the status code is 406 by default
+    throw new RejectWebhookException(401, 'Invalid signature.');
+
+    throw new RejectWebhookException(503, headers: ['Retry-After' => '60']);
+
+.. deprecated:: 8.3
+
+    The ``createRejectedResponse()`` method of request parsers was deprecated in
+    Symfony 8.3.
 
 Testing Your Parser
 ...................
