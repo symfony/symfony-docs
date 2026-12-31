@@ -148,6 +148,8 @@ Action                      Meaning
 ``delete_char_backward``    Delete character before cursor
 ``delete_char_forward``     Delete character after cursor
 ``delete_word_backward``    Delete word before cursor
+``undo``                    Undo the last change
+``redo``                    Redo the last undone change
 ``select_up``               Move selection up
 ``select_down``             Move selection down
 ``select_confirm``          Confirm selection

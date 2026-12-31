@@ -32,7 +32,8 @@ The details are noted in each widget's section below.
 InputWidget
 -----------
 
-Single-line text field with horizontal scrolling and paste support.
+Single-line text field with horizontal scrolling, undo/redo and paste
+support.
 
 **Keyboard:**
 
@@ -52,6 +53,8 @@ Delete, Ctrl+D, Shift+Delete  Delete character forward
 Ctrl+W, Alt+Backspace         Delete word backward
 Ctrl+U                        Delete to start of line
 Ctrl+K                        Delete to end of line
+Ctrl+- (minus)                Undo
+Ctrl+Shift+Z                  Redo
 Tab                           Accept the suggestion
 ============================  ==============================
 
