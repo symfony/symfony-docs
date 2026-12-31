@@ -786,7 +786,7 @@ from the OpenID Connect Discovery), and configure the ``discovery`` option:
                                 <algorithm>ES256</algorithm>
                                 <algorithm>RS256</algorithm>
                                 <issuer>https://oidc.example.com</issuer>
-                                <discovery base-uri="https://www.example.com/realms/demo/" cache="cache.app">
+                                <discovery base-uri="https://www.example.com/realms/demo/" cache="cache.app"/>
                             </oidc>
                         </token-handler>
                     </access-token>

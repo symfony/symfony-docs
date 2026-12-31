@@ -818,7 +818,7 @@ Symfony provides the following env var processors:
                     https://symfony.com/schema/dic/symfony/symfony-1.0.xsd">
 
                 <parameters>
-                    <parameter key="typed_env"'%env(defined:FOO)%</parameter>
+                    <parameter key="typed_env">%env(defined:FOO)%</parameter>
                 </parameters>
             </container>
 
