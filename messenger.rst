@@ -3280,10 +3280,10 @@ The Beanstalkd transport supports the ``--keepalive`` option by using Beanstalkd
 ``touch`` command to periodically reset the job's ``ttr``.
 
 A tube without ready jobs isn't always empty: some jobs may still be waiting for
-their delay to expire. The :ref:`messenger:stats command <messenger-message-count>`
-displays the number of ready jobs in the ``Count`` column and the number of
-delayed jobs in the ``Delayed`` column (``count`` and ``delayed`` in the JSON
-output).
+their delay to expire. The
+:ref:`messenger:stats command <messenger-message-count>` displays the number of
+ready jobs in the ``Count`` column and the number of delayed jobs in the
+``Delayed`` column (``count`` and ``delayed`` in the JSON output).
 
 .. versionadded:: 8.3
 
