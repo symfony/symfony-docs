@@ -171,7 +171,16 @@ Up                          Move selection up (wraps)
 Down                        Move selection down (wraps)
 Page Up, Left, Ctrl+B       Page up
 Page Down, Right, Ctrl+F    Page down
+Home                        Go to the first item
+End                         Go to the last item
 Space                       Toggle the highlighted item (multiselect mode)
 Enter                       Confirm selection
 Escape, Ctrl+C              Cancel
 ==========================  ==============================================
+
+When the list is filtered, **Home** and **End** go to the first and last items
+that match the filter.
+
+.. versionadded:: 8.3
+
+    The **Home** and **End** keybindings were introduced in Symfony 8.3.

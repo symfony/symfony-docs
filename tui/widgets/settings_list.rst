@@ -133,8 +133,14 @@ Up                        Move selection up
 Down                      Move selection down
 Page Up                   Page up
 Page Down                 Page down
+Home                      Go to the first item
+End                       Go to the last item
 Enter, Space              Activate (cycle or open submenu)
 Right                     Cycle value forward
 Left                      Cycle value backward
 Escape, Ctrl+C            Cancel
 ========================  ==================================
+
+.. versionadded:: 8.3
+
+    The **Home** and **End** keybindings were introduced in Symfony 8.3.
