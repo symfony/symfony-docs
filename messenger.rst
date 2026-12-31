@@ -1412,14 +1412,14 @@ of some or all transports:
     $ php bin/console messenger:stats my_transport_name other_transport_name --format=json
 
 A small queue can still contain messages that have been waiting for hours.
-The Doctrine and AMPHP SQL transports report two more figures to help you
-spot delays:
+The Doctrine, AMPHP SQL and MongoDB transports report two more figures to
+help you spot delays:
 
 * ``Oldest ready`` (``oldest_ready_age`` in JSON) is the time in seconds since
   the oldest ready message became available for processing. If no message is
   ready, the JSON value is ``null``.
 * ``Delayed`` (``delayed`` in JSON) counts messages scheduled for later.
-  Both transports exclude these messages from ``Count``.
+  These messages are excluded from ``Count``.
 
 The Doctrine transport also reports ``In flight`` (``in_flight`` in JSON). This
 counts messages that workers have fetched but haven't yet acknowledged, rejected
