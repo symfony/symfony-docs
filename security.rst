@@ -3882,9 +3882,25 @@ Authentication Events
     event can modify the response sent back to the user.
 
 :class:`Symfony\\Component\\Security\\Http\\Event\\LoginFailureEvent`
-    Dispatched after an ``AuthenticationException`` was thrown during
-    authentication. Listeners to this event can modify the error response
-    sent back to the user.
+    Symfony dispatches this event when an ``AuthenticationException`` interrupts
+    authentication. Listeners can modify the error response sent to the user.
+
+    Symfony also dispatches this event when an unexpected error interrupts
+    authentication, such as a timeout from an identity provider. In that case,
+    ``$event->getException()`` returns an ``AuthenticationServiceException``.
+    Use ``$event->getException()->getPrevious()`` to inspect the original error.
+    Symfony rethrows it after dispatching the event, even if a listener sets
+    a response. Exceptions that implement ``HttpExceptionInterface`` or
+    ``RequestExceptionInterface`` bypass this event.
+
+    If your listener counts failed login attempts to lock accounts, skip
+    ``AuthenticationServiceException`` to avoid locking users out during an
+    outage. Symfony also keeps the remember-me cookie in this case.
+
+    .. versionadded:: 8.3
+
+        Symfony 8.3 introduced support for reporting unexpected authentication
+        errors through ``LoginFailureEvent``.
 
 Other Events
 ~~~~~~~~~~~~
