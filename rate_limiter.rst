@@ -311,6 +311,18 @@ integer or a ``Stringable`` object.
     The ``{name}`` placeholders in the ``key`` argument were introduced in
     Symfony 8.2.
 
+.. warning::
+
+    Make sure that each resource has a single key. Otherwise, clients can exceed
+    the limit by writing the same value in several ways. For example, an email
+    address can be written in upper or lower case, and several URLs can load the
+    same entity. Normalize the submitted values, and
+    :ref:`restrict the format of the route parameters <lock-controller-key-format>`
+    that you use in keys.
+
+    The default key contains the path of the request. So ``/verify/7`` and
+    ``/verify/07`` have separate limits, even when they load the same entity.
+
 When SecurityBundle is installed, the ``key`` expression can call any of the
 :ref:`security functions <security-expression-variables>`, such as
 ``current_user()`` in the previous example.

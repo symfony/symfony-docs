@@ -257,7 +257,6 @@ response::
     namespace App\Controller;
 
     use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-    use Symfony\Component\ExpressionLanguage\Expression;
     use Symfony\Component\HttpFoundation\Response;
     use Symfony\Component\HttpKernel\Attribute\Lock;
     use Symfony\Component\Routing\Attribute\Route;
@@ -272,8 +271,9 @@ response::
             // ...
         }
 
-        // one lock per order: the key is built from the route parameter
-        #[Lock(new Expression('"order-" ~ request.attributes.get("id")'))]
+        // one lock per order: Symfony replaces the {id} placeholder with the
+        // value of the 'id' route parameter
+        #[Lock('order-{id}')]
         #[Route('/order/{id}/edit')]
         public function edit(int $id): Response
         {
@@ -290,7 +290,7 @@ response::
 
         // wait until the lock is released instead of rejecting the request
         #[Lock(
-            new Expression('"order-" ~ request.attributes.get("id")'),
+            'order-{id}',
             blocking: true,
         )]
         #[Route('/order/{id}/pay', methods: ['POST'])]
@@ -302,7 +302,7 @@ response::
         // lock only the requests that use some HTTP methods (here, GET
         // requests run without acquiring the lock)
         #[Lock(
-            new Expression('"order-" ~ request.attributes.get("id")'),
+            'order-{id}',
             methods: ['PUT', 'DELETE'],
         )]
         #[Route('/order/{id}', methods: ['GET', 'PUT', 'DELETE'])]
@@ -320,6 +320,33 @@ the ``request`` variable (the current request), the ``args`` variable (the
 controller arguments) and the ``this`` variable (the controller instance).
 Closures receive the controller arguments, the current request and the
 controller instance, in that order.
+
+When the key is a string, Symfony replaces each ``{name}`` placeholder in it
+with the value of the request attribute of the same name (e.g. a route
+parameter).
+
+.. _lock-controller-key-format:
+
+.. warning::
+
+    Make sure that each resource has a single key. When the placeholder has the
+    name of an ``int`` or ``float`` controller argument, Symfony converts its
+    value to this type. For example, ``/order/7/edit`` and ``/order/07/edit`` use
+    the same lock. When the controller gets an entity or a date instead, the key
+    contains the value as written in the URL. Two URLs can then load the same
+    resource with different locks. To avoid this, restrict the format of the
+    route parameter::
+
+        use App\Entity\Order;
+        use Symfony\Component\Routing\Requirement\Requirement;
+        // ...
+
+        #[Lock('order-{id}')]
+        #[Route('/order/{id}/edit', requirements: ['id' => Requirement::POSITIVE_INT])]
+        public function edit(Order $order): Response
+        {
+            // ...
+        }
 
 .. note::
 
@@ -374,9 +401,8 @@ get their arguments only after acquiring it.
 The only exceptions are keys defined with a closure or with an expression that
 uses the ``args`` variable. They need the controller arguments, so Symfony
 acquires those locks after resolving the arguments. If the key only needs a
-route parameter, read it from the request (e.g.
-``request.attributes.get("id")``) instead of reading the related entity from
-``args``.
+route parameter, use a placeholder (e.g. ``{id}``) instead of reading the related
+entity from ``args``.
 
 .. _lock-controller-argument:
 
@@ -466,7 +492,7 @@ Symfony then runs the controller without acquiring the lock::
     use Symfony\Component\Lock\Exception\LockConflictedException;
     // ...
 
-    #[Lock(new Expression('"order-" ~ request.attributes.get("id")'))]
+    #[Lock('order-{id}')]
     #[Route('/order/{id}/edit')]
     public function edit(
         int $id,
