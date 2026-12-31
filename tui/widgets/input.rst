@@ -152,8 +152,8 @@ Ctrl+Shift+Z                  Redo
 Tab                           Accept the suggestion
 ============================  ==================================
 
-Each typed character, deletion, paste or accepted suggestion can be undone
-separately. Calling ``setValue()`` clears the undo history.
+Each undo reverts a single typed character, deletion, paste or accepted
+suggestion. Calling ``setValue()`` clears the undo history.
 
 .. versionadded:: 8.3
 

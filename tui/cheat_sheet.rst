@@ -32,7 +32,8 @@ The details are noted in each widget's section below.
 InputWidget
 -----------
 
-Single-line text field with horizontal scrolling and paste support.
+Single-line text field with horizontal scrolling, undo/redo and paste
+support.
 
 **Keyboard:**
 
