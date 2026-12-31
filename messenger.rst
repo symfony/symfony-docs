@@ -2170,6 +2170,24 @@ to retry them:
     The ``--failed-after`` and ``--failed-before`` options and the ``--class-filter``
     option of ``messenger:failed:retry`` were introduced in Symfony 8.2.
 
+When several transports share a failure transport, use ``--receiver-filter``
+to select messages by their original receiver. For example, you can inspect
+failures from the ``orders`` transport before retrying them.
+
+.. code-block:: terminal
+
+    $ php bin/console messenger:failed:show --receiver-filter=orders
+    $ php bin/console messenger:failed:retry --receiver-filter=orders
+
+The same filter works with ``messenger:failed:remove``. While ``--transport``
+selects the failure transport, ``--receiver-filter`` matches the exact receiver
+name recorded in the last ``SentToFailureTransportStamp``. Messages without
+this stamp are skipped.
+
+.. versionadded:: 8.3
+
+    The ``--receiver-filter`` option was introduced in Symfony 8.3.
+
 By default, ``messenger:failed:retry`` handles the messages in its own process.
 Add the ``--redispatch`` option to dispatch them through the bus again instead:
 they are routed to their configured transport and handled by the workers
@@ -2266,9 +2284,10 @@ expects (e.g. to generate the URL of the ``retry()`` action above), call the
 static ``FailedMessageRepository::getMessageId()`` method with the envelope.
 Use ``remove()`` to delete a message without retrying it.
 
-``FailedMessageFilter`` works like the ``--class-filter``, ``--failed-after``
-and ``--failed-before`` command options: it matches the exact message class and
-a time window whose bounds are inclusive. Messages that were never redelivered
+``FailedMessageFilter`` works like the ``--class-filter``, ``--receiver-filter``,
+``--failed-after`` and ``--failed-before`` command options. It matches the exact
+message class, the original receiver name (the ``$receiver`` argument) and a
+time window whose bounds are inclusive. Messages that were never redelivered
 don't match any time window.
 
 The ``FailedMessageRepository`` service only exists when your application
