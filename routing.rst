@@ -3105,6 +3105,31 @@ validate the URI signatures of all its actions::
         // ...
     }
 
+Use the ``version`` argument of ``#[IsSignatureValid]`` to check the version
+you passed to ``UriSigner::sign()``. For example, if you used the user's email
+address as the version, compare it with their current address::
+
+    // src/Controller/RegistrationController.php
+    // ...
+    use App\Entity\User;
+    use Symfony\Component\ExpressionLanguage\Expression;
+    use Symfony\Component\HttpKernel\Attribute\IsSignatureValid;
+
+    #[IsSignatureValid([], new Expression('args["user"].getEmail()'))]
+    public function verifyEmail(User $user): Response
+    {
+        // ...
+    }
+
+If the email address has changed since you signed the link, the signature
+is invalid. You can pass a string, an expression or a closure as the version.
+Expressions and closures must return a string.
+
+.. versionadded:: 8.3
+
+    The ``version`` argument of ``#[IsSignatureValid]`` was introduced in
+    Symfony 8.3.
+
 To handle invalid signatures in the controller instead (e.g. to send a new link
 when the previous one expired), add a nullable argument typed with
 ``SignedUriException``. To handle only some failures, type the argument with
