@@ -60,7 +60,7 @@ Events
       });
 
 * ``ChangeEvent``: Fired on every text modification (typing,
-  deleting, pasting, accepting a suggestion)::
+  deleting, pasting, accepting a suggestion, undoing, redoing)::
 
       use Symfony\Component\Tui\Event\ChangeEvent;
 
@@ -147,8 +147,17 @@ Delete, Ctrl+D, Shift+Delete  Delete character forward
 Ctrl+W, Alt+Backspace         Delete word backward
 Ctrl+U                        Delete to line start
 Ctrl+K                        Delete to line end
+Ctrl+- (minus)                Undo
+Ctrl+Shift+Z                  Redo
 Tab                           Accept the suggestion
 ============================  ==================================
+
+Each typed character, deletion, paste or accepted suggestion can be undone
+separately. Calling ``setValue()`` clears the undo history.
+
+.. versionadded:: 8.3
+
+    The undo and redo keybindings were introduced in Symfony 8.3.
 
 Custom Keybindings
 ------------------
