@@ -168,6 +168,13 @@ calls the "voter" system. Right now, no voters will vote on whether or not
 the user can "view" or "edit" a ``Post``. But you can create your *own* voter that
 decides this using whatever logic you want.
 
+If you define permissions as a string-backed enum, enable
+:ref:`normalize_backed_enum_attributes <reference-security-normalize-backed-enum-attributes>`
+to use enum cases directly in access checks. For example, if
+``PostPermission::Edit`` has the value ``'edit'``, both
+``#[IsGranted(PostPermission::Edit, 'post')]`` and
+``$this->isGranted(PostPermission::Edit, $post)`` pass ``'edit'`` to the voter.
+
 .. _creating-the-custom-voter:
 
 Creating the Custom Voter

@@ -71,6 +71,26 @@ option can be one of the following:
   accounts) but only for users who provided the correct password;
 * ``'all'``: shows all security-related exceptions.
 
+.. _reference-security-normalize-backed-enum-attributes:
+
+normalize_backed_enum_attributes
+--------------------------------
+
+**type**: ``boolean`` **default**: ``false``
+
+By default, ``isGranted()`` passes enum cases unchanged to
+:doc:`voters </security/voters>`. Set this option to ``true`` to pass the value
+of string-backed enum cases and allow those cases in ``#[IsGranted]``.
+
+Integer-backed enum cases still reach voters unchanged and cannot be used in
+``#[IsGranted]``. This option is incompatible with a custom
+``access_decision_manager.service``.
+
+.. versionadded:: 8.3
+
+    The ``normalize_backed_enum_attributes`` option was introduced in
+    Symfony 8.3.
+
 session_fixation_strategy
 -------------------------
 
