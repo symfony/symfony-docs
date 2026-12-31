@@ -1421,6 +1421,12 @@ spot delays:
 * ``Delayed`` (``delayed`` in JSON) counts messages scheduled for later.
   Both transports exclude these messages from ``Count``.
 
+The Doctrine transport also reports ``In flight`` (``in_flight`` in JSON). This
+counts messages that workers have fetched but haven't yet acknowledged, rejected
+or released. Messages stop counting as in flight once they become eligible for
+redelivery. A queue can have a ``Count`` of zero while workers are still
+processing messages.
+
 Amazon SQS reports approximate counts for visible and delayed messages. It
 doesn't report the age of the oldest ready message.
 
@@ -1437,7 +1443,8 @@ fields that the transport doesn't support.
 
 .. versionadded:: 8.3
 
-    The ``Oldest ready`` and ``Delayed`` columns were introduced in Symfony 8.3.
+    Symfony 8.3 introduced the ``Oldest ready``, ``Delayed`` and ``In flight``
+    columns.
 
 Inspecting Pending Messages
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
