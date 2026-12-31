@@ -3279,6 +3279,17 @@ The transport has a number of options:
 The Beanstalkd transport supports the ``--keepalive`` option by using Beanstalkd's
 ``touch`` command to periodically reset the job's ``ttr``.
 
+A tube without ready jobs isn't always empty: some jobs may still be waiting for
+their delay to expire. The
+:ref:`messenger:stats command <messenger-message-count>` displays the number of
+ready jobs in the ``Count`` column and the number of delayed jobs in the
+``Delayed`` column (``count`` and ``delayed`` in the JSON output).
+
+.. versionadded:: 8.3
+
+    The number of delayed Beanstalkd jobs in ``messenger:stats`` was introduced
+    in Symfony 8.3.
+
 The Beanstalkd transport lets you set the priority of the messages being dispatched.
 Use the :class:`Symfony\\Component\\Messenger\\Bridge\\Beanstalkd\\Transport\\BeanstalkdPriorityStamp`
 and pass a number to specify the priority (default = ``1024``; lower numbers mean higher priority)::
