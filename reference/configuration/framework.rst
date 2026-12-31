@@ -3895,6 +3895,19 @@ This option also accepts a map of PHP errors to log levels:
             ],
         ]);
 
+With :ref:`debug mode <debug-mode>` disabled, Symfony logs each deprecation
+only once. It compares user-generated deprecations (``E_USER_DEPRECATED``) by
+message. For PHP deprecations (``E_DEPRECATED``), it also compares the file and
+line number, so you can find each call site.
+
+The error handler remembers up to 100 distinct deprecations. The next distinct
+deprecation starts a new list, so earlier messages can appear again. In debug
+mode, Symfony logs every occurrence.
+
+.. versionadded:: 8.3
+
+    Symfony 8.3 started logging each deprecation only once outside debug mode.
+
 throw
 .....
 
