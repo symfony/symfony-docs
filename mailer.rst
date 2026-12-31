@@ -103,6 +103,7 @@ Service               Install with                                        Webhoo
 `MailPace`_           ``composer require symfony/mail-pace-mailer``
 `MailerSend`_         ``composer require symfony/mailer-send-mailer``     yes
 `Mailtrap`_           ``composer require symfony/mailtrap-mailer``        yes
+`Mailway`_            ``composer require symfony/mailway-mailer``         yes
 `Mandrill`_           ``composer require symfony/mailchimp-mailer``       yes
 `Microsoft Graph`_    ``composer require symfony/microsoft-graph-mailer``
 `Postal`_             ``composer require symfony/postal-mailer``
@@ -125,7 +126,7 @@ Service               Install with                                        Webhoo
 
 .. versionadded:: 8.3
 
-    The ``SendPulse`` integration was introduced in Symfony 8.3.
+    The ``Mailway`` and ``SendPulse`` integrations were introduced in Symfony 8.3.
 
 .. note::
 
@@ -236,6 +237,10 @@ third-party provider:
 |                        | - HTTP n/a                                                                                |
 |                        | - API (Live) ``mailtrap+api://API_TOKEN@default``                                         |
 |                        | - API (Sandbox) ``mailtrap+sandbox://API_TOKEN@default/?inboxId=INBOX_ID``                |
++------------------------+-------------------------------------------------------------------------------------------+
+| `Mailway`_             | - SMTP ``mailway+smtp://USERNAME:PASSWORD@default``                                       |
+|                        | - HTTP ``mailway+https://API_KEY@default``                                                |
+|                        | - API n/a                                                                                 |
 +------------------------+-------------------------------------------------------------------------------------------+
 | `Microsoft Graph`_     | - SMTP n/a                                                                                |
 |                        | - HTTP n/a                                                                                |
@@ -387,6 +392,12 @@ third-party provider:
     ``default`` host uses the US data center (``cpaas.zoho.com`` for the API and
     ``smtp.zeptomail.com`` for SMTP). For other data centers, set the host
     explicitly, such as ``zohocpaas+api://API_KEY@cpaas.zoho.eu``.
+
+.. note::
+
+    ``mailway`` is an alias for ``mailway+https``. To use the sandbox, use a test
+    API key over HTTPS or add ``?sandbox=true`` to the SMTP DSN. Add
+    ``?region=eu`` to use Mailway's EU hosts.
 
 .. tip::
 
@@ -2559,6 +2570,7 @@ The following transports currently support tags and metadata:
 * Brevo
 * Mailgun
 * Mailtrap
+* Mailway
 * Mandrill
 * Postmark
 * Sendgrid
@@ -2686,6 +2698,7 @@ Mailchimp      yes  yes
 MailerSend     yes  no
 Mailgun        yes  yes
 Mailjet        yes  yes
+Mailway        yes  yes
 Postmark       yes  yes
 Sendgrid       yes  yes
 Zoho CPaaS     yes  yes
@@ -2697,7 +2710,9 @@ Some providers behave differently:
   to ``false`` disables both;
 * **Brevo** doesn't disable tracking, it anonymizes the tracked events instead;
 * **Mailchimp** (Mandrill) over SMTP only accepts a list of tracking features
-  to enable, so a ``null`` flag is disabled when the other one is set explicitly.
+  to enable, so a ``null`` flag is disabled when the other one is set explicitly;
+* **Mailway** applies the header over HTTP and SMTP when the connected provider
+  that sends the email can control tracking for a single email.
 
 Resend and Mailtrap configure tracking per domain, Amazon SES via configuration
 sets (the ``X-SES-CONFIGURATION-SET`` header) and MailPace doesn't track emails,
@@ -3151,6 +3166,7 @@ sent by the previous requests of the test.
 .. _`Postal`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Mailer/Bridge/Postal/README.md
 .. _`Postmark`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Mailer/Bridge/Postmark/README.md
 .. _`Mailtrap`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Mailer/Bridge/Mailtrap/README.md
+.. _`Mailway`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Mailer/Bridge/Mailway/README.md
 .. _`PufferPost`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Mailer/Bridge/PufferPost/README.md
 .. _`Resend`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Mailer/Bridge/Resend/README.md
 .. _`RFC 3986`: https://www.ietf.org/rfc/rfc3986.txt
