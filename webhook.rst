@@ -797,6 +797,19 @@ The message is processed by
 #. Signs the request using the subscriber's secret
 #. Sends the HTTP request using the Symfony HttpClient component
 
+To check which subscribers your application tried to notify, open the
+**Outbound Webhooks** panel in the :doc:`Symfony profiler </profiler>`.
+It shows the event name, event ID and subscriber host for each delivery
+attempt, even if the subscriber rejected the request.
+
+If you route ``SendWebhookMessage`` to an asynchronous transport, the worker
+sends the webhook. The attempt won't appear in the profile of the request
+that dispatched the message.
+
+.. versionadded:: 8.3
+
+    The **Outbound Webhooks** panel was introduced in Symfony 8.3.
+
 Resulting HTTP Request
 ~~~~~~~~~~~~~~~~~~~~~~
 
