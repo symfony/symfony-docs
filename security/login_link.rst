@@ -250,6 +250,36 @@ This will send an email like this to the user:
 .. image:: /_images/security/login_link_email.png
    :alt: A default Symfony e-mail containing the text "Click on the button below to confirm you want to sign in" and the button with the login link.
 
+To send login links in the recipient's language, inject
+:class:`Symfony\\Contracts\\Translation\\TranslatorInterface` into the
+controller action. Pass the :doc:`translator </translation>` and the recipient's
+locale to ``LoginLinkNotification``::
+
+    // src/Controller/SecurityController.php
+    // ...
+    $locale = 'fr';
+    $subject = $translator->trans('Your login link', [], 'messages', $locale);
+
+    $notification = new LoginLinkNotification(
+        $loginLinkDetails,
+        $subject,
+        ['email'],
+        $translator,
+        $locale
+    );
+
+Symfony uses the ``security`` translation domain for the default email and SMS
+text and the sign-in button. Translate the email subject and any custom email
+content yourself.
+
+The locale also applies to the email template. If you omit the locale, the
+translator uses its current locale.
+
+.. versionadded:: 8.3
+
+    The ``$translator`` and ``$locale`` arguments of ``LoginLinkNotification``
+    were introduced in Symfony 8.3.
+
 .. tip::
 
     You can customize this e-mail template by extending the
