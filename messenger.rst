@@ -1040,8 +1040,9 @@ again, so it also handles the messages dispatched by those handlers.
 
 The worker doesn't wait for delayed messages, including the failed messages
 waiting for their retry delay, nor for the transports that are
-:ref:`cooling down after failures <messenger-cooldown>`. Their messages stay in
-the transport until another worker handles them.
+:ref:`cooling down after failures <messenger-cooldown>` or
+:ref:`paused <messenger-pause-transports>`. Their messages stay in the transport
+until another worker handles them.
 
 .. warning::
 
@@ -1106,6 +1107,45 @@ load only once when they start), call the invokable
     long enough for the longest-running handler to complete before the pod is
     replaced. ``SIGKILL`` does not give workers a chance to finish the current
     message, which can leave a handler mid-execution.
+
+.. _messenger-pause-transports:
+
+**Pause Some Transports**
+
+If a worker consumes several transports, you can make it skip some of them
+without stopping it. For example, to keep handling payments while the mail
+provider is down:
+
+.. code-block:: terminal
+
+    # workers keep consuming their other transports
+    $ php bin/console messenger:pause emails
+
+    # workers consume the transport again
+    $ php bin/console messenger:resume emails
+
+Workers still handle the messages they already fetched. New messages wait in the
+paused transport until you resume it, even if you restart the workers. Run the
+:ref:`messenger:stats <messenger-message-count>` command to see which transports
+are paused.
+
+Like ``messenger:stop-workers``, these commands use the app cache, so workers on
+multiple hosts need a shared adapter. Clearing the app cache resumes all paused
+transports. With the default cache directory, the ``cache:clear`` command does
+this too.
+
+If you deploy each release to a new directory, set the
+:ref:`cache.prefix_seed <reference-cache-prefix-seed>` option. Otherwise, the
+workers of the new release don't see the pause and consume the transport again.
+
+To pause and resume transports from your own code, use the ``pause()`` and
+``resume()`` methods of the :class:`Symfony\\Component\\Messenger\\TransportPauser`
+service.
+
+.. versionadded:: 8.3
+
+    The ``messenger:pause`` and ``messenger:resume`` commands and the
+    ``TransportPauser`` class were introduced in Symfony 8.3.
 
 **Use the Same Cache Between Deploys**
 
