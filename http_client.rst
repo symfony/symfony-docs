@@ -953,6 +953,30 @@ Any exceptions thrown from the callback will be wrapped in an instance of
 :class:`Symfony\\Contracts\\HttpClient\\Exception\\TransportExceptionInterface`
 and will abort the request.
 
+.. _http-client-max-response-size:
+
+Limiting the Response Size
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+If you expect a small response, use ``max_response_size`` to stop reading it
+when the body exceeds a given number of bytes. For example, to accept up to
+1 MiB::
+
+    $response = $client->request('GET', 'https://api.example.com/products', [
+        'max_response_size' => 1024 * 1024,
+    ]);
+
+    $content = $response->getContent();
+
+The client counts bytes after decompression, even when you stream the response.
+If the body exceeds the limit, reading it throws an exception implementing
+:class:`Symfony\\Contracts\\HttpClient\\Exception\\TransportExceptionInterface`.
+When streaming, you may already have received earlier chunks.
+
+.. versionadded:: 8.3
+
+    The ``max_response_size`` option was introduced in Symfony 8.3.
+
 HTTPS Certificates
 ~~~~~~~~~~~~~~~~~~
 

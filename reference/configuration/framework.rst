@@ -2188,6 +2188,19 @@ max_redirects
 The maximum number of redirects to follow. Use ``0`` to not follow any
 redirection.
 
+max_response_size
+.................
+
+**type**: ``integer`` **default**: ``null``
+
+The :ref:`maximum response body size <http-client-max-response-size>` in bytes
+after decompression. By default, the size is unlimited. Set it to ``0`` to
+allow only empty bodies.
+
+.. versionadded:: 8.3
+
+    The ``max_response_size`` option was introduced in Symfony 8.3.
+
 no_proxy
 ........
 
