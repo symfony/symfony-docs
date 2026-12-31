@@ -213,6 +213,9 @@ Service
 `Vonage`_           **Install**: ``composer require symfony/vonage-notifier`` \
                     **DSN**: ``vonage://KEY:SECRET@default?from=FROM`` \
                     **Webhook support**: Yes
+`WAYVZ`_            **Install**: ``composer require symfony/wayvz-notifier`` \
+                    **DSN**: ``wayvz://API_KEY@default?from=FROM`` \
+                    **Webhook support**: No
 `Yunpian`_          **Install**: ``composer require symfony/yunpian-notifier`` \
                     **DSN**: ``yunpian://APIKEY@default`` \
                     **Webhook support**: No
@@ -228,7 +231,7 @@ Service
 
 .. versionadded:: 8.3
 
-    The ``Faraz SMS`` integration was introduced in Symfony 8.3.
+    The ``Faraz SMS`` and ``WAYVZ`` integrations were introduced in Symfony 8.3.
 
 .. tip::
 
@@ -1431,6 +1434,7 @@ is dispatched. Listeners receive a
 .. _`Twitter`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/Twitter/README.md
 .. _`Unifonic`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/Unifonic/README.md
 .. _`Vonage`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/Vonage/README.md
+.. _`WAYVZ`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/Wayvz/README.md
 .. _`WhatsApp`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/WhatsApp/README.md
 .. _`Yunpian`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/Yunpian/README.md
 .. _`Zendesk`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Notifier/Bridge/Zendesk/README.md
