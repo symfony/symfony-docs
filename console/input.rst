@@ -1672,6 +1672,23 @@ parameter to the completion callable and call one of its methods::
 
 If you call both methods, ``suggestPaths()`` takes precedence.
 
+When a command only works with some types of files, pass their extensions
+(without the leading dot) to ``suggestPaths()``. The shell then suggests only
+the files with those extensions and all the directories::
+
+    // suggests "users.csv", "users.json" and "imports/", but not "notes.txt"
+    // (extensions can have several parts, e.g. "html.twig")
+    $suggestions->suggestPaths('csv', 'json');
+
+This only filters the suggestions (and Zsh suggests all the files when no file
+or directory matches). Users can still type any other path, so validate it in
+your command.
+
+.. versionadded:: 8.3
+
+    The file extension arguments of ``suggestPaths()`` were introduced in
+    Symfony 8.3.
+
 Arguments and options defined with the ``#[Argument]`` and ``#[Option]``
 attributes complete paths automatically when their type is
 :ref:`InputFile <console-input-file>` (or an array of ``InputFile``) and
@@ -1679,8 +1696,9 @@ they don't define ``suggestedValues``.
 
 .. note::
 
-    Completion scripts installed before upgrading don't complete paths. Run
-    the ``completion`` command and install its output again to enable it.
+    Completion scripts installed before upgrading don't complete paths or
+    don't filter them by extension. Run the ``completion`` command and install
+    its output again to enable these features.
 
 Testing the Completion Script
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
