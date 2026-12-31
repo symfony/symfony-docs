@@ -1858,15 +1858,99 @@ defined with PHP attributes; instead, add a getter that returns the value (e.g.
 ``getCompanyName()``) and :ref:`rename it <serializer-name-conversion>` with
 ``#[SerializedName]``.
 
+Deserializing Properties of Related Objects
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. versionadded:: 8.3
+
+    Resolving the type of mapped property paths when deserializing was
+    introduced in Symfony 8.3.
+
+When deserializing a mapped property path, the serializer follows the declared
+types along the path to resolve the type of the last property or element. The
+value is then denormalized into that type instead of being written as is.
+
+For example, if ``Company`` also has a ``$foundedAt`` property of type
+:phpclass:`DateTimeImmutable` mapped to ``company?.foundedAt``:
+
+.. configuration-block::
+
+    .. code-block:: yaml
+
+        # config/serializer/person.yaml
+        App\Model\Person:
+            attributes:
+                company?.foundedAt:
+                    serialized_name: company_founded_at
+                    groups: ['public-view']
+
+    .. code-block:: xml
+
+        <!-- config/serializer/person.xml -->
+        <?xml version="1.0" encoding="UTF-8" ?>
+        <serializer xmlns="http://symfony.com/schema/dic/serializer-mapping"
+            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xsi:schemaLocation="http://symfony.com/schema/dic/serializer-mapping
+                https://symfony.com/schema/dic/serializer-mapping/serializer-mapping-1.0.xsd"
+        >
+            <class name="App\Model\Person">
+                <attribute name="company?.foundedAt" serialized-name="company_founded_at">
+                    <group>public-view</group>
+                </attribute>
+            </class>
+        </serializer>
+
+Deserializing into an existing ``Person`` whose ``Company`` is already set turns
+the date string into a :phpclass:`DateTimeImmutable` object::
+
+    use App\Model\Company;
+    use App\Model\Person;
+    use Symfony\Component\Serializer\Normalizer\AbstractNormalizer;
+
+    $person = new Person();
+    $person->setCompany(new Company());
+
+    $json = '{"company_founded_at":"2001-02-03"}';
+    $serializer->deserialize($json, Person::class, 'json', [
+        AbstractNormalizer::OBJECT_TO_POPULATE => $person,
+        AbstractNormalizer::GROUPS => ['public-view'],
+    ]);
+    // $person->getCompany()->getFoundedAt() is now a DateTimeImmutable instance
+
+The serializer resolves types across nested object properties (including
+interfaces), nullable types and indexed collection elements (e.g.
+``companies[primary].foundedAt``). When ``phpstan/phpdoc-parser`` is installed,
+it also follows array shapes, object shapes and
+:ref:`generic types <serializer-generic-types>`. If any segment of the path
+uses the null-safe operator (``?``), the resolved type is treated as nullable.
+
+Type enforcement and context options apply as for regular attributes:
+
+* Values that don't match the resolved type throw a
+  :class:`Symfony\\Component\\Serializer\\Exception\\NotNormalizableValueException`,
+  unless ``AbstractObjectNormalizer::DISABLE_TYPE_ENFORCEMENT`` is set to
+  ``true`` (see :ref:`serializer-recursive-denormalization-type-safety`).
+* Context options (such as ``callbacks``, ``deep_object_to_populate``,
+  ``groups``, ``attributes``, ``skip_invalid_attributes`` and
+  ``collect_denormalization_errors``) and per-attribute
+  ``denormalization_context`` settings work on the mapped path. Callbacks
+  registered for the path receive the denormalized value.
+
+When the type can't be resolved statically along the path (for example with
+union types, untyped objects such as ``stdClass`` or a property not declared on
+the base class of a
+:ref:`discriminator map <serializer_interfaces-and-abstract-classes>`), the
+serializer falls back to writing the value as is.
+
 .. warning::
 
     When deserializing, the related object must already exist (e.g. when
     :ref:`deserializing into an existing object
-    <serializer-populate-existing-object>`) because the serializer doesn't
-    create it. Otherwise, ``company?.name`` is
-    ignored and ``company.name`` (without ``?``) throws an exception. The value
-    is also written as is, without denormalizing it (e.g. a date string isn't
-    turned into a ``DateTimeImmutable`` object).
+    <serializer-populate-existing-object>` or initialized by a default property
+    value) because the serializer doesn't create it. Otherwise,
+    ``company?.foundedAt`` is ignored and ``company.foundedAt`` (without ``?``)
+    throws an exception. To create missing related objects during
+    deserialization, use a getter and setter pair instead.
 
 .. _serializer-built-in-normalizers:
 
