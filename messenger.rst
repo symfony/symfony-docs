@@ -6021,6 +6021,21 @@ the handler right after the dispatch::
     Processing a full batch in a separate dispatch and the ``deferFlush()``
     method were introduced in Symfony 8.2.
 
+Call ``$ack->ack($result)`` for each message your batch handler processes
+successfully. The worker groups acknowledgements for the same receiver when
+the transport supports it. For example, the Doctrine transport can delete
+several messages in a single SQL statement.
+
+To support this in a custom transport, implement
+:class:`Symfony\\Component\\Messenger\\Transport\\Receiver\\BatchAcknowledgingReceiverInterface`.
+Its ``ackBatch()`` method can receive envelopes from several calls to ``get()``.
+If the transport can only acknowledge part of the batch, it must redeliver the
+remaining messages. The worker won't call ``ack()`` again for them.
+
+.. versionadded:: 8.3
+
+    The ``BatchAcknowledgingReceiverInterface`` was introduced in Symfony 8.3.
+
 Extending Messenger
 -------------------
 
