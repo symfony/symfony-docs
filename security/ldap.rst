@@ -251,6 +251,20 @@ Use the ``filter`` option to only retrieve some specific attributes::
 
     $query = $ldap->query('dc=symfony,dc=com', '...', ['filter' => ['cn', 'mail']]);
 
+If a server size, time or administrative limit cuts the search short,
+``$query->execute()`` throws an
+:class:`Symfony\\Component\\Ldap\\Exception\\LdapException`. This also applies
+when the server reaches a limit on a later page of results.
+
+Use ``maxItems`` to limit the number of entries you request. For example, with
+``['maxItems' => 2]``, the query succeeds if the server reports a size limit
+after returning both entries. To retrieve all matches in batches, set
+``pageSize`` if your server supports pagination.
+
+.. versionadded:: 8.3
+
+    Symfony 8.3 introduced the exception for incomplete LDAP search results.
+
 Creating and Updating Entries
 -----------------------------
 
