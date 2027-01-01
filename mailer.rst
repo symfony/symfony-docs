@@ -95,6 +95,7 @@ Service               Install with                                        Webhoo
 `Azure`_              ``composer require symfony/azure-mailer``
 `Brevo`_              ``composer require symfony/brevo-mailer``           yes
 `Cloudflare`_         ``composer require symfony/cloudflare-mailer``
+`Galantis`_           ``composer require symfony/galantis-mailer``
 `Infobip`_            ``composer require symfony/infobip-mailer``
 `Mailgun`_            ``composer require symfony/mailgun-mailer``         yes
 `Mailjet`_            ``composer require symfony/mailjet-mailer``         yes
@@ -125,7 +126,7 @@ Service               Install with                                        Webhoo
 
 .. versionadded:: 8.3
 
-    The ``SendPulse`` integration was introduced in Symfony 8.3.
+    The ``Galantis`` and ``SendPulse`` integrations were introduced in Symfony 8.3.
 
 .. note::
 
@@ -195,6 +196,10 @@ third-party provider:
 | `Cloudflare`_          | - SMTP ``cloudflare+smtp://api_token:API_TOKEN@default``                                  |
 |                        | - HTTP n/a                                                                                |
 |                        | - API ``cloudflare+api://ACCOUNT_ID:API_TOKEN@default``                                   |
++------------------------+-------------------------------------------------------------------------------------------+
+| `Galantis`_            | - SMTP n/a                                                                                |
+|                        | - HTTP n/a                                                                                |
+|                        | - API ``galantis+api://KEY@default?category=transactional``                               |
 +------------------------+-------------------------------------------------------------------------------------------+
 | `Google Gmail`_        | - SMTP ``gmail+smtp://USERNAME:APP-PASSWORD@default``                                     |
 |                        | - HTTP n/a                                                                                |
@@ -2557,6 +2562,7 @@ If your transport does not support tags and metadata, they will be added as cust
 The following transports currently support tags and metadata:
 
 * Brevo
+* Galantis
 * Mailgun
 * Mailtrap
 * Mandrill
@@ -3127,6 +3133,7 @@ sent by the previous requests of the test.
 .. _`default_socket_timeout`: https://www.php.net/manual/en/filesystem.configuration.php#ini.default-socket-timeout
 .. _`DKIM`: https://en.wikipedia.org/wiki/DomainKeys_Identified_Mail
 .. _`download the foundation-emails.css file`: https://github.com/foundation/foundation-emails/blob/develop/dist/foundation-emails.css
+.. _`Galantis`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Mailer/Bridge/Galantis/README.md
 .. _`Google Gmail`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Mailer/Bridge/Google/README.md
 .. _`high availability`: https://en.wikipedia.org/wiki/High_availability
 .. _`Infobip`: https://github.com/symfony/symfony/blob/{version}/src/Symfony/Component/Mailer/Bridge/Infobip/README.md
