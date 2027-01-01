@@ -1277,7 +1277,7 @@ Consider the following example::
 
 The ``FooTest::test`` method executes every single line of code of both ``Foo``
 and ``Bar`` classes, but ``Bar`` is not truly tested. The ``CoverageListener``
-aims to fix this behavior by adding the appropriate `@covers`_ annotation on
+aims to fix this behavior by adding the appropriate ``@covers`` annotation on
 each test class.
 
 If a test class already defines the ``@covers`` annotation, this listener does
@@ -1343,5 +1343,4 @@ not find the SUT:
 .. _`failOnDeprecation`: https://docs.phpunit.de/en/13.1/configuration.html#the-failondeprecation-attribute
 .. _`@-silencing operator`: https://www.php.net/manual/en/language.operators.errorcontrol.php
 .. _`Travis CI`: https://travis-ci.org/
-.. _`@covers`: https://docs.phpunit.de/en/13.1/annotations.html#covers
 .. _`PHP namespace resolutions rules`: https://www.php.net/manual/en/language.namespaces.rules.php
