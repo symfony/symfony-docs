@@ -47,6 +47,40 @@ parameter (default ``5``)::
 A scroll indicator (e.g. ``(3/12)``) appears when the list is longer
 than the visible window.
 
+Grouping Items
+--------------
+
+.. versionadded:: 8.3
+
+    The ``group`` key was introduced in Symfony 8.3.
+
+Long lists, such as command palettes, are easier to scan under headings. Add
+a ``group`` key to the items to display the name of their group above them::
+
+    $list = new SelectListWidget([
+        ['value' => 'php', 'label' => 'PHP', 'group' => 'Languages'],
+        ['value' => 'go', 'label' => 'Go', 'group' => 'Languages'],
+        ['value' => 'vim', 'label' => 'Vim', 'group' => 'Editors'],
+    ]);
+
+This displays the following list:
+
+.. code-block:: text
+
+    Languages
+    → PHP
+      Go
+    Editors
+      Vim
+
+Only consecutive items share a heading, so sort the items by group before
+passing them to the widget. An empty row separates a group from the items
+without a group that follow it.
+
+Headings are not items: the user can't select them and they don't count in
+``maxVisible``. They are gray by default; use the ``::group`` sub-element in
+a :doc:`stylesheet </tui/style/stylesheets>` to change their style.
+
 Filtering
 ---------
 
@@ -66,6 +100,20 @@ Replace the full item list at runtime with ``setItems()``::
     $list->setItems($newItems);
 
 This resets the selection index and any active filter.
+
+Call ``getItems()`` to get all the items, including the ones hidden by the
+filter, and ``getSelectedIndex()`` to get the position of the highlighted
+item::
+
+    $items = $list->getItems();
+
+    // the position among the items that match the filter, not in $items
+    $index = $list->getSelectedIndex();
+
+.. versionadded:: 8.3
+
+    The ``getItems()`` and ``getSelectedIndex()`` methods were introduced in
+    Symfony 8.3.
 
 .. _tui-select-list-multiselect:
 
