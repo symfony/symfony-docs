@@ -48,6 +48,49 @@ To make the editor fill all remaining vertical space, call::
 
     Scrolling by rows instead of whole lines was introduced in Symfony 8.3.
 
+Placeholder
+-----------
+
+.. versionadded:: 8.3
+
+    The ``setPlaceholder()`` method was introduced in Symfony 8.3.
+
+A placeholder is a hint displayed on the first row while the editor is empty::
+
+    $editor->setPlaceholder('Describe your change...');
+
+It is styled by the ``placeholder`` sub-element, gray by default.
+
+Read-only Editors
+-----------------
+
+.. versionadded:: 8.3
+
+    The ``setReadOnly()`` method was introduced in Symfony 8.3.
+
+A read-only editor displays a text the user can't change. It can still get the
+focus, scroll, move its cursor and dispatch the submit and cancel events, but
+it ignores typing, pasting, undo and redo::
+
+    $editor->setText($licenseText);
+    $editor->setReadOnly();
+
+Limiting the Length
+-------------------
+
+.. versionadded:: 8.3
+
+    The ``setMaxLength()`` method was introduced in Symfony 8.3.
+
+``setMaxLength()`` limits the number of characters the user can type or paste.
+A pasted text that is too long is cut::
+
+    $editor->setMaxLength(500);
+
+The length is counted in characters as the user sees them (grapheme clusters)
+and a line break counts as one. Texts passed to ``setText()`` are not limited.
+Pass ``null`` to remove the limit.
+
 Events
 ------
 
