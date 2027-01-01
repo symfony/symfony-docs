@@ -36,6 +36,24 @@ pass ``truncate: true`` to the constructor::
 
     $text = new TextWidget('A very long line...', truncate: true);
 
+Call ``setTruncate()`` to switch between truncating and wrapping later, for
+example when the layout changes. Use ``setEllipsis()`` to replace the default
+``...`` ellipsis::
+
+    $pathWidget = new TextWidget('/var/www/app/config/services.yaml');
+    $pathWidget->setTruncate(true);
+
+    // in a 20-column widget, this displays "/var/www/app/config…"
+    $pathWidget->setEllipsis('…');
+
+    // pass an empty string to cut the lines without any ellipsis
+    $pathWidget->setEllipsis('');
+
+.. versionadded:: 8.3
+
+    The ``setTruncate()`` and ``setEllipsis()`` methods were introduced in
+    Symfony 8.3.
+
 FIGlet Fonts
 ------------
 
