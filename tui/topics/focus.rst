@@ -87,6 +87,31 @@ changing the cursor shape::
         new Style(cursorShape: CursorShape::Bar),
     );
 
+The ``Block``, ``Underline`` and ``Bar`` shapes blink, which can distract some
+users or cause accessibility problems. Use ``SteadyBlock``,
+``SteadyUnderline`` or ``SteadyBar`` to display a cursor that doesn't blink.
+
+.. versionadded:: 8.3
+
+    The ``SteadyBlock``, ``SteadyUnderline`` and ``SteadyBar`` cursor shapes
+    were introduced in Symfony 8.3.
+
+You can also change the color of the cursor in ``InputWidget`` and
+``EditorWidget``. Set it in the same rule as the shape, because adding another
+rule for the same selector replaces the previous one::
+
+    $stylesheet->addRule(
+        '.editor::cursor',
+        new Style(color: 'cyan', cursorShape: CursorShape::SteadyBar),
+    );
+
+The Tui restores the original cursor color when it stops. Terminals that don't
+support changing the cursor color ignore this style.
+
+.. versionadded:: 8.3
+
+    Support for the color of the cursor was introduced in Symfony 8.3.
+
 **Combine FQCN and state selectors** when you want to target all
 instances of a widget type::
 
