@@ -1063,6 +1063,8 @@ leaving other pools with the default marshaller:
             ],
         ]);
 
+.. _cache-computing-values-asynchronously:
+
 Computing Cache Values Asynchronously
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -1139,7 +1141,10 @@ a message bus to compute values in a worker:
 
             messenger:
                 transports:
-                    async_bus: '%env(MESSENGER_TRANSPORT_DSN)%'
+                    async_bus:
+                        dsn: '%env(MESSENGER_TRANSPORT_DSN)%'
+                        # required to handle EarlyExpirationMessage
+                        sign: true
                 routing:
                     'Symfony\Component\Cache\Messenger\EarlyExpirationMessage': async_bus
 
@@ -1161,7 +1166,11 @@ a message bus to compute values in a worker:
                 ],
                 'messenger' => [
                     'transports' => [
-                        'async_bus' => env('MESSENGER_TRANSPORT_DSN'),
+                        'async_bus' => [
+                            'dsn' => env('MESSENGER_TRANSPORT_DSN'),
+                            // required to handle EarlyExpirationMessage
+                            'sign' => true,
+                        ],
                     ],
                     'routing' => [
                         EarlyExpirationMessage::class => 'async_bus',
@@ -1169,6 +1178,21 @@ a message bus to compute values in a worker:
                 ],
             ],
         ]);
+
+The message contains the callback that the worker calls, so its handler
+:ref:`requires a signature <messenger-message-signing>`. That's why the
+transport must :ref:`sign all its messages <messenger-transport-signing>`.
+
+.. warning::
+
+    If the transport already exists, enable its ``sign`` option only when its
+    queue is empty, because Symfony refuses the unsigned messages that are still
+    pending. Otherwise, route ``EarlyExpirationMessage`` to a new transport.
+
+.. versionadded:: 8.3
+
+    Requiring signed messages to compute cache values was introduced in
+    Symfony 8.3.
 
 You can now start the consumer:
 
