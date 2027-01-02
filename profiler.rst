@@ -28,6 +28,22 @@ Symfony Profiler, which will look like this:
     :alt: The Symfony Web profiler page.
     :class: with-browser
 
+The profiler opens in an overlay on top of the current page, so you don't lose
+the state of the page or its list of AJAX requests. Press ``Esc`` or click
+the "Close" button to go back to the page. To open the profiler in a separate
+tab, press ``Ctrl`` (or ``Cmd`` on macOS) while clicking on the toolbar
+or use the "Open in a new tab" link of the overlay.
+
+.. versionadded:: 8.3
+
+    Opening the profiler in an overlay was introduced in Symfony 8.3.
+
+.. note::
+
+    The overlay uses an ``<iframe>``. If your application blocks it (e.g. with
+    the ``Content-Security-Policy`` or ``X-Frame-Options`` headers), the profiler
+    replaces the current page instead.
+
 .. note::
 
     The debug toolbar is only injected into HTML responses. For other kinds of
