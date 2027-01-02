@@ -679,7 +679,7 @@ The ``getName()`` method of the ``EnterEvent``, ``EnteredEvent`` and
 In Twig templates, pass enum cases to the ``workflow_has_marked_place()`` and
 ``workflow_metadata()`` functions:
 
-.. code-block:: html+twig
+.. code-block:: twig
 
     {% set published = enum('App\\Enumeration\\BlogPostStatus').Published %}
     {% if workflow_has_marked_place(post, published) %}
