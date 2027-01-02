@@ -1181,7 +1181,8 @@ a message bus to compute values in a worker:
 
 The message contains the callback that the worker calls, so its handler
 :ref:`requires a signature <messenger-message-signing>`. That's why the
-transport must :ref:`sign all its messages <messenger-transport-signing>`.
+transport, and its failure transport if it has one, must
+:ref:`sign all their messages <messenger-transport-signing>`.
 
 .. warning::
 
@@ -1191,8 +1192,8 @@ transport must :ref:`sign all its messages <messenger-transport-signing>`.
 
 .. versionadded:: 8.3
 
-    Requiring signed messages to compute cache values was introduced in
-    Symfony 8.3.
+    Requiring signed messages to compute cache values asynchronously was
+    introduced in Symfony 8.3.
 
 You can now start the consumer:
 
