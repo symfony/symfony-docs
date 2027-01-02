@@ -107,6 +107,25 @@ override these attributes with custom dates using the ``attr`` option::
     The ``min``/``max`` attributes usage with default values for ``single_text``
     widget were introduced in Symfony 8.1.
 
+To let browsers and password managers fill in the birth date of the user, set
+the ``autocomplete`` attribute to ``bday``. When the ``widget`` option is set to
+``text`` or ``choice``, the attribute is not added to the element that groups
+the three fields. Instead, each field gets its own value::
+
+    $builder->add('birthday', BirthdayType::class, [
+        'widget' => 'text',
+        // the fields are rendered with autocomplete="bday-year",
+        // autocomplete="bday-month" and autocomplete="bday-day"
+        'attr' => ['autocomplete' => 'bday'],
+    ]);
+
+Don't set this attribute in forms that ask for the birth date of someone else.
+
+.. versionadded:: 8.3
+
+    Splitting the ``bday`` value between the year, month and day fields was
+    introduced in Symfony 8.3.
+
 These options inherit from the :doc:`FormType </reference/forms/types/form>`:
 
 .. include:: /reference/forms/types/options/attr.rst.inc
