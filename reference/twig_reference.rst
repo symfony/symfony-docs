@@ -1012,7 +1012,7 @@ workflow_has_marked_place
 ``subject``
     **type**: ``object``
 ``placeName``
-    **type**: ``string``
+    **type**: ``string`` | ``BackedEnum``
 ``name`` *(optional)*
     **type**: ``string`` | ``null`` **default**: ``null``
 
@@ -1027,6 +1027,11 @@ same time, so this only checks if the given place is one of them:
     {% endif %}
 
 See `workflow_can`_ for the details of the optional ``name`` argument.
+
+.. versionadded:: 8.3
+
+    Support for enum cases in the ``placeName`` argument was introduced in
+    Symfony 8.3.
 
 workflow_marked_places
 ~~~~~~~~~~~~~~~~~~~~~~
@@ -1066,16 +1071,16 @@ workflow_metadata
 ``key``
     **type**: ``string``
 ``metadataSubject`` *(optional)*
-    **type**: ``string`` | :class:`Symfony\\Component\\Workflow\\Transition` | ``null`` **default**: ``null``
+    **type**: ``string`` | ``BackedEnum`` | :class:`Symfony\\Component\\Workflow\\Transition` | ``null`` **default**: ``null``
 ``name`` *(optional)*
     **type**: ``string`` | ``null`` **default**: ``null``
 
 Returns the value of the ``key`` metadata defined in the workflow configuration.
 Workflows, places and transitions can all define their own metadata, so use the
-``metadataSubject`` argument to select which one to read: pass a place name to
-read place metadata, a :class:`Symfony\\Component\\Workflow\\Transition` object
-to read transition metadata and omit it to read the metadata of the workflow
-itself:
+``metadataSubject`` argument to select which one to read: pass a place name or
+enum case to read place metadata, a
+:class:`Symfony\\Component\\Workflow\\Transition` object to read transition
+metadata and omit it to read the metadata of the workflow itself:
 
 .. code-block:: twig
 
@@ -1089,6 +1094,11 @@ itself:
     {{ workflow_metadata(post, 'priority', workflow_transition(post, 'to_review')) }}
 
 See `workflow_can`_ for the details of the optional ``name`` argument.
+
+.. versionadded:: 8.3
+
+    Support for enum cases in the ``metadataSubject`` argument was introduced in
+    Symfony 8.3.
 
 .. seealso::
 
