@@ -285,15 +285,13 @@ You can also add links to the HTTP response directly from controllers and servic
     The possible values of link relations (``'preload'``, ``'preconnect'``, etc.)
     are also defined as constants in the :class:`Symfony\\Component\\WebLink\\Link`
     class (e.g. ``Link::REL_PRELOAD``, ``Link::REL_PRECONNECT``, etc.).
-    This includes the relations of the `IANA link relations registry`_, such as
-    ``Link::REL_API_CATALOG`` and ``Link::REL_DEPRECATION``.
+    These constants include the relations of the `IANA link relations registry`_,
+    such as ``Link::REL_API_CATALOG`` and ``Link::REL_DEPRECATION``.
 
     .. versionadded:: 8.3
 
-        The ``REL_API_CATALOG``, ``REL_C2PA_MANIFEST``,
-        ``REL_COMPRESSION_DICTIONARY``, ``REL_DEPRECATION``, ``REL_DPP``,
-        ``REL_GEOFEED``, ``REL_ICE_SERVER``, ``REL_ME`` and ``REL_RDAP_*``
-        constants were introduced in Symfony 8.3.
+        ``Link::REL_API_CATALOG``, ``Link::REL_DEPRECATION`` and 11 other
+        link relation constants were introduced in Symfony 8.3.
 
 Parsing Link Headers
 --------------------
