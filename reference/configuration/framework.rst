@@ -5151,9 +5151,9 @@ when the `cookie_secure`_ option is ``auto``, Symfony removes the prefix in HTTP
 requests (e.g. when developing locally without HTTPS). The same applies to the
 ``__Secure-``, ``__Http-`` and ``__Host-Http-`` prefixes.
 
-The ``__Host-`` prefix also requires not setting `cookie_domain`_ and using ``/``
-as the `cookie_path`_. Changing the name of the session cookie in an existing
-application logs out its users.
+The ``__Host-`` prefix also requires not setting `cookie_domain`_ and using
+``/`` as the `cookie_path`_. Changing the name of the session cookie in an
+existing application logs out its users.
 
 .. versionadded:: 8.3
 
