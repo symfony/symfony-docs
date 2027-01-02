@@ -4866,9 +4866,11 @@ if an attacker injects forged payloads into the queue. Although message queues
 should be properly secured to prevent unauthorized access, Symfony adds an extra
 layer of protection by supporting message signing.
 
-This is particularly important for handlers that execute commands or processes,
-which is why the handlers of ``RunCommandMessage``, ``RunProcessMessage`` and
-``ServiceCallMessage`` require a signature **by default**.
+This is particularly important for handlers that execute commands, processes or
+callbacks, which is why the handlers of ``RunCommandMessage``,
+``RunProcessMessage``, ``ServiceCallMessage`` and
+:ref:`EarlyExpirationMessage <cache-computing-values-asynchronously>` require a
+signature **by default**.
 
 .. _messenger-message-signing:
 
