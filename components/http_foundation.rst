@@ -698,6 +698,8 @@ It is possible to define partitioned cookies, also known as `CHIPS`_, by using t
     // you can also set the partitioned argument to true when using the `create()` factory method
     $cookie = Cookie::create('name', 'value', partitioned: true);
 
+.. _http-foundation-cookie-name-prefixes:
+
 Cookie Name Prefixes
 ....................
 
