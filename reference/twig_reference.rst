@@ -1028,6 +1028,11 @@ same time, so this only checks if the given place is one of them:
 
 See `workflow_can`_ for the details of the optional ``name`` argument.
 
+.. versionadded:: 8.3
+
+    Support for enum cases in the ``placeName`` argument was introduced in
+    Symfony 8.3.
+
 workflow_marked_places
 ~~~~~~~~~~~~~~~~~~~~~~
 
@@ -1089,6 +1094,11 @@ metadata and omit it to read the metadata of the workflow itself:
     {{ workflow_metadata(post, 'priority', workflow_transition(post, 'to_review')) }}
 
 See `workflow_can`_ for the details of the optional ``name`` argument.
+
+.. versionadded:: 8.3
+
+    Support for enum cases in the ``metadataSubject`` argument was introduced in
+    Symfony 8.3.
 
 .. seealso::
 

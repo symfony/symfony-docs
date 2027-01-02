@@ -681,9 +681,10 @@ In Twig templates, pass enum cases to the ``workflow_has_marked_place()`` and
 
 .. code-block:: html+twig
 
-    {% if workflow_has_marked_place(post, enum('App\\Enumeration\\BlogPostStatus').Published) %}
+    {% set published = enum('App\\Enumeration\\BlogPostStatus').Published %}
+    {% if workflow_has_marked_place(post, published) %}
         {# post.status is a BlogPostStatus enum case #}
-        <span class="label">{{ workflow_metadata(post, 'label', post.status) }}</span>
+        {{ workflow_metadata(post, 'max_num_of_words', post.status) }}
     {% endif %}
 
 .. versionadded:: 8.3
@@ -1221,9 +1222,10 @@ workflow leaves a place::
 
 .. tip::
 
-    All built-in workflow events define the ``getName(?string $workflowName, ?string $transitionOrPlaceName)``
-    method to build the full event name without concatenating strings yourself.
-    You can also use this method in your custom events via the
+    All built-in workflow events define the
+    ``getName($workflowName, $transitionOrPlaceName)`` method to build the full
+    event name without concatenating strings yourself. You can also use this
+    method in your custom events via the
     :class:`Symfony\\Component\\Workflow\\Event\\EventNameTrait`.
 
 If some listeners update the context during a transition, you can retrieve
