@@ -647,6 +647,50 @@ convert between the enum and its backing value::
         }
     }
 
+Using Enums in Listeners and Templates
+......................................
+
+The attributes that listen to the events of a place (``#[AsEnterListener]``,
+``#[AsEnteredListener]`` and ``#[AsLeaveListener]``) accept an enum case as the
+name of the place::
+
+    // src/EventListener/BlogPostListener.php
+    namespace App\EventListener;
+
+    use App\Enumeration\BlogPostStatus;
+    use Symfony\Component\Workflow\Attribute\AsEnteredListener;
+    use Symfony\Component\Workflow\Event\EnteredEvent;
+
+    class BlogPostListener
+    {
+        #[AsEnteredListener('blog_publishing', BlogPostStatus::Published)]
+        public function onPublished(EnteredEvent $event): void
+        {
+            // ...
+        }
+    }
+
+The ``getName()`` method of the ``EnterEvent``, ``EnteredEvent`` and
+``LeaveEvent`` classes accepts enum cases too::
+
+    // 'workflow.blog_publishing.entered.published'
+    EnteredEvent::getName('blog_publishing', BlogPostStatus::Published);
+
+In Twig templates, pass enum cases to the ``workflow_has_marked_place()`` and
+``workflow_metadata()`` functions:
+
+.. code-block:: html+twig
+
+    {% if workflow_has_marked_place(post, enum('App\\Enumeration\\BlogPostStatus').Published) %}
+        {# post.status is a BlogPostStatus enum case #}
+        <span class="label">{{ workflow_metadata(post, 'label', post.status) }}</span>
+    {% endif %}
+
+.. versionadded:: 8.3
+
+    Using enum cases as places in listener attributes, in ``getName()`` and in
+    Twig functions was introduced in Symfony 8.3.
+
 .. _workflow-weighted-transitions:
 
 Using Weighted Transitions
@@ -1651,7 +1695,7 @@ for domain logic in your templates:
 ``workflow_marked_places(object $subject, bool $placesNameOnly = true, ?string $name = null)``
     Returns an array with the place names of the given marking.
 
-``workflow_has_marked_place(object $subject, string $placeName, ?string $name = null)``
+``workflow_has_marked_place(object $subject, \BackedEnum|string $placeName, ?string $name = null)``
     Returns ``true`` if the marking of the given object has the given state.
 
 ``workflow_transition_blockers(object $subject, string $transitionName, ?string $name = null)``

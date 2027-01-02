@@ -1012,7 +1012,7 @@ workflow_has_marked_place
 ``subject``
     **type**: ``object``
 ``placeName``
-    **type**: ``string``
+    **type**: ``string`` | ``BackedEnum``
 ``name`` *(optional)*
     **type**: ``string`` | ``null`` **default**: ``null``
 
@@ -1066,16 +1066,16 @@ workflow_metadata
 ``key``
     **type**: ``string``
 ``metadataSubject`` *(optional)*
-    **type**: ``string`` | :class:`Symfony\\Component\\Workflow\\Transition` | ``null`` **default**: ``null``
+    **type**: ``string`` | ``BackedEnum`` | :class:`Symfony\\Component\\Workflow\\Transition` | ``null`` **default**: ``null``
 ``name`` *(optional)*
     **type**: ``string`` | ``null`` **default**: ``null``
 
 Returns the value of the ``key`` metadata defined in the workflow configuration.
 Workflows, places and transitions can all define their own metadata, so use the
-``metadataSubject`` argument to select which one to read: pass a place name to
-read place metadata, a :class:`Symfony\\Component\\Workflow\\Transition` object
-to read transition metadata and omit it to read the metadata of the workflow
-itself:
+``metadataSubject`` argument to select which one to read: pass a place name or
+enum case to read place metadata, a
+:class:`Symfony\\Component\\Workflow\\Transition` object to read transition
+metadata and omit it to read the metadata of the workflow itself:
 
 .. code-block:: twig
 
