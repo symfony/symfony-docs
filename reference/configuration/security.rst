@@ -1220,7 +1220,14 @@ name
 
 **type**: ``string`` **default**: ``'REMEMBERME'``
 
-The name of the cookie used for the remember-me feature.
+The name of the cookie used for the remember-me feature. It can start with a
+:ref:`cookie prefix <http-foundation-cookie-name-prefixes>` (e.g. ``__Host-``),
+which Symfony removes in HTTP requests when the ``secure`` option is ``auto``.
+
+.. versionadded:: 8.3
+
+    Removing the prefix of the cookie name in HTTP requests was introduced in
+    Symfony 8.3.
 
 lifetime
 ........

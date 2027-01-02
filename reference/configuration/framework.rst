@@ -5116,6 +5116,51 @@ This specifies the name of the session cookie.
 
 If not set, Symfony uses ``php.ini``'s `session.name`_ directive.
 
+To prevent other subdomains and insecure HTTP responses from overwriting the
+session cookie, start its name with the ``__Host-``
+:ref:`cookie prefix <http-foundation-cookie-name-prefixes>`:
+
+.. configuration-block::
+
+    .. code-block:: yaml
+
+        # config/packages/framework.yaml
+        framework:
+            session:
+                # the cookie is called "SID" in HTTP requests
+                name: __Host-SID
+                cookie_secure: auto
+
+    .. code-block:: php
+
+        // config/packages/framework.php
+        namespace Symfony\Component\DependencyInjection\Loader\Configurator;
+
+        return App::config([
+            'framework' => [
+                'session' => [
+                    // the cookie is called "SID" in HTTP requests
+                    'name' => '__Host-SID',
+                    'cookie_secure' => 'auto',
+                ],
+            ],
+        ]);
+
+Browsers reject cookies with this prefix when they aren't secure. That's why,
+when the `cookie_secure`_ option is ``auto``, Symfony removes the prefix in HTTP
+requests (e.g. when developing locally without HTTPS). The same applies to the
+``__Secure-``, ``__Http-`` and ``__Host-Http-`` prefixes.
+
+.. warning::
+
+    Changing the name of the session cookie in an existing application logs out
+    its users.
+
+.. versionadded:: 8.3
+
+    Removing the prefix of the session cookie name in HTTP requests was
+    introduced in Symfony 8.3.
+
 save_path
 .........
 

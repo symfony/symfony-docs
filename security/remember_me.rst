@@ -561,6 +561,17 @@ cookie created by the system:
     to choose a different name for the cookie of each firewall. Otherwise, you'll
     face lots of security-related problems.
 
+    The name can start with a
+    :ref:`cookie prefix <http-foundation-cookie-name-prefixes>` such as
+    ``__Host-`` (e.g. ``__Host-REMEMBERME``). When the ``secure`` option is
+    ``auto``, Symfony removes the prefix in HTTP requests, because browsers
+    reject cookies with this prefix when they aren't secure.
+
+    .. versionadded:: 8.3
+
+        Removing the prefix of the remember me cookie name in HTTP requests was
+        introduced in Symfony 8.3.
+
 ``lifetime`` (default value: ``31536000`` i.e. 1 year in seconds)
     The number of seconds after which the cookie will expire. This
     defines the maximum time between two visits for the user to remain
